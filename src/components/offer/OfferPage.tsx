@@ -286,8 +286,8 @@ function OptionsTable() {
               className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 border-t border-border px-6 py-4 md:gap-x-10"
             >
               <span className="text-sm md:text-base">{f}</span>
-              <Mark on={essentiel[i]} />
-              <Mark on={confort[i]} />
+              <Mark on={Boolean(essentiel[i])} />
+              <Mark on={Boolean(confort[i])} />
             </div>
           ))}
         </div>
