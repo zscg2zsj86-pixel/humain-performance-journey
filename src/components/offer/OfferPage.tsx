@@ -61,14 +61,13 @@ export function OfferPage({ offer }: { offer: Offer }) {
 }
 
 function OfferHero({ offer }: { offer: Offer }) {
-  const tone = TONE[offer.tone];
   return (
     <section className="grain band-brand relative overflow-hidden">
-      <Squiggle variant="loop" animated className="absolute -left-28 top-4 size-72 opacity-90 md:size-96" />
+      <Squiggle variant="loop" animated className="absolute -bottom-24 -left-32 hidden size-80 md:block" />
       <Squiggle variant="hook" animated className="absolute -right-20 bottom-0 hidden size-80 lg:block" />
       <div className="animate-rise relative mx-auto max-w-5xl px-5 pb-20 pt-16 md:px-8 md:pb-24 md:pt-20">
         <div className="flex flex-wrap items-center gap-3">
-          <span className={cn("label-caps rounded-full px-3 py-1.5 text-[0.65rem]", tone.badge)}>
+          <span className="label-caps rounded-full bg-brand-yellow px-3 py-1.5 text-[0.65rem] text-brand-red">
             Offre {offer.number} · {offer.stage}
           </span>
           <Link to="/" hash="offres" className="label-caps text-[0.65rem] text-brand-yellow hover:underline">

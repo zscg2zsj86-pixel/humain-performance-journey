@@ -15,7 +15,7 @@ export function ValuesStrip() {
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-4 md:justify-end md:px-8">
         {items.map((t, i) => (
           <span key={t} className="flex items-center gap-6">
-            {i > 0 && <span className="h-4 w-0.5 bg-brand-orange" aria-hidden="true" />}
+            {i > 0 && <span className="hidden h-4 w-0.5 bg-brand-orange md:block" aria-hidden="true" />}
             <span className="label-caps text-[0.7rem] tracking-[0.3em] text-brand-orange md:text-xs">{t}</span>
           </span>
         ))}
@@ -62,7 +62,7 @@ export function BookingSection({ objective }: { objective?: string }) {
             Prenez un <Hl inverse>RDV découverte</Hl> de 30 min
           </h2>
           <p className="mt-5 max-w-xl text-on-brand/90">
-            Pour discuter de votre situation, sans engagement. {CLOSING_WORDS}
+            Pour discuter de votre situation. {CLOSING_WORDS}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Button asChild variant="ctaLight" size="xl">
@@ -115,7 +115,7 @@ export function OfferCard({ offer, featured = false }: { offer: Offer; featured?
           ))}
         </ul>
         <div className="mt-auto pt-8">
-          <div className={cn("mb-6 rounded-2xl px-4 py-3", tone.soft)}>
+          <div className={cn("mb-6 min-h-20 rounded-2xl px-4 py-3", tone.soft)}>
             <p className="label-caps text-[0.6rem] text-brand-red">{offer.priceLabel}</p>
             <p className="mt-1 text-xs text-muted-foreground">{offer.priceNote}</p>
           </div>

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All offer copy lives in `src/lib/offers.ts`; pages read from it so the three offers never drift apart.
+- The three offer pages share one template (`src/components/offer/OfferPage.tsx`); change layout there, not per page, to keep them visually consistent.
+- Brand styles (highlighter titles, pills, grain, squiggles) are defined as utilities in `src/styles.css`; components use those, never ad hoc colours.
