@@ -536,7 +536,6 @@ export const OFFERS: Offer[] = [
     ],
     forYou: [
       "Vous êtes dirigeant et avez préalablement souscrit à l'offre STABILITÉ - Confort (prérequis obligatoire).",
-      "Vous voulez déléguer le quotidien RH sans perdre le contrôle.",
     ],
     notForYou: ["Vous n'avez pas encore réalisé STABILITÉ - Confort."],
     includes: [
