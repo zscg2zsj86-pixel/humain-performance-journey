@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ClarteRouteImport } from './routes/clarte'
+import { Route as SereniteRouteImport } from './routes/serenite'
+import { Route as StabiliteRouteImport } from './routes/stabilite'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClarteRoute = ClarteRouteImport.update({
+  id: '/clarte',
+  path: '/clarte',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SereniteRoute = SereniteRouteImport.update({
+  id: '/serenite',
+  path: '/serenite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StabiliteRoute = StabiliteRouteImport.update({
+  id: '/stabilite',
+  path: '/stabilite',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/clarte': typeof ClarteRoute
+  '/serenite': typeof SereniteRoute
+  '/stabilite': typeof StabiliteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/clarte': typeof ClarteRoute
+  '/serenite': typeof SereniteRoute
+  '/stabilite': typeof StabiliteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/clarte': typeof ClarteRoute
+  '/serenite': typeof SereniteRoute
+  '/stabilite': typeof StabiliteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/clarte' | '/serenite' | '/stabilite'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/clarte' | '/serenite' | '/stabilite'
+  id: '__root__' | '/' | '/clarte' | '/serenite' | '/stabilite'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ClarteRoute: typeof ClarteRoute
+  SereniteRoute: typeof SereniteRoute
+  StabiliteRoute: typeof StabiliteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/clarte': {
+      id: '/clarte'
+      path: '/clarte'
+      fullPath: '/clarte'
+      preLoaderRoute: typeof ClarteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/serenite': {
+      id: '/serenite'
+      path: '/serenite'
+      fullPath: '/serenite'
+      preLoaderRoute: typeof SereniteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stabilite': {
+      id: '/stabilite'
+      path: '/stabilite'
+      fullPath: '/stabilite'
+      preLoaderRoute: typeof StabiliteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ClarteRoute: ClarteRoute,
+  SereniteRoute: SereniteRoute,
+  StabiliteRoute: StabiliteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
