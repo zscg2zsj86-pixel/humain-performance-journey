@@ -65,7 +65,7 @@ function Index() {
 function Hero() {
   return (
     <section className="grain band-brand relative overflow-hidden">
-      <Squiggle variant="loop" animated className="absolute -bottom-24 -left-32 hidden size-80 md:block lg:size-[24rem]" />
+      <Squiggle variant="loop" animated className="absolute -left-44 top-24 hidden size-64 xl:block" />
       <Squiggle variant="hook" animated className="absolute -right-24 -bottom-10 hidden size-96 lg:block" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-16 md:px-8 md:pb-28 md:pt-24 lg:grid-cols-[1.25fr_0.75fr]">
         <div className="animate-rise relative z-10 lg:pl-16">
