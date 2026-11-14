@@ -16,11 +16,17 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        cta: "rounded-full bg-primary font-label font-bold uppercase tracking-wider text-primary-foreground shadow-offset transition-all hover:-translate-y-0.5 hover:bg-brand-red hover:shadow-none",
+        ctaLight:
+          "rounded-full bg-brand-yellow font-label font-bold uppercase tracking-wider text-brand-red shadow-offset transition-all hover:-translate-y-0.5 hover:bg-brand-cream hover:shadow-none",
+        ctaGhost:
+          "rounded-full border-2 border-current font-label font-bold uppercase tracking-wider transition-colors hover:bg-brand-yellow hover:text-brand-red hover:border-brand-yellow",
       },
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
         lg: "h-10 rounded-md px-8",
+        xl: "h-14 px-8 text-sm",
         icon: "h-9 w-9",
       },
     },
