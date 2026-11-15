@@ -26,7 +26,7 @@ interface SquiggleProps {
 export function Squiggle({
   variant = "loop",
   className,
-  tone = "amber",
+  tone,
   strokeWidth = 26,
   animated = false,
 }: SquiggleProps) {
@@ -49,7 +49,7 @@ export function Squiggle({
       <path
         d={d}
         className={cn(
-          tone === "amber" ? "stroke-brand-amber" : "stroke-brand-yellow",
+          tone === "yellow" ? "stroke-brand-yellow" : "stroke-brand-amber",
           animated && "animate-draw",
         )}
         strokeWidth={strokeWidth}
