@@ -3,7 +3,7 @@
 export const BOOKING_URL = "#rdv"; // TODO: remplacer par le lien de prise de RDV (Calendly, etc.)
 
 export type OfferSlug = "clarte" | "stabilite" | "serenite";
-export type OfferTone = "amber" | "orange" | "red";
+export type OfferTone = "orange" | "amber" | "sand";
 
 export interface Step {
   title: string;
@@ -79,27 +79,36 @@ export const EXPERTISE = {
 };
 
 export const DIAGNOSTIC = [
-  "Vous avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) qui conduit à des erreurs ou des oublis : paies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage…",
-  "C'est fatigant et stressant de toujours se demander si vous faites les choses correctement, s'il y a un risque ou non. Vous vous sentez seul, dépassé, avec la peur de mal faire, de l'oubli, d'un redressement ou des prud'hommes.",
+  "Vous avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) qui conduit à des erreurs ou des oublis : paies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage …",
+  "C'est fatigant et stressant de toujours se demander si vous faites les choses correctement ou non, s'il y a un risque ou non. Vous vous sentez seul, dépassé, avec la peur de mal faire, de l'oubli, d'un redressement ou des prud'hommes.",
   "Vous n'avez pas le temps de mettre en place une organisation pour y pallier. Le temps passe, et vous vous demandez régulièrement si vous êtes en conformité RH.",
 ];
 
 export const IDEAL =
   "Vous êtes animé par le goût d'entreprendre, la liberté de piloter votre activité et la passion de votre cœur de métier. Vous développez une entreprise qui vous ressemble, qui prend soin de vos collaborateurs et fait les choses correctement. Vous êtes rassuré sur vos obligations légales, vous externalisez la complexité administrative RH et vous bénéficiez du soutien neutre et bienveillant d'un tiers de confiance, qui comprend votre réalité sans vous juger et vous aide à poser un cadre clair.";
 
-export const IDEAL_POINTS = ["Sécurité", "Cadre", "Clarté", "Décharge mentale", "Simplicité", "Regard neutre"];
+export const IDEAL_POINTS = [
+  "Sécurité",
+  "Cadre",
+  "Clarté",
+  "0 charge mentale",
+  "Simplicité",
+  "Regard neutre",
+  "Conformité",
+  "0 stress",
+];
 
 export const REALITY: { title: string; text: string }[] = [
-  {
-    title: "La peur de l'erreur",
-    text: "Submergé par la complexité des lois et la paperasserie, avec la peur constante de ne pas être « dans les clous » ou d'affronter les prud'hommes.",
-  },
   {
     title: "La solitude du dirigeant",
     text: "Aucun relais en interne pour arbitrer, et le poids de devoir tout gérer de front : stratégie, finance, management.",
   },
   {
-    title: "La gestion humaine",
+    title: "La peur de l'erreur",
+    text: "Submergé par la complexité des lois et la paperasserie, avec la peur constante de ne pas être « dans les clous » ou d'affronter les prud'hommes.",
+  },
+  {
+    title: "La gestion humaine de plus en plus compliquée",
     text: "Les relations du quotidien, les caractères, les tensions, et la lourdeur des situations de conflit ou de séparation.",
   },
   {
@@ -139,13 +148,14 @@ export const TESTIMONIAL = {
   context: "8 ans dans cette entreprise en tant que RRH",
 };
 
+// Le \n marque un retour à la ligne voulu (affiché avec whitespace-pre-line).
 export const DISCOUNTS = [
-  { value: "-5 %", text: "sur CLARTÉ si CLARTÉ et STABILITÉ sont souscrites simultanément" },
-  { value: "-10 %", text: "sur CLARTÉ si CLARTÉ, STABILITÉ et SÉRÉNITÉ sont souscrites simultanément" },
+  { value: "-5 %", text: "sur CLARTÉ si CLARTÉ et STABILITÉ\nsont souscrites simultanément" },
   {
     value: "-5 %",
-    text: "sur STABILITÉ - Confort si SÉRÉNITÉ est souscrite au plus tard le jour de sa restitution",
+    text: "sur STABILITÉ - Confort si SÉRÉNITÉ\nest souscrite au plus tard le jour de sa restitution",
   },
+  { value: "-10 %", text: "sur CLARTÉ si les 3 offres sont souscrites simultanément" },
 ];
 
 export const STABILITE_OPTIONS = {
@@ -166,11 +176,11 @@ const CLOSING =
 
 const DISCOUNT_CLARTE = [
   "-5 % sur CLARTÉ si CLARTÉ et STABILITÉ sont souscrites simultanément",
-  "-10 % sur CLARTÉ si CLARTÉ, STABILITÉ et SÉRÉNITÉ sont souscrites simultanément",
+  "-10 % sur CLARTÉ si les 3 offres sont souscrites simultanément",
 ];
 
 const TARGET =
-  "Dirigeant d'une TPE/PME jusqu'à 40 salariés (ou cumulés sur plusieurs sociétés), en France, sans responsable RH dédié";
+  "Dirigeant d'une TPE/PME jusqu'à 40 salariés\n(ou cumulés sur plusieurs sociétés), en France, sans responsable RH dédié";
 
 export const OFFERS: Offer[] = [
   {
@@ -178,12 +188,12 @@ export const OFFERS: Offer[] = [
     number: "01",
     name: "CLARTÉ",
     tagline: "L'audit RH",
-    tone: "amber",
+    tone: "orange",
     stage: "Voir clair",
     heroLead:
-      "Obtenez une vision à 360° de vos RH. On identifie précisément ce qui fonctionne, ce qui vous met en risque et le plan d'actions à déployer, par ordre de priorités.",
+      "Obtenez une vision à 360° de vos RH. On identifie précisément ce qui fonctionne, ce qui vous met en risque et le plan d'actions à déployer,\npar ordre de priorités.",
     heroPoints: [
-      "Vous bénéficiez d'un regard expert, extérieur et neutre.",
+      "Vous bénéficierez d'un regard expert, extérieur et neutre.",
       "Vous saurez précisément si votre gestion RH est conforme aux obligations réglementaires.",
       "Et si ce n'est pas le cas, vous saurez combien cela vous coûtera, poste par poste, et les actions à mener pour l'éviter.",
     ],
@@ -192,7 +202,7 @@ export const OFFERS: Offer[] = [
     cardPoints: [
       "Audit exhaustif, jusqu'aux petites lignes",
       "Risques chiffrés poste par poste",
-      "Plan d'actions priorisé (méthode 4R)",
+      "Plan d'actions priorisé (méthode des 4R)",
     ],
     introTitle: "C'est tout l'intérêt de CLARTÉ",
     intro:
@@ -205,18 +215,18 @@ export const OFFERS: Offer[] = [
       },
       {
         title: "Une vision 360°",
-        text: "25 ans d'expérience RRH et paies, dans des domaines d'activité variés, qui me permettent d'avoir une vision d'ensemble.",
+        text: "25 ans d'expérience RH et paie, dans des domaines d'activité variés, qui me permettent d'avoir une vision d'ensemble.",
       },
       {
         title: "Un chiffrage précis",
-        text: "Le chiffrage de vos risques actuels encourus, poste par poste : paie, contrats, visites médicales…",
+        text: "Le chiffrage de vos risques actuels encourus, poste par poste :\npaie, contrats, visites médicales…",
       },
     ],
     steps: [
       {
         title: "RDV de clarification",
         duration: "1 h",
-        text: "Vous partagez vos sujets chauds, exprimez vos besoins de sécurité, et nous définissons ensemble le périmètre de l'audit et le tarif.",
+        text: "Vous partagez vos sujets chauds et exprimez vos besoins de sécurité.\nNous définissons ensemble le périmètre de l'audit et je vous communique le tarif.",
       },
       {
         title: "Accès et partage des données",
@@ -231,7 +241,7 @@ export const OFFERS: Offer[] = [
       {
         title: "RDV de restitution",
         duration: "1 h",
-        text: "Présentation des points impactants classés par priorité avec la méthode des 4R (Risqué → Ruineux → Rapide → Reste) et des préconisations.",
+        text: "Présentation des points impactants classés par priorité avec la méthode des 4R\n(Risqué → Ruineux → Rapide → Reste) et des préconisations.",
       },
     ],
     results: [
@@ -257,7 +267,7 @@ export const OFFERS: Offer[] = [
       {
         title: "Mise en relation avec un expert IPRP qualifié",
         scope: "Si nécessaire",
-        goal: "Vous orienter vers un intervenant en prévention des risques professionnels qualifié.",
+        goal: "Vous orienter vers un Intervenant en Prévention des Risques Professionnels qualifié.",
         benefit: "Compléter l'audit par un regard spécialisé quand la situation le demande.",
       },
     ],
@@ -309,21 +319,21 @@ export const OFFERS: Offer[] = [
     number: "02",
     name: "STABILITÉ",
     tagline: "Le cadre et les outils",
-    tone: "orange",
+    tone: "amber",
     stage: "Structurer",
     heroLead:
       "Fini le flou et la dispersion. On pose des bases solides, des processus clairs et des outils de suivi, pour gérer vos RH facilement et rapidement au quotidien.",
     heroPoints: [
-      "Vous saurez exactement les tâches à réaliser : entrée et sortie d'un collaborateur, accident du travail, disciplinaire…",
+      "Vous saurez exactement les tâches à réaliser :\nEntrée et sortie d'un collaborateur, accident du travail, disciplinaire…",
       "Vous trouverez rapidement la bonne trame de contrat pour le bon statut, la bonne convocation pour la bonne sanction.",
-      "Vous n'aurez plus peur d'oublier une échéance : visites médicales, formations obligatoires, entretiens professionnels, déclarations…",
+      "Vous n'aurez plus peur d'oublier une échéance :\nVisites médicales, formations obligatoires, entretiens professionnels, déclarations…",
     ],
     cardSummary:
-      "Des bases solides, des processus clairs et des outils de suivi. Deux options : Essentiel ou Confort.",
+      "Des bases solides, des processus clairs et des outils de suivi.\nDeux options : Essentiel ou Confort.",
     cardPoints: [
       "Dossier du personnel structuré",
-      "Trames types et tableaux de suivi",
-      "Option Confort : tout est fait pour vous",
+      "Trames types",
+      "Tableaux de suivi",
     ],
     introTitle: "C'est ce que permet STABILITÉ",
     intro:
@@ -443,14 +453,14 @@ export const OFFERS: Offer[] = [
     number: "03",
     name: "SÉRÉNITÉ",
     tagline: "1 RH externalisée dédiée",
-    tone: "red",
+    tone: "sand",
     stage: "Déléguer",
     heroLead:
       "Vous n'êtes plus seul. Vous confiez la RH à une experte qui assure votre conformité réglementaire. Vous vous libérez du temps précieux, tout en sécurisant votre entreprise.",
     heroPoints: [
       "Un service RH externalisé et dédié, toujours en conformité (mise à jour réglementaire intégrée).",
       "Vos missions RH du quotidien traitées selon vos besoins, sur un périmètre défini ensemble.",
-      "Des conseils sur les points qui vous posent question : quelle sanction appliquer, comment la rédiger, quand la remettre…",
+      "Des conseils sur les points qui vous posent question :\nQuelle sanction appliquer, comment la rédiger, quand la remettre…",
     ],
     cardSummary:
       "Vous confiez la RH à une experte dédiée qui assure votre conformité réglementaire, à la fréquence dont vous avez besoin.",
@@ -460,7 +470,7 @@ export const OFFERS: Offer[] = [
       "Un co-pilote neutre qui vous conseille",
     ],
     introTitle: "C'est ce que vous offre SÉRÉNITÉ",
-    intro: "Le service qui vous permet de confier la RH à une experte qui assure votre conformité réglementaire.",
+    intro: "Le service qui vous permet de confier la RH à une experte\nqui assure votre conformité réglementaire.",
     extraInfo: "Fréquence : à déterminer selon vos besoins (ex. : 1 jour par semaine).",
     situation: [
       "Grâce à CLARTÉ, vous savez ce qui est conforme, ce qui doit être corrigé et dans quel ordre. Grâce à STABILITÉ - Confort, vos RH sont à jour et traitées.",
@@ -532,7 +542,7 @@ export const OFFERS: Offer[] = [
     payment: "Le 15 de chaque mois",
     discounts: [
       "-5 % sur STABILITÉ - Confort si SÉRÉNITÉ est souscrite au plus tard le jour de la restitution de STABILITÉ - Confort",
-      "-10 % sur CLARTÉ si CLARTÉ, STABILITÉ et SÉRÉNITÉ sont souscrites simultanément",
+      "-10 % sur CLARTÉ si les 3 offres sont souscrites simultanément",
     ],
     forYou: [
       "Vous êtes dirigeant et avez préalablement souscrit à l'offre STABILITÉ - Confort (prérequis obligatoire).",
@@ -566,30 +576,52 @@ export function getOffer(slug: OfferSlug): Offer {
   return offer;
 }
 
-// Classes par tonalité — même structure pour les 3 offres, seule la couleur d'accent varie.
-export const TONE: Record<
-  OfferTone,
-  { badge: string; bar: string; text: string; soft: string; ring: string }
-> = {
-  amber: {
-    badge: "bg-brand-amber text-brand-red",
-    bar: "bg-brand-amber",
-    text: "text-brand-orange",
-    soft: "bg-brand-cream",
-    ring: "ring-brand-amber",
-  },
+// Couleur dominante de chaque offre (encarts, pages, boutons du menu) :
+// CLARTÉ = orange de la bannière, STABILITÉ = jaune du contour photo, SÉRÉNITÉ = beige du parcours.
+// Même structure pour les 3 offres, seules les couleurs changent.
+export interface ToneClasses {
+  /** Fond dominant + couleurs de texte adaptées (utilitaire surface-* de styles.css) */
+  surface: string;
+  /** Bouton de l'offre dans le menu du haut */
+  nav: string;
+  /** Pastilles et coches posées sur le fond de l'offre */
+  badge: string;
+  /** Bordure de l'encart */
+  border: string;
+  /** Variante du bouton principal sur ce fond */
+  cta: "cta" | "ctaLight";
+  /** Couleur des rubans sur ce fond */
+  squiggle: "amber" | "yellow";
+  /** Fonds clairs qui alternent d'une section à l'autre sur la page de l'offre */
+  panels: [string, string, string, string];
+}
+
+export const TONE: Record<OfferTone, ToneClasses> = {
   orange: {
-    badge: "bg-brand-orange text-on-brand",
-    bar: "bg-brand-orange",
-    text: "text-brand-orange",
-    soft: "bg-brand-sand",
-    ring: "ring-brand-orange",
+    surface: "surface-clarte",
+    nav: "bg-brand-ember text-on-brand hover:bg-brand-red",
+    badge: "bg-brand-yellow text-brand-red",
+    border: "border-brand-ember",
+    cta: "ctaLight",
+    squiggle: "amber",
+    panels: ["bg-card", "bg-brand-cream", "bg-brand-sand", "bg-brand-rose-soft"],
   },
-  red: {
+  amber: {
+    surface: "surface-stabilite",
+    nav: "bg-brand-amber text-brand-red hover:bg-brand-yellow",
     badge: "bg-brand-red text-brand-yellow",
-    bar: "bg-brand-red",
-    text: "text-brand-red",
-    soft: "bg-brand-rose/25",
-    ring: "ring-brand-red",
+    border: "border-brand-amber",
+    cta: "cta",
+    squiggle: "yellow",
+    panels: ["bg-card", "bg-brand-cream", "bg-brand-rose-soft", "bg-brand-sand"],
+  },
+  sand: {
+    surface: "surface-serenite",
+    nav: "border border-brand-amber bg-brand-sand text-brand-red hover:bg-brand-cream",
+    badge: "bg-brand-orange text-on-brand",
+    border: "border-brand-amber",
+    cta: "cta",
+    squiggle: "amber",
+    panels: ["bg-card", "bg-brand-cream", "bg-brand-rose-soft", "bg-background"],
   },
 };

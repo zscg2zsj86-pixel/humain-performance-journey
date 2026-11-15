@@ -1,17 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Quote } from "lucide-react";
-import portrait from "@/assets/vanessa_allain_portrait.png.asset.json";
+import businessCard from "@/assets/vanessa_allain_carte_visite.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { BOOKING_URL, CLOSING_WORDS, EXPERTISE, TESTIMONIAL, TONE, type Offer } from "@/lib/offers";
+import { BOOKING_URL, CLOSING_WORDS, EXPERTISE, TESTIMONIAL, TONE, type Offer, type OfferTone } from "@/lib/offers";
 import { cn } from "@/lib/utils";
 import { Squiggle } from "./Squiggle";
 import { Eyebrow, Hl } from "./Typography";
 
 /** Bandeau crème du bas de la bannière */
-export function ValuesStrip() {
+export function ValuesStrip({ className }: { className?: string }) {
   const items = [`+${EXPERTISE.years} d'expérience RH`, "Conseil RH", "TPE & PME", `${EXPERTISE.groups} · ${EXPERTISE.companies}`];
   return (
-    <div className="bg-brand-sand">
+    <div className={cn("bg-brand-sand", className)}>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-4 md:justify-end md:px-8">
         {items.map((t, i) => (
           <span key={t} className="flex items-center gap-6">
@@ -43,34 +43,45 @@ export function Testimonial({ className }: { className?: string }) {
   );
 }
 
-/** Bloc final de réassurance + CTA, identique sur toutes les pages */
-export function BookingSection({ objective }: { objective?: string }) {
+/**
+ * Bloc final de réassurance + CTA, identique sur toutes les pages.
+ * `surface` permet de le poser sur le fond de l'offre (sinon : orange texturé de la bannière).
+ */
+export function BookingSection({ objective, surface }: { objective?: string; surface?: OfferTone }) {
+  const tone = surface ? TONE[surface] : undefined;
   return (
-    <section id="rdv" className="grain band-brand relative overflow-hidden px-5 py-24 md:px-8">
-      <Squiggle variant="curl" className="absolute -left-24 bottom-0 hidden size-80 md:block" />
-      <Squiggle variant="hook" className="absolute -right-10 -top-10 size-64 md:size-80" />
-      <div className="relative mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-[auto_1fr]">
+    <section
+      id="rdv"
+      className={cn(
+        "relative overflow-hidden px-5 py-24 md:px-8",
+        tone ? tone.surface : "texture band-brand",
+      )}
+    >
+      <Squiggle variant="knot" tone={tone?.squiggle} className="absolute -bottom-16 -left-28 hidden size-96 md:block" strokeWidth={32} />
+      <Squiggle variant="ribbon" tone={tone?.squiggle} className="absolute -right-20 -top-20 size-64 md:size-96" strokeWidth={32} />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <img
-          src={portrait.url}
-          alt="Vanessa Allain, spécialiste RH"
-          className="mx-auto size-44 rounded-full ring-8 ring-brand-amber md:size-56"
+          src={businessCard.url}
+          alt="Carte de visite de Vanessa ALLAIN, consultante RH : LinkedIn @vanessa-allain-rh, vanessa.allain@laressourcehumaine.fr, laressourcehumaine.fr/vanessa.allain"
+          className="mx-auto w-full max-w-md rotate-[-2deg] rounded-3xl shadow-soft ring-4 ring-on-brand/70"
+          width={1004}
+          height={649}
           loading="lazy"
         />
         <div>
-          {objective && <p className="mb-6 text-lg text-on-brand/90">{objective}</p>}
+          {objective && <p className="mb-6 text-lg text-surface-muted">{objective}</p>}
           <h2 className="text-3xl font-semibold leading-tight md:text-5xl">
-            Prenez un <Hl inverse>RDV découverte</Hl> de 30 min
+            Réservez votre <Hl inverse={!tone || tone.cta === "ctaLight"}>RDV découverte</Hl> de 30 min,{" "}
+            <span className="font-normal">pour discuter de votre situation.</span>
           </h2>
-          <p className="mt-5 max-w-xl text-on-brand/90">
-            Pour discuter de votre situation. {CLOSING_WORDS}
-          </p>
+          <p className="mt-5 max-w-xl text-surface-muted">{CLOSING_WORDS}</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button asChild variant="ctaLight" size="xl">
+            <Button asChild variant={tone?.cta ?? "ctaLight"} size="xl">
               <a href={BOOKING_URL}>
                 Réserver mon créneau <ArrowRight />
               </a>
             </Button>
-            <span className="label-caps text-[0.65rem] text-brand-yellow">— Vanessa</span>
+            <span className="label-caps text-[0.65rem] text-surface-accent">— Vanessa ALLAIN</span>
           </div>
         </div>
       </div>
@@ -78,32 +89,34 @@ export function BookingSection({ objective }: { objective?: string }) {
   );
 }
 
-/** Carte offre — même gabarit pour les trois offres */
-export function OfferCard({ offer, featured = false }: { offer: Offer; featured?: boolean }) {
+/** Encart offre — même gabarit pour les trois offres, sur le fond dominant de chaque offre */
+export function OfferCard({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft transition-transform duration-300 hover:-translate-y-1.5",
-        featured && "ring-2 ring-offset-4 ring-offset-background",
-        featured && tone.ring,
+        "group relative flex h-full flex-col overflow-hidden rounded-3xl border-2 shadow-soft transition-transform duration-300 hover:-translate-y-1.5",
+        tone.surface,
+        tone.border,
       )}
     >
-      <div className={cn("h-2.5", tone.bar)} />
-      <div className="flex flex-1 flex-col p-7 md:p-8">
+      <Squiggle
+        variant="wave"
+        tone={tone.squiggle}
+        className="absolute -right-14 -top-16 size-40 opacity-80"
+        strokeWidth={22}
+      />
+      <div className="relative flex flex-1 flex-col p-7 md:p-8">
         <div className="flex items-center justify-between">
           <span className={cn("label-caps rounded-full px-3 py-1.5 text-[0.65rem]", tone.badge)}>
             Étape {offer.number} · {offer.stage}
-          </span>
-          <span className="text-5xl font-black text-brand-sand" aria-hidden="true">
-            {offer.number}
           </span>
         </div>
         <h3 className="mt-6 text-3xl tracking-tight">
           <Hl>{offer.name}</Hl>
         </h3>
-        <p className="mt-2 text-lg font-medium text-muted-foreground">{offer.tagline}</p>
-        <p className="mt-5 text-[0.95rem] leading-relaxed">{offer.cardSummary}</p>
+        <p className="mt-2 text-lg font-medium text-surface-muted">{offer.tagline}</p>
+        <p className="mt-5 whitespace-pre-line text-[0.95rem] leading-relaxed">{offer.cardSummary}</p>
         <ul className="mt-6 space-y-3">
           {offer.cardPoints.map((p) => (
             <li key={p} className="flex gap-3 text-sm">
@@ -115,11 +128,11 @@ export function OfferCard({ offer, featured = false }: { offer: Offer; featured?
           ))}
         </ul>
         <div className="mt-auto pt-8">
-          <div className={cn("mb-6 min-h-20 rounded-2xl px-4 py-3", tone.soft)}>
+          <div className="surface-light mb-6 min-h-20 rounded-2xl bg-card px-4 py-3">
             <p className="label-caps text-[0.6rem] text-brand-red">{offer.priceLabel}</p>
             <p className="mt-1 text-xs text-muted-foreground">{offer.priceNote}</p>
           </div>
-          <Button asChild variant="cta" size="xl" className="w-full">
+          <Button asChild variant={tone.cta} size="xl" className="w-full">
             <Link to={`/${offer.slug}`}>
               Découvrir {offer.name} <ArrowRight />
             </Link>

@@ -4,7 +4,8 @@ import { useState } from "react";
 import logo from "@/assets/vanessa_allain_logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { BOOKING_URL, OFFERS } from "@/lib/offers";
+import { BOOKING_URL, OFFERS, TONE } from "@/lib/offers";
+import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -14,18 +15,21 @@ export function SiteHeader() {
         <Link to="/" className="flex items-center gap-3">
           <img src={logo.url} alt="" className="size-11 rounded-full" width={44} height={44} />
           <span className="leading-tight">
-            <span className="block text-[0.95rem] font-semibold tracking-wide">Vanessa Allain</span>
-            <span className="label-caps block text-[0.6rem] text-brand-orange">Spécialiste RH</span>
+            <span className="block text-[0.95rem] font-semibold tracking-wide">Vanessa ALLAIN</span>
+            <span className="label-caps block text-[0.6rem] text-brand-orange">Consultante RH</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Offres">
+        <nav className="hidden items-center gap-2 lg:flex" aria-label="Offres">
           {OFFERS.map((o) => (
             <Link
               key={o.slug}
               to={`/${o.slug}`}
-              className="label-caps rounded-full px-4 py-2 text-[0.7rem] text-foreground/80 transition-colors hover:bg-brand-sand hover:text-brand-red"
-              activeProps={{ className: "bg-brand-sand text-brand-red" }}
+              className={cn(
+                "label-caps rounded-full px-4 py-2 text-[0.7rem] shadow-pill transition-all hover:-translate-y-0.5",
+                TONE[o.tone].nav,
+              )}
+              activeProps={{ className: "ring-2 ring-brand-red ring-offset-2 ring-offset-background" }}
             >
               {o.name}
             </Link>
@@ -53,10 +57,10 @@ export function SiteHeader() {
                     key={o.slug}
                     to={`/${o.slug}`}
                     onClick={() => setOpen(false)}
-                    className="text-lg font-semibold"
+                    className={cn("rounded-2xl px-4 py-3 text-lg font-semibold", TONE[o.tone].nav)}
                   >
                     {o.number} · {o.name}{" "}
-                    <span className="font-normal text-muted-foreground">— {o.tagline}</span>
+                    <span className="font-normal opacity-80">— {o.tagline}</span>
                   </Link>
                 ))}
                 <Button asChild variant="cta" size="xl" className="mt-6">

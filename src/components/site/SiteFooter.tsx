@@ -4,16 +4,15 @@ import { OFFERS } from "@/lib/offers";
 
 export function SiteFooter() {
   return (
-    <footer className="grain band-brand">
+    <footer className="texture band-brand">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_1fr_1fr] md:px-8">
         <div className="flex items-start gap-4">
-          <img src={logo.url} alt="Logo Vanessa Allain, spécialiste RH" className="size-20 rounded-full ring-2 ring-on-brand/60" />
+          <img src={logo.url} alt="Logo Vanessa ALLAIN, consultante RH" className="size-20 rounded-full ring-2 ring-on-brand/60" />
           <div>
-            <p className="text-lg font-semibold">Vanessa Allain</p>
-            <p className="label-caps mt-1 text-[0.65rem] text-brand-yellow">Spécialiste RH · TPE & PME</p>
-            <p className="mt-4 max-w-xs text-sm text-on-brand/85">
-              L'humain au cœur de votre performance. Basée à Jargeau (45), en visio ou en présentiel.
-            </p>
+            <p className="text-lg font-semibold">Vanessa ALLAIN</p>
+            <p className="label-caps mt-1 text-[0.65rem] text-brand-yellow">Consultante RH · TPE & PME</p>
+            <p className="mt-4 max-w-xs text-sm text-on-brand/85">L'humain au cœur de votre performance.</p>
+            <p className="mt-2 max-w-xs text-sm text-on-brand/85">Basée à Jargeau (45), en visio ou en présentiel.</p>
           </div>
         </div>
         <div>
@@ -31,7 +30,7 @@ export function SiteFooter() {
         <div>
           <p className="label-caps text-[0.65rem] text-brand-yellow">Valeurs</p>
           <p className="mt-4 text-sm text-on-brand/85">Bienveillance · Efficacité · Agilité</p>
-          <p className="mt-6 text-xs text-on-brand/70">© {new Date().getFullYear()} Vanessa Allain</p>
+          <p className="mt-6 text-xs text-on-brand/70">© {new Date().getFullYear()} Vanessa ALLAIN</p>
         </div>
       </div>
     </footer>
