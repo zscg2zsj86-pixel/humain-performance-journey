@@ -3,7 +3,7 @@
 export const BOOKING_URL = "#rdv"; // TODO: remplacer par le lien de prise de RDV (Calendly, etc.)
 
 export type OfferSlug = "clarte" | "stabilite" | "serenite";
-export type OfferTone = "amber" | "orange" | "red";
+export type OfferTone = "orange" | "amber" | "sand";
 
 export interface Step {
   title: string;
@@ -180,7 +180,7 @@ const DISCOUNT_CLARTE = [
 ];
 
 const TARGET =
-  "Dirigeant d'une TPE/PME jusqu'à 40 salariés (ou cumulés sur plusieurs sociétés), en France, sans responsable RH dédié";
+  "Dirigeant d'une TPE/PME jusqu'à 40 salariés\n(ou cumulés sur plusieurs sociétés), en France, sans responsable RH dédié";
 
 export const OFFERS: Offer[] = [
   {
@@ -188,7 +188,7 @@ export const OFFERS: Offer[] = [
     number: "01",
     name: "CLARTÉ",
     tagline: "L'audit RH",
-    tone: "amber",
+    tone: "orange",
     stage: "Voir clair",
     heroLead:
       "Obtenez une vision à 360° de vos RH. On identifie précisément ce qui fonctionne, ce qui vous met en risque et le plan d'actions à déployer,\npar ordre de priorités.",
@@ -319,7 +319,7 @@ export const OFFERS: Offer[] = [
     number: "02",
     name: "STABILITÉ",
     tagline: "Le cadre et les outils",
-    tone: "orange",
+    tone: "amber",
     stage: "Structurer",
     heroLead:
       "Fini le flou et la dispersion. On pose des bases solides, des processus clairs et des outils de suivi, pour gérer vos RH facilement et rapidement au quotidien.",
@@ -453,7 +453,7 @@ export const OFFERS: Offer[] = [
     number: "03",
     name: "SÉRÉNITÉ",
     tagline: "1 RH externalisée dédiée",
-    tone: "red",
+    tone: "sand",
     stage: "Déléguer",
     heroLead:
       "Vous n'êtes plus seul. Vous confiez la RH à une experte qui assure votre conformité réglementaire. Vous vous libérez du temps précieux, tout en sécurisant votre entreprise.",
@@ -576,30 +576,52 @@ export function getOffer(slug: OfferSlug): Offer {
   return offer;
 }
 
-// Classes par tonalité — même structure pour les 3 offres, seule la couleur d'accent varie.
-export const TONE: Record<
-  OfferTone,
-  { badge: string; bar: string; text: string; soft: string; ring: string }
-> = {
-  amber: {
-    badge: "bg-brand-amber text-brand-red",
-    bar: "bg-brand-amber",
-    text: "text-brand-orange",
-    soft: "bg-brand-cream",
-    ring: "ring-brand-amber",
-  },
+// Couleur dominante de chaque offre (encarts, pages, boutons du menu) :
+// CLARTÉ = orange de la bannière, STABILITÉ = jaune du contour photo, SÉRÉNITÉ = beige du parcours.
+// Même structure pour les 3 offres, seules les couleurs changent.
+export interface ToneClasses {
+  /** Fond dominant + couleurs de texte adaptées (utilitaire surface-* de styles.css) */
+  surface: string;
+  /** Bouton de l'offre dans le menu du haut */
+  nav: string;
+  /** Pastilles et coches posées sur le fond de l'offre */
+  badge: string;
+  /** Bordure de l'encart */
+  border: string;
+  /** Variante du bouton principal sur ce fond */
+  cta: "cta" | "ctaLight";
+  /** Couleur des rubans sur ce fond */
+  squiggle: "amber" | "yellow";
+  /** Fonds clairs qui alternent d'une section à l'autre sur la page de l'offre */
+  panels: [string, string, string, string];
+}
+
+export const TONE: Record<OfferTone, ToneClasses> = {
   orange: {
-    badge: "bg-brand-orange text-on-brand",
-    bar: "bg-brand-orange",
-    text: "text-brand-orange",
-    soft: "bg-brand-sand",
-    ring: "ring-brand-orange",
+    surface: "surface-clarte",
+    nav: "bg-brand-ember text-on-brand hover:bg-brand-red",
+    badge: "bg-brand-yellow text-brand-red",
+    border: "border-brand-ember",
+    cta: "ctaLight",
+    squiggle: "amber",
+    panels: ["bg-card", "bg-brand-cream", "bg-brand-sand", "bg-brand-rose-soft"],
   },
-  red: {
+  amber: {
+    surface: "surface-stabilite",
+    nav: "bg-brand-amber text-brand-red hover:bg-brand-yellow",
     badge: "bg-brand-red text-brand-yellow",
-    bar: "bg-brand-red",
-    text: "text-brand-red",
-    soft: "bg-brand-rose/25",
-    ring: "ring-brand-red",
+    border: "border-brand-amber",
+    cta: "cta",
+    squiggle: "yellow",
+    panels: ["bg-card", "bg-brand-cream", "bg-brand-rose-soft", "bg-brand-sand"],
+  },
+  sand: {
+    surface: "surface-serenite",
+    nav: "border border-brand-amber bg-brand-sand text-brand-red hover:bg-brand-cream",
+    badge: "bg-brand-orange text-on-brand",
+    border: "border-brand-amber",
+    cta: "cta",
+    squiggle: "amber",
+    panels: ["bg-card", "bg-brand-cream", "bg-brand-rose-soft", "bg-background"],
   },
 };
