@@ -8,10 +8,10 @@ import { Squiggle } from "./Squiggle";
 import { Eyebrow, Hl } from "./Typography";
 
 /** Bandeau crème du bas de la bannière */
-export function ValuesStrip() {
+export function ValuesStrip({ className }: { className?: string }) {
   const items = [`+${EXPERTISE.years} d'expérience RH`, "Conseil RH", "TPE & PME", `${EXPERTISE.groups} · ${EXPERTISE.companies}`];
   return (
-    <div className="bg-brand-sand">
+    <div className={cn("bg-brand-sand", className)}>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-4 md:justify-end md:px-8">
         {items.map((t, i) => (
           <span key={t} className="flex items-center gap-6">
