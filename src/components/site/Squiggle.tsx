@@ -17,7 +17,7 @@ interface SquiggleProps {
   variant?: SquiggleVariant;
   className?: string;
   /** Couleur du trait principal */
-  tone?: "amber" | "yellow";
+  tone?: "amber" | "yellow" | undefined;
   strokeWidth?: number;
   animated?: boolean;
 }
