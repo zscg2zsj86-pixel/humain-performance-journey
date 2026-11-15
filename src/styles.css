@@ -70,6 +70,12 @@
   --color-brand-sand: var(--brand-sand);
   --color-brand-ink: var(--brand-ink);
   --color-on-brand: var(--on-brand);
+  --color-brand-rose-soft: var(--brand-rose-soft);
+
+  /* Text tokens that adapt to the coloured surface they sit on (offer backgrounds) */
+  --color-surface-fg: var(--surface-fg);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-accent: var(--surface-accent);
 
   --shadow-offset: var(--shadow-offset-value);
   --shadow-soft: var(--shadow-soft-value);
@@ -90,6 +96,14 @@
   --brand-sand: oklch(0.938 0.034 76); /* banner strip */
   --brand-ink: oklch(0.221 0.039 38.4);
   --on-brand: oklch(0.99 0.01 85);
+  --brand-rose-soft: color-mix(in oklab, var(--brand-rose) 30%, var(--card));
+
+  /* Defaults for surface-aware text and highlighter */
+  --surface-fg: var(--foreground);
+  --surface-muted: var(--muted-foreground);
+  --surface-accent: var(--brand-orange);
+  --hl-fg: var(--brand-red);
+  --hl-mark: var(--brand-yellow);
 
   --background: oklch(0.975 0.018 81.3);
   --foreground: var(--brand-ink);
@@ -150,11 +164,11 @@
 @utility hl {
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--brand-red);
+  color: var(--hl-fg);
   background-image: linear-gradient(
     transparent 52%,
-    var(--brand-yellow) 52%,
-    var(--brand-yellow) 92%,
+    var(--hl-mark) 52%,
+    var(--hl-mark) 92%,
     transparent 92%
   );
   box-decoration-break: clone;
@@ -228,6 +242,63 @@
   }
 }
 
+/* Banner texture: mottled paper with light and dark speckles (stronger than grain) */
+@utility texture {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.55;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='t'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='discrete' tableValues='0 0.2 0.45 0.55 0.8 1'/><feFuncG type='discrete' tableValues='0 0.2 0.45 0.55 0.8 1'/><feFuncB type='discrete' tableValues='0 0.2 0.45 0.55 0.8 1'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23t)'/></svg>");
+  }
+}
+
+/* Offer surfaces: each offer has one dominant background, text tokens follow it */
+@utility surface-clarte {
+  background-color: var(--brand-ember);
+  --surface-fg: var(--on-brand);
+  --surface-muted: color-mix(in oklab, var(--on-brand) 88%, transparent);
+  --surface-accent: var(--brand-yellow);
+  --hl-fg: var(--brand-yellow);
+  --hl-mark: var(--brand-red);
+  color: var(--surface-fg);
+}
+
+@utility surface-stabilite {
+  background-color: var(--brand-amber);
+  --surface-fg: var(--brand-ink);
+  --surface-muted: color-mix(in oklab, var(--brand-ink) 82%, transparent);
+  --surface-accent: var(--brand-red);
+  --hl-fg: var(--brand-red);
+  --hl-mark: var(--brand-cream);
+  color: var(--surface-fg);
+}
+
+@utility surface-serenite {
+  background-color: var(--brand-sand);
+  --surface-fg: var(--brand-ink);
+  --surface-muted: var(--muted-foreground);
+  --surface-accent: var(--brand-orange);
+  --hl-fg: var(--brand-red);
+  --hl-mark: var(--brand-yellow);
+  color: var(--surface-fg);
+}
+
+/* Light card inside a coloured surface: restores the default text tokens */
+@utility surface-light {
+  --surface-fg: var(--foreground);
+  --surface-muted: var(--muted-foreground);
+  --surface-accent: var(--brand-orange);
+  --hl-fg: var(--brand-red);
+  --hl-mark: var(--brand-yellow);
+  color: var(--foreground);
+}
+
 @utility band-brand {
   background-color: var(--brand-ember);
   color: var(--on-brand);
@@ -235,7 +306,21 @@
 
 @keyframes float-soft {
   0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
-  50% { transform: translateY(-8px) rotate(var(--tilt, 0deg)); }
+  25% { transform: translate(4px, -10px) rotate(calc(var(--tilt, 0deg) + 3deg)); }
+  50% { transform: translate(0, -18px) rotate(var(--tilt, 0deg)); }
+  75% { transform: translate(-4px, -9px) rotate(calc(var(--tilt, 0deg) - 3deg)); }
+}
+
+/* Alarm-clock wiggle: a quick ring, then a pause */
+@keyframes alarm-ring {
+  0%, 62%, 100% { transform: rotate(0deg) scale(1); }
+  64% { transform: rotate(-7deg) scale(1.05); }
+  67% { transform: rotate(7deg) scale(1.05); }
+  70% { transform: rotate(-6deg) scale(1.05); }
+  73% { transform: rotate(6deg) scale(1.05); }
+  76% { transform: rotate(-4deg) scale(1.04); }
+  79% { transform: rotate(4deg) scale(1.03); }
+  82% { transform: rotate(0deg) scale(1); }
 }
 
 @keyframes draw-line {
@@ -249,7 +334,12 @@
 }
 
 @utility animate-float {
-  animation: float-soft 6s ease-in-out infinite;
+  animation: float-soft 4.5s ease-in-out infinite;
+}
+
+@utility animate-alarm {
+  animation: alarm-ring 3.2s ease-in-out infinite;
+  transform-origin: 50% 60%;
 }
 
 @utility animate-draw {
@@ -263,6 +353,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
+  .animate-alarm,
   .animate-draw,
   .animate-rise {
     animation: none;
