@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vanessa Allain — Spécialiste RH" },
+      { title: "Vanessa Allain — Consultante RH" },
       { name: "description", content: "Conseil RH pour les dirigeants de TPE & PME." },
       { name: "author", content: "Vanessa Allain" },
-      { property: "og:title", content: "Vanessa Allain — Spécialiste RH" },
+      { property: "og:title", content: "Vanessa Allain — Consultante RH" },
       { property: "og:description", content: "Conseil RH pour les dirigeants de TPE & PME." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

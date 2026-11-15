@@ -301,6 +301,11 @@
 
 @utility band-brand {
   background-color: var(--brand-ember);
+  --surface-fg: var(--on-brand);
+  --surface-muted: color-mix(in oklab, var(--on-brand) 88%, transparent);
+  --surface-accent: var(--brand-yellow);
+  --hl-fg: var(--brand-yellow);
+  --hl-mark: var(--brand-red);
   color: var(--on-brand);
 }
 
