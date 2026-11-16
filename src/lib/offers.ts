@@ -439,7 +439,12 @@ export const OFFERS: Offer[] = [
       "Pas de mise à jour automatique liée à l'évolution réglementaire (SÉRÉNITÉ le prévoit)",
       "Pas de mise en conformité rétroactive sur des éléments juridiques du passé qui ne peuvent plus être rattrapés",
     ],
-    faq: [],
+    faq: [
+      {
+        q: "Pourquoi faut-il avoir réalisé CLARTÉ avant STABILITÉ - Confort ?",
+        a: "CLARTÉ permet d'identifier ce qui est conforme, ce qui doit être corrigé et les priorités d'action dans votre entreprise. STABILITÉ - Confort s'appuie sur cet audit pour mettre en place un système RH structuré avec vos propres données. Sans cette vision préalable de votre situation, je ne peux pas garantir la conformité RH sur le périmètre défini ensemble",
+      },
+    ],
     closing:
       "STABILITÉ a pour seul objectif de vous faire bénéficier d'un service RH structuré, qui vous permettra de sécuriser, gérer facilement et rapidement vos RH au quotidien.",
     seo: {
@@ -557,7 +562,12 @@ export const OFFERS: Offer[] = [
     excludes: [
       "Pas de mise en conformité rétroactive sur des éléments juridiques du passé qui ne peuvent plus être rattrapés",
     ],
-    faq: [],
+    faq: [
+      {
+        q: "Pourquoi faut-il avoir réalisé CLARTÉ et STABILITÉ - Confort avant SÉRÉNITÉ ?",
+        a: "CLARTÉ identifie les risques et les actions à mener, puis STABILITÉ - Confort met vos RH en ordre avec vos propres données. SÉRÉNITÉ prend ensuite le relais pour gérer vos RH au quotidien et maintenir leur conformité dans le temps. Sans cet audit et cette structuration préalables, je ne peux pas garantir la conformité RH sur le périmètre défini ensemble",
+      },
+    ],
     closing:
       "SÉRÉNITÉ n'a qu'un seul objectif : que vous ne soyez plus seul. Vous confiez la RH à une experte qui assure votre conformité réglementaire, et vous libérez du temps précieux tout en sécurisant votre entreprise.",
     seo: {
