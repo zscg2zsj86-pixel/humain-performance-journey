@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { BOOKING_URL, CLOSING_WORDS, EXPERTISE, TESTIMONIAL, TONE, type Offer, type OfferTone } from "@/lib/offers";
 import { cn } from "@/lib/utils";
 import { Squiggle } from "./Squiggle";
-import { Eyebrow, Hl } from "./Typography";
+import { Eyebrow, Hl, RichText } from "./Typography";
 
 /** Bandeau crème du bas de la bannière */
 export function ValuesStrip({ className }: { className?: string }) {
@@ -16,7 +16,7 @@ export function ValuesStrip({ className }: { className?: string }) {
         {items.map((t, i) => (
           <span key={t} className="flex items-center gap-6">
             {i > 0 && <span className="hidden h-4 w-0.5 bg-brand-orange md:block" aria-hidden="true" />}
-            <span className="label-caps text-[0.7rem] tracking-[0.3em] text-brand-orange md:text-xs">{t}</span>
+            <span className="label-caps text-[0.7rem] font-extrabold! tracking-[0.3em] text-brand-orange md:text-xs">{t}</span>
           </span>
         ))}
       </div>
@@ -28,13 +28,13 @@ export function Testimonial({ className }: { className?: string }) {
   return (
     <section className={cn("px-5 py-20 md:px-8", className)}>
       <figure className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-brand-red px-8 py-14 text-on-brand shadow-soft md:px-16">
-        <Squiggle variant="wave" tone="yellow" className="absolute -right-16 -top-20 size-56 opacity-90" strokeWidth={22} />
-        <Quote className="size-10 text-brand-yellow" aria-hidden="true" />
-        <Eyebrow className="mt-6 text-brand-yellow">Avis de dirigeant</Eyebrow>
-        <blockquote className="mt-4 text-xl font-medium leading-relaxed md:text-2xl">
+        <Squiggle tone="yellow" className="absolute right-0 top-0 w-40" strokeWidth={36} />
+        <Quote className="relative size-10 text-brand-yellow" aria-hidden="true" />
+        <Eyebrow className="relative mt-6 text-brand-yellow">Avis de dirigeant</Eyebrow>
+        <blockquote className="relative mt-4 text-xl font-medium leading-relaxed md:text-2xl">
           « {TESTIMONIAL.quote} »
         </blockquote>
-        <figcaption className="mt-8 flex flex-wrap items-baseline gap-x-3 text-sm">
+        <figcaption className="relative mt-8 flex flex-wrap items-baseline gap-x-3 text-sm">
           <span className="font-semibold">{TESTIMONIAL.author}, {TESTIMONIAL.company}</span>
           <span className="text-on-brand/75">— {TESTIMONIAL.context}</span>
         </figcaption>
@@ -45,20 +45,20 @@ export function Testimonial({ className }: { className?: string }) {
 
 /**
  * Bloc final de réassurance + CTA, identique sur toutes les pages.
- * `surface` permet de le poser sur le fond de l'offre (sinon : orange texturé de la bannière).
+ * Sans `surface` : orange texturé de la bannière. Avec `surface` : il reprend le fond de la page de l'offre.
  */
 export function BookingSection({ objective, surface }: { objective?: string; surface?: OfferTone }) {
   const tone = surface ? TONE[surface] : undefined;
   return (
-    <section
-      id="rdv"
-      className={cn(
-        "relative overflow-hidden px-5 py-24 md:px-8",
-        tone ? tone.surface : "texture band-brand",
-      )}
-    >
-      <Squiggle variant="knot" tone={tone?.squiggle} className="absolute -bottom-16 -left-28 hidden size-96 md:block" strokeWidth={32} />
-      <Squiggle variant="ribbon" tone={tone?.squiggle} className="absolute -right-20 -top-20 size-64 md:size-96" strokeWidth={32} />
+    <section id="rdv" className={cn("relative overflow-hidden px-5 py-24 md:px-8", !tone && "band-brand")}>
+      <Squiggle
+        variant="knot"
+        flip="y"
+        tone={tone?.squiggle}
+        className="absolute bottom-0 left-0 hidden w-64 md:block lg:w-72"
+        strokeWidth={48}
+      />
+      <Squiggle variant="ribbon" tone={tone?.squiggle} className="absolute right-0 top-0 w-36 md:w-56" strokeWidth={48} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <img
           src={businessCard.url}
@@ -69,18 +69,23 @@ export function BookingSection({ objective, surface }: { objective?: string; sur
           loading="lazy"
         />
         <div>
-          {objective && <p className="mb-6 text-lg text-surface-muted">{objective}</p>}
+          {objective && <RichText text={objective} className="mb-6 text-lg text-surface-muted" />}
           <h2 className="text-3xl font-semibold leading-tight md:text-5xl">
-            Réservez votre <Hl inverse={!tone || tone.cta === "ctaLight"}>RDV découverte</Hl> de 30 min,{" "}
-            <span className="font-normal">pour discuter de votre situation.</span>
+            Réservez votre
+            <br />
+            <Hl inverse={!tone || tone.cta === "ctaLight"}>RDV découverte</Hl>
+            <br />
+            de 30 min, <span className="font-normal">pour discuter de votre situation</span>
           </h2>
-          <p className="mt-5 max-w-xl text-surface-muted">{CLOSING_WORDS}</p>
+          <RichText text={CLOSING_WORDS} className="mt-5 max-w-xl text-surface-muted" />
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button asChild variant={tone?.cta ?? "ctaLight"} size="xl">
-              <a href={BOOKING_URL}>
-                Réserver mon créneau <ArrowRight />
-              </a>
-            </Button>
+            <span className="animate-alarm inline-block">
+              <Button asChild variant={tone?.cta ?? "ctaLight"} size="xl">
+                <a href={BOOKING_URL}>
+                  Réserver mon créneau <ArrowRight />
+                </a>
+              </Button>
+            </span>
             <span className="label-caps text-[0.65rem] text-surface-accent">— Vanessa ALLAIN</span>
           </div>
         </div>
@@ -100,12 +105,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
         tone.border,
       )}
     >
-      <Squiggle
-        variant="wave"
-        tone={tone.squiggle}
-        className="absolute -right-14 -top-16 size-40 opacity-80"
-        strokeWidth={22}
-      />
+      <Squiggle tone={tone.squiggle} className="absolute right-0 top-0 w-32" strokeWidth={40} />
       <div className="relative flex flex-1 flex-col p-7 md:p-8">
         <div className="flex items-center justify-between">
           <span className={cn("label-caps rounded-full px-3 py-1.5 text-[0.65rem]", tone.badge)}>
@@ -116,7 +116,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
           <Hl>{offer.name}</Hl>
         </h3>
         <p className="mt-2 text-lg font-medium text-surface-muted">{offer.tagline}</p>
-        <p className="mt-5 whitespace-pre-line text-[0.95rem] leading-relaxed">{offer.cardSummary}</p>
+        <RichText text={offer.cardSummary} className="mt-5 text-[0.95rem] leading-relaxed" />
         <ul className="mt-6 space-y-3">
           {offer.cardPoints.map((p) => (
             <li key={p} className="flex gap-3 text-sm">
@@ -132,7 +132,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
             <p className="label-caps text-[0.6rem] text-brand-red">{offer.priceLabel}</p>
             <p className="mt-1 text-xs text-muted-foreground">{offer.priceNote}</p>
           </div>
-          <Button asChild variant={tone.cta} size="xl" className="w-full">
+          <Button asChild variant={tone.cardCta} size="xl" className="w-full">
             <Link to={`/${offer.slug}`}>
               Découvrir {offer.name} <ArrowRight />
             </Link>
