@@ -687,7 +687,9 @@ export interface ToneClasses {
   /** Bordure de l'encart */
   border: string;
   /** Variante du bouton principal sur ce fond */
-  cta: "cta" | "ctaLight" | "ctaAmber";
+  cta: "cta" | "ctaLight";
+  /** Bouton « Découvrir … » de l'encart offre */
+  cardCta: "cta" | "ctaLight" | "ctaAmber";
   /** Couleur des rubans sur ce fond */
   squiggle: SquiggleTone;
   /** Fond des cartes « blanches » posées sur la page de l'offre */
@@ -705,6 +707,7 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     badge: "bg-brand-yellow text-brand-red",
     border: "border-brand-ember",
     cta: "ctaLight",
+    cardCta: "ctaLight",
     squiggle: "amber",
     card: "bg-card",
     page: "",
@@ -716,6 +719,7 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     badge: "bg-brand-red text-brand-yellow",
     border: "border-brand-amber",
     cta: "cta",
+    cardCta: "cta",
     squiggle: "orange",
     card: "bg-brand-sand",
     page: "texture",
@@ -726,7 +730,8 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     nav: "border border-brand-amber bg-brand-sand text-brand-red hover:bg-brand-cream",
     badge: "bg-brand-orange text-on-brand",
     border: "border-brand-amber",
-    cta: "ctaAmber",
+    cta: "cta",
+    cardCta: "ctaAmber",
     squiggle: "amber",
     card: "bg-card",
     page: "texture",
