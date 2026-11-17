@@ -1,61 +1,112 @@
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
-const PATHS = {
-  loop: "M -20 290 C 40 220, 90 150, 120 110 C 160 60, 240 40, 250 90 C 260 140, 170 170, 140 130 C 110 90, 200 30, 290 55",
-  wave: "M 10 150 C 50 50, 90 50, 110 150 C 130 250, 170 250, 190 150 C 210 50, 250 50, 290 150",
-  hook: "M 200 10 C 110 20, 90 95, 160 125 C 235 160, 215 250, 110 292",
-  /** Nœud de la bannière (gauche) */
-  knot: "M -30 320 C 30 260, 90 210, 150 175 C 230 130, 285 80, 245 40 C 200 0, 110 40, 105 110 C 100 185, 200 200, 245 140 C 275 100, 290 40, 330 -20",
-  /** Ruban en S de la bannière (droite) */
-  ribbon: "M 70 -20 C 10 60, 40 130, 130 140 C 230 150, 270 200, 230 260 C 200 300, 170 310, 160 330",
-  curl: "M 20 260 C 10 180, 80 150, 120 190 C 160 230, 230 200, 200 140 C 170 80, 90 120, 140 60 C 170 25, 230 20, 280 40",
+/**
+ * Rubans de la bannière. Chaque forme est dessinée pour un coin : ses deux bouts sortent
+ * par les deux bords de ce coin (jamais à l'intérieur de la page). Le conteneur doit être
+ * en overflow-hidden et le SVG collé au coin indiqué.
+ * Les tracés en plusieurs couches se recouvrent dans l'ordre : au croisement du nœud,
+ * l'ombre du brin du dessus passe sur le brin du dessous (comme sur la bannière).
+ */
+const SHAPES = {
+  /** Nœud de la bannière — coin haut-gauche : entre par le bord gauche (en bas), sort par le haut */
+  knot: {
+    w: 400,
+    h: 600,
+    layers: [
+      "M -90 650 C -30 510, 15 310, 95 178 C 130 122, 172 96, 240 92 C 322 88, 372 116, 362 156 C 352 196, 282 206, 212 200",
+      "M 212 200 C 150 196, 110 175, 104 130 C 98 80, 130 32, 200 18 C 270 4, 330 -10, 380 -110",
+    ],
+  },
+  /** Ruban en S de la bannière — coin haut-droit : entre par le haut, sort par le bord droit (en bas) */
+  ribbon: {
+    w: 300,
+    h: 600,
+    layers: [
+      "M 72 -70 C 56 40, 48 122, 104 160 C 150 192, 202 140, 252 110 C 302 80, 362 100, 364 150",
+      "M 364 150 C 364 202, 262 222, 202 252 C 122 292, 88 342, 98 402 C 110 472, 200 532, 400 566",
+    ],
+  },
+  /** Petit ruban d'angle — coin haut-droit : entre par le haut, sort par le bord droit */
+  corner: {
+    w: 300,
+    h: 300,
+    layers: ["M 70 -70 C 72 50, 136 104, 192 72 C 246 42, 256 142, 380 150"],
+  },
 } as const;
 
-export type SquiggleVariant = keyof typeof PATHS;
+const TONES = {
+  /** Ruban jaune de la bannière, ombre orange */
+  amber: { main: "stroke-brand-amber", shadow: "stroke-brand-orange" },
+  yellow: { main: "stroke-brand-yellow", shadow: "stroke-brand-orange" },
+  /** STABILITÉ : ruban orange, ombre jaune clair */
+  orange: { main: "stroke-brand-orange", shadow: "stroke-brand-cream" },
+  rose: { main: "stroke-brand-rose", shadow: "stroke-brand-orange" },
+} as const;
+
+export type SquiggleVariant = keyof typeof SHAPES;
+export type SquiggleTone = keyof typeof TONES;
 
 interface SquiggleProps {
   variant?: SquiggleVariant;
+  /** Miroir pour changer de coin : x = gauche/droite, y = haut/bas */
+  flip?: "x" | "y" | "xy";
+  tone?: SquiggleTone;
   className?: string;
-  /** Couleur du trait principal */
-  tone?: "amber" | "yellow" | undefined;
+  style?: CSSProperties;
   strokeWidth?: number;
   animated?: boolean;
 }
 
-/** Trait manuscrit de la DA : trait jaune avec son ombre orange décalée. */
 export function Squiggle({
-  variant = "loop",
+  variant = "corner",
+  flip,
+  tone = "amber",
   className,
-  tone,
-  strokeWidth = 26,
+  style,
+  strokeWidth = 44,
   animated = false,
 }: SquiggleProps) {
-  const d = PATHS[variant];
+  const shape = SHAPES[variant];
+  const colors = TONES[tone];
+  const geometry =
+    flip === "x"
+      ? `translate(${shape.w} 0) scale(-1 1)`
+      : flip === "y"
+        ? `translate(0 ${shape.h}) scale(1 -1)`
+        : flip === "xy"
+          ? `translate(${shape.w} ${shape.h}) scale(-1 -1)`
+          : undefined;
+  // L'ombre reste toujours décalée en bas à gauche, quel que soit le coin.
+  const offset = Math.round(strokeWidth * 0.28);
   return (
     <svg
-      viewBox="0 0 300 300"
+      viewBox={`0 0 ${shape.w} ${shape.h}`}
       fill="none"
       aria-hidden="true"
-      className={cn("pointer-events-none overflow-visible", className)}
+      className={cn("pointer-events-none h-auto overflow-visible", className)}
+      style={style}
     >
-      <path
-        d={d}
-        transform="translate(-8 8)"
-        className={cn("stroke-brand-orange", animated && "animate-draw")}
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d={d}
-        className={cn(
-          tone === "yellow" ? "stroke-brand-yellow" : "stroke-brand-amber",
-          animated && "animate-draw",
-        )}
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      {shape.layers.map((d, i) => {
+        const anim = animated ? { animationDelay: `${i * 0.8}s` } : undefined;
+        const common = {
+          d,
+          transform: geometry,
+          strokeWidth,
+          strokeLinecap: "round" as const,
+          strokeLinejoin: "round" as const,
+          pathLength: 1,
+          style: anim,
+        };
+        return (
+          <g key={d}>
+            <g transform={`translate(${-offset} ${offset})`}>
+              <path {...common} className={cn(colors.shadow, animated && "animate-draw")} />
+            </g>
+            <path {...common} className={cn(colors.main, animated && "animate-draw")} />
+          </g>
+        );
+      })}
     </svg>
   );
 }

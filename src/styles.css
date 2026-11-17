@@ -259,17 +259,7 @@
 }
 
 /* Offer surfaces: each offer has one dominant background, text tokens follow it */
-/*
- * Banner paper texture, cut from Vanessa's banner (asset: src/assets/texture_banniere.jpg.asset.json).
- * Used on every red-orange surface so they all match the banner exactly.
- */
-@utility texture-banner {
-  background-color: var(--brand-ember);
-  background-image: url("/__l5e/assets-v1/72b73f93-7841-4d54-a96a-61afbcbce53d/texture_banniere.jpg");
-  background-size: 640px 168px;
-  background-repeat: repeat;
-}
-
+/* Red-orange surfaces use the paper texture cut from Vanessa's banner (src/assets/texture_banniere.jpg.asset.json) */
 @utility surface-clarte {
   background-color: var(--brand-ember);
   background-image: url("/__l5e/assets-v1/72b73f93-7841-4d54-a96a-61afbcbce53d/texture_banniere.jpg");
