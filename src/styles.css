@@ -259,8 +259,21 @@
 }
 
 /* Offer surfaces: each offer has one dominant background, text tokens follow it */
+/*
+ * Banner paper texture, cut from Vanessa's banner (asset: src/assets/texture_banniere.jpg.asset.json).
+ * Used on every red-orange surface so they all match the banner exactly.
+ */
+@utility texture-banner {
+  background-color: var(--brand-ember);
+  background-image: url("/__l5e/assets-v1/72b73f93-7841-4d54-a96a-61afbcbce53d/texture_banniere.jpg");
+  background-size: 640px 168px;
+  background-repeat: repeat;
+}
+
 @utility surface-clarte {
   background-color: var(--brand-ember);
+  background-image: url("/__l5e/assets-v1/72b73f93-7841-4d54-a96a-61afbcbce53d/texture_banniere.jpg");
+  background-size: 640px 168px;
   --surface-fg: var(--on-brand);
   --surface-muted: color-mix(in oklab, var(--on-brand) 88%, transparent);
   --surface-accent: var(--brand-yellow);
@@ -301,6 +314,8 @@
 
 @utility band-brand {
   background-color: var(--brand-ember);
+  background-image: url("/__l5e/assets-v1/72b73f93-7841-4d54-a96a-61afbcbce53d/texture_banniere.jpg");
+  background-size: 640px 168px;
   --surface-fg: var(--on-brand);
   --surface-muted: color-mix(in oklab, var(--on-brand) 88%, transparent);
   --surface-accent: var(--brand-yellow);
@@ -311,25 +326,23 @@
 
 @keyframes float-soft {
   0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
-  25% { transform: translate(4px, -10px) rotate(calc(var(--tilt, 0deg) + 3deg)); }
-  50% { transform: translate(0, -18px) rotate(var(--tilt, 0deg)); }
-  75% { transform: translate(-4px, -9px) rotate(calc(var(--tilt, 0deg) - 3deg)); }
+  25% { transform: translate(1px, -3px) rotate(calc(var(--tilt, 0deg) + 1deg)); }
+  50% { transform: translate(0, -5px) rotate(var(--tilt, 0deg)); }
+  75% { transform: translate(-1px, -3px) rotate(calc(var(--tilt, 0deg) - 1deg)); }
 }
 
-/* Alarm-clock wiggle: a quick ring, then a pause */
+/* Alarm-clock wiggle: a short, gentle ring, then a long pause */
 @keyframes alarm-ring {
-  0%, 62%, 100% { transform: rotate(0deg) scale(1); }
-  64% { transform: rotate(-7deg) scale(1.05); }
-  67% { transform: rotate(7deg) scale(1.05); }
-  70% { transform: rotate(-6deg) scale(1.05); }
-  73% { transform: rotate(6deg) scale(1.05); }
-  76% { transform: rotate(-4deg) scale(1.04); }
-  79% { transform: rotate(4deg) scale(1.03); }
-  82% { transform: rotate(0deg) scale(1); }
+  0%, 86%, 100% { transform: rotate(0deg) scale(1); }
+  88% { transform: rotate(-3deg) scale(1.02); }
+  90% { transform: rotate(3deg) scale(1.02); }
+  92% { transform: rotate(-2.5deg) scale(1.02); }
+  94% { transform: rotate(2deg) scale(1.01); }
+  96% { transform: rotate(0deg) scale(1); }
 }
 
 @keyframes draw-line {
-  from { stroke-dashoffset: 1200; }
+  from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
 
@@ -339,17 +352,17 @@
 }
 
 @utility animate-float {
-  animation: float-soft 4.5s ease-in-out infinite;
+  animation: float-soft 6s ease-in-out infinite;
 }
 
 @utility animate-alarm {
-  animation: alarm-ring 3.2s ease-in-out infinite;
+  animation: alarm-ring 8s ease-in-out infinite;
   transform-origin: 50% 60%;
 }
 
 @utility animate-draw {
-  stroke-dasharray: 1200;
-  animation: draw-line 2.4s ease-out both;
+  stroke-dasharray: 1 1.01;
+  animation: draw-line 1.6s ease-out both;
 }
 
 @utility animate-rise {
