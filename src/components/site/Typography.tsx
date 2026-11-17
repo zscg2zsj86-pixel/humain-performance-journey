@@ -21,7 +21,7 @@ export function SectionTitle({
   return (
     <div className={cn(align === "center" && "mx-auto text-center", "max-w-3xl", className)}>
       {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
-      <h2 className="text-3xl font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-[2.75rem]">
+      <h2 className="whitespace-pre-line text-3xl font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-[2.75rem]">
         {children}
       </h2>
     </div>
@@ -52,4 +52,39 @@ export function FourRTitle({ word }: { word: string }) {
 
 export function Sub({ children, className }: { children: ReactNode; className?: string }) {
   return <span className={cn("hl-sub text-base md:text-lg", className)}>{children}</span>;
+}
+
+/** Met en gras les passages entre **…** */
+function withBold(line: string): ReactNode[] {
+  return line.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part));
+}
+
+/**
+ * Texte des offres : chaque \n est un retour à la ligne, **mot** passe en gras,
+ * une ligne qui commence par « – » ou « • » devient une puce (« • » = sous-puce).
+ */
+export function RichText({ text, className }: { text: string; className?: string }) {
+  return (
+    <span className={cn("block", className)}>
+      {text.split("\n").map((line, i) => {
+        const bullet = /^([–•]) (.*)$/.exec(line);
+        if (bullet) {
+          const sub = bullet[1] === "•";
+          return (
+            <span key={i} className={cn("relative block", sub ? "pl-9" : "pl-4")}>
+              <span className={cn("absolute", sub ? "left-4" : "left-0")} aria-hidden="true">
+                {bullet[1]}
+              </span>
+              {withBold(bullet[2])}
+            </span>
+          );
+        }
+        return (
+          <span key={i} className="block">
+            {withBold(line)}
+          </span>
+        );
+      })}
+    </span>
+  );
 }
