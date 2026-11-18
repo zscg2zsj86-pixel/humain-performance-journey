@@ -67,8 +67,9 @@ export function Squiggle({
   strokeWidth = 44,
   animated = false,
 }: SquiggleProps) {
-  const shape = SHAPES[variant];
-  const colors = TONES[tone];
+  // Repli sûr si une ancienne forme ou couleur (ex. « wave ») est encore demandée
+  const shape = (SHAPES as Record<string, (typeof SHAPES)[SquiggleVariant]>)[variant] ?? SHAPES.corner;
+  const colors = (TONES as Record<string, (typeof TONES)[SquiggleTone]>)[tone] ?? TONES.amber;
   const geometry =
     flip === "x"
       ? `translate(${shape.w} 0) scale(-1 1)`
