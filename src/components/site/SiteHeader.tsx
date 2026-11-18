@@ -37,9 +37,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant="cta" size="lg" className="hidden h-11 px-6 text-xs sm:inline-flex">
-            <a href={BOOKING_URL}>RDV découverte</a>
-          </Button>
+          <span className="animate-alarm hidden sm:inline-block">
+            <Button asChild variant="cta" size="lg" className="h-11 px-6 text-xs">
+              <a href={BOOKING_URL}>RDV découverte</a>
+            </Button>
+          </span>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Ouvrir le menu">

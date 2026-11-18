@@ -33,3 +33,5 @@ use the editor.
 - All offer copy lives in `src/lib/offers.ts`; pages read from it so the three offers never drift apart.
 - The three offer pages share one template (`src/components/offer/OfferPage.tsx`); change layout there, not per page, to keep them visually consistent.
 - Brand styles (highlighter titles, pills, grain, squiggles) are defined as utilities in `src/styles.css`; components use those, never ad hoc colours.
+- Decorative ribbons use `Squiggle` corner shapes anchored flush to an `overflow-hidden` container corner so both ends exit through container edges.
+- Offer copy in `src/lib/offers.ts` uses a tiny markup rendered by `RichText` (`\n` line break, `**bold**`, leading `– `/`• ` bullets) so copy edits never need template changes.

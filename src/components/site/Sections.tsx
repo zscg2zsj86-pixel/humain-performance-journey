@@ -58,7 +58,7 @@ export function BookingSection({ objective, surface }: { objective?: string; sur
         className="absolute bottom-0 left-0 hidden w-64 md:block lg:w-72"
         strokeWidth={48}
       />
-      <Squiggle variant="ribbon" tone={tone?.squiggle} className="absolute right-0 top-0 w-36 md:w-56" strokeWidth={48} />
+      <Squiggle variant="ribbon" tone={tone?.squiggle} className="absolute right-0 top-0 w-28 md:w-36 xl:w-44" strokeWidth={48} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <img
           src={businessCard.url}

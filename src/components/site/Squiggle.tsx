@@ -14,7 +14,7 @@ const SHAPES = {
     w: 400,
     h: 600,
     layers: [
-      "M -90 650 C -30 510, 15 310, 95 178 C 130 122, 172 96, 240 92 C 322 88, 372 116, 362 156 C 352 196, 282 206, 212 200",
+      "M -70 790 C 0 610, 25 330, 95 178 C 130 122, 172 96, 240 92 C 322 88, 372 116, 362 156 C 352 196, 282 206, 212 200",
       "M 212 200 C 150 196, 110 175, 104 130 C 98 80, 130 32, 200 18 C 270 4, 330 -10, 380 -110",
     ],
   },
@@ -51,7 +51,7 @@ interface SquiggleProps {
   variant?: SquiggleVariant;
   /** Miroir pour changer de coin : x = gauche/droite, y = haut/bas */
   flip?: "x" | "y" | "xy";
-  tone?: SquiggleTone;
+  tone?: SquiggleTone | undefined;
   className?: string;
   style?: CSSProperties;
   strokeWidth?: number;

@@ -262,8 +262,8 @@
 /* Red-orange surfaces use the paper texture cut from Vanessa's banner (src/assets/texture_banniere.jpg.asset.json) */
 @utility surface-clarte {
   background-color: var(--brand-ember);
-  background-image: url("/__l5e/assets-v1/72b73f93-7841-4d54-a96a-61afbcbce53d/texture_banniere.jpg");
-  background-size: 640px 168px;
+  background-image: url("/__l5e/assets-v1/a204c3fe-b52f-4192-9e18-de19446138ba/texture_banniere.jpg");
+  background-size: 512px 512px;
   --surface-fg: var(--on-brand);
   --surface-muted: color-mix(in oklab, var(--on-brand) 88%, transparent);
   --surface-accent: var(--brand-yellow);
@@ -304,8 +304,8 @@
 
 @utility band-brand {
   background-color: var(--brand-ember);
-  background-image: url("/__l5e/assets-v1/72b73f93-7841-4d54-a96a-61afbcbce53d/texture_banniere.jpg");
-  background-size: 640px 168px;
+  background-image: url("/__l5e/assets-v1/a204c3fe-b52f-4192-9e18-de19446138ba/texture_banniere.jpg");
+  background-size: 512px 512px;
   --surface-fg: var(--on-brand);
   --surface-muted: color-mix(in oklab, var(--on-brand) 88%, transparent);
   --surface-accent: var(--brand-yellow);

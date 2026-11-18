@@ -15,7 +15,7 @@ export function SectionTitle({
 }: {
   eyebrow?: ReactNode;
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
   align?: "left" | "center";
 }) {
   return (
@@ -56,7 +56,8 @@ export function Sub({ children, className }: { children: ReactNode; className?: 
 
 /** Met en gras les passages entre **…** */
 function withBold(line: string): ReactNode[] {
-  return line.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part));
+  // Espace insécable devant « … » pour qu'il ne parte jamais seul à la ligne
+  return line.replace(/ …/g, "\u00a0…").split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part));
 }
 
 /**
@@ -75,7 +76,7 @@ export function RichText({ text, className }: { text: string; className?: string
               <span className={cn("absolute", sub ? "left-4" : "left-0")} aria-hidden="true">
                 {bullet[1]}
               </span>
-              {withBold(bullet[2])}
+              {withBold(bullet[2] ?? "")}
             </span>
           );
         }

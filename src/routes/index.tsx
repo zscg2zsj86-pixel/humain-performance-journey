@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CursorTag } from "@/components/site/CursorTag";
 import { Squiggle } from "@/components/site/Squiggle";
-import { Eyebrow, FourRTitle, Hl, SectionTitle, Sub } from "@/components/site/Typography";
+import { Eyebrow, Hl, SectionTitle, Sub } from "@/components/site/Typography";
 import {
   BOOKING_URL,
   DIAGNOSTIC,
@@ -15,7 +15,6 @@ import {
   EXPERTISE,
   IDEAL,
   IDEAL_POINTS,
-  METHOD_4R,
   OFFERS,
   REALITY,
 } from "@/lib/offers";
@@ -51,7 +50,6 @@ function Index() {
         <Stats />
         <Pains />
         <Offers />
-        <Method />
         <Testimonial />
         <About />
         <Fit />
@@ -65,31 +63,25 @@ function Index() {
 
 function Hero() {
   return (
-    <section className="texture band-brand relative overflow-hidden">
-      <Squiggle
-        variant="knot"
-        animated
-        className="absolute -left-24 top-0 size-64 opacity-90 md:-left-20 md:top-10 md:size-[22rem] md:opacity-100 xl:size-[26rem]"
-        strokeWidth={34}
-      />
-      <Squiggle
-        variant="ribbon"
-        animated
-        className="absolute -right-24 -top-16 size-64 md:-right-16 md:size-[26rem] xl:size-[30rem]"
-        strokeWidth={34}
-      />
+    <section className="band-brand relative overflow-hidden">
+      <Squiggle variant="knot" animated className="absolute left-0 top-0 w-44 md:w-72 xl:w-80" strokeWidth={50} />
+      <Squiggle variant="ribbon" animated className="absolute right-0 top-0 w-28 md:w-56 xl:w-64" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-40 md:px-8 md:pb-28 md:pt-28 lg:grid-cols-[1.2fr_0.8fr] lg:pl-56 xl:pl-64">
         <div className="animate-rise relative z-10">
           <p className="label-caps text-sm text-brand-yellow md:text-base">Conseil RH – TPE & PME</p>
-          <h1 className="mt-6 text-[2.6rem] font-normal leading-[1.08] tracking-tight sm:text-6xl lg:text-[4.2rem]">
+          <h1 className="mt-6 text-[2.3rem] font-normal leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             L'<Hl inverse>Humain</Hl>
             <br />
             au <strong className="font-extrabold">cœur</strong> de votre <Hl inverse>Performance</Hl>
           </h1>
           <div className="mt-8 max-w-xl space-y-3 text-lg leading-relaxed text-on-brand/90">
             <p>Vous dirigez une ou des TPE & PME jusqu'à 40 salariés ?</p>
-            <p>Je vous aide en 1 à 3 étapes : à voir clair, à structurer, à déléguer vos RH.</p>
-            <p>Le but : être en conformité, sans devenir expert RH.</p>
+            <p>
+              Je vous aide en 1 à 3 étapes :
+              <br />
+              À voir clair, à structurer, à déléguer vos RH
+            </p>
+            <p>Le but : Être en conformité, sans devenir expert RH</p>
           </div>
           <div className="mt-10 flex flex-wrap gap-4">
             <span className="animate-alarm inline-block">
@@ -163,12 +155,12 @@ function Stats() {
 function Pains() {
   return (
     <section className="relative overflow-hidden px-5 py-20 md:px-8">
-      <Squiggle variant="ribbon" className="absolute -right-28 top-0 hidden size-80 md:block" strokeWidth={30} />
-      <Squiggle variant="knot" className="absolute -bottom-24 -left-32 hidden size-80 lg:block" strokeWidth={30} />
+      <Squiggle variant="ribbon" className="absolute right-0 top-0 hidden w-48 md:block" strokeWidth={46} />
+      <Squiggle variant="knot" flip="y" className="absolute bottom-0 left-0 hidden w-56 lg:block" strokeWidth={46} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Vous vous reconnaissez ?" className="max-w-4xl">
-          Vous avez <Hl>peur</Hl> de ne pas être en <Hl>conformité</Hl> et d'être rattrapé par un redressement ou
-          un prud'homme.
+          Vous avez peur de ne pas être en <Hl>conformité</Hl> et d'être rattrapé par un redressement ou un
+          prud'homme
         </SectionTitle>
         <div className="mt-10 grid gap-6 text-lg leading-relaxed text-foreground/85 md:grid-cols-3">
           {DIAGNOSTIC.map((p) => (
@@ -178,7 +170,7 @@ function Pains() {
 
         <div className="mt-16 grid gap-6 lg:grid-cols-2">
           <div className="rounded-3xl bg-brand-rose p-8 md:p-10">
-            <Sub>Dans un monde idéal…</Sub>
+            <Sub>Dans un monde idéal{"\u00a0…"}</Sub>
             <p className="mt-6 leading-relaxed">{IDEAL}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {IDEAL_POINTS.map((p) => (
@@ -189,7 +181,7 @@ function Pains() {
             </div>
           </div>
           <div className="rounded-3xl border border-border bg-card p-8 md:p-10">
-            <Sub>Mais la réalité, c'est plutôt…</Sub>
+            <Sub>Mais la réalité, c'est plutôt{"\u00a0…"}</Sub>
             <ul className="mt-6 space-y-5">
               {REALITY.map((r) => (
                 <li key={r.title} className="flex gap-4">
@@ -213,7 +205,7 @@ function Pains() {
 function Offers() {
   return (
     <section id="offres" className="relative scroll-mt-20 overflow-hidden bg-brand-sand px-5 py-24 md:px-8">
-      <Squiggle variant="wave" className="absolute -right-20 top-10 size-64 opacity-80" strokeWidth={20} />
+      <Squiggle className="absolute right-0 top-0 w-44 opacity-90" strokeWidth={40} />
       <div className="relative mx-auto max-w-7xl">
         <SectionTitle eyebrow="Le parcours" align="center">
           De la <Hl>clarté</Hl> à la <Hl>sérénité</Hl>
@@ -221,9 +213,9 @@ function Offers() {
         <p className="mx-auto mt-6 max-w-2xl text-center text-lg text-muted-foreground">
           3 offres pensées comme un chemin :
           <br />
-          On commence par voir clair, on structure, puis vous déléguez.
+          On commence par voir clair, on structure, puis vous déléguez
           <br />
-          Chaque étape peut se suivre indépendamment, selon votre situation.
+          Chaque étape peut se suivre indépendamment, selon votre situation
         </p>
 
         <ol className="mx-auto mt-12 hidden max-w-4xl items-center justify-between lg:flex" aria-hidden="true">
@@ -247,38 +239,11 @@ function Offers() {
   );
 }
 
-function Method() {
-  return (
-    <section className="px-5 py-24 md:px-8">
-      <div className="mx-auto max-w-6xl">
-        <SectionTitle eyebrow="La méthode" className="max-w-4xl">
-          Les <Hl>4R</Hl>, pour déterminer les priorités de mise en conformité
-        </SectionTitle>
-        <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {METHOD_4R.map((r, i) => (
-            <li key={r.title} className="flex flex-col rounded-3xl border border-border bg-card p-7">
-              <span className="label-caps text-[0.65rem] text-muted-foreground">Étape {i + 1}</span>
-              <h3 className="mt-3 text-2xl">
-                <FourRTitle word={r.title} />
-              </h3>
-              <p className="mt-4 text-sm leading-relaxed text-foreground/80">{r.text}</p>
-              <p className="mt-auto flex gap-2 border-t border-border pt-4 text-sm font-semibold text-brand-red">
-                <Check className="size-4 shrink-0" strokeWidth={3} /> {r.result}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 function About() {
   return (
     <section className="px-5 py-20 md:px-8">
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto">
-          <Squiggle variant="curl" className="absolute -left-16 -top-12 size-56" strokeWidth={22} />
           <img
             src={photo.url}
             alt="Portrait de Vanessa Allain, consultante RH"
@@ -288,20 +253,33 @@ function About() {
         </div>
         <div>
           <SectionTitle eyebrow="Qui suis-je ?">
-            <Hl className="normal-case">Vanessa</Hl> <Hl>Allain</Hl>, consultante RH
+            <Hl>
+              <span className="normal-case">Vanessa</span> Allain
+            </Hl>
+            <br />
+            Consultante RH
           </SectionTitle>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-foreground/85">
-            <p>
-              Une expertise métier exercée depuis <strong>{EXPERTISE.years}</strong> en RRH et paie, en lien direct
-              avec les dirigeants, dans des domaines d'activité variés, déjà déployée et éprouvée auprès de <strong>{EXPERTISE.groups}</strong>, soit{" "}
-              <strong>{EXPERTISE.companies}</strong> au total.
-            </p>
+            <div>
+              <p>Une expertise métier exercée :</p>
+              <ul className="mt-2 space-y-1">
+                <li>
+                  – depuis <strong>{EXPERTISE.years}</strong> en RRH et paie
+                </li>
+                <li>– en lien direct avec les dirigeants</li>
+                <li>– dans des domaines d'activité variés</li>
+                <li>
+                  – déjà déployée et éprouvée auprès de <strong>{EXPERTISE.groups}</strong>, soit{" "}
+                  <strong>{EXPERTISE.companies}</strong> au total
+                </li>
+              </ul>
+            </div>
             <p>
               Mon rôle : être votre tiers de confiance. Un regard expert, extérieur et neutre, qui écoute, comprend votre
-              réalité sans vous juger et vous aide à poser un cadre clair.
+              réalité sans vous juger et vous aide à poser un cadre clair
             </p>
             <p className="text-base text-muted-foreground">
-              Basée à Jargeau (45) — rendez-vous en visio ou en présentiel selon la distance.
+              Basée à Jargeau (45) — rendez-vous en visio ou en présentiel selon la distance
             </p>
           </div>
         </div>
@@ -315,7 +293,7 @@ function Fit() {
     <section className="px-5 py-20 md:px-8">
       <div className="mx-auto max-w-6xl">
         <SectionTitle eyebrow="Pour qui ?" align="center">
-          Ces offres sont <Hl>pour vous</Hl>… ou pas
+          Ces offres sont <Hl>pour vous</Hl>{"\u00a0… ou\u00a0pas"}
         </SectionTitle>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <div className="rounded-3xl bg-brand-cream p-8 md:p-10">
