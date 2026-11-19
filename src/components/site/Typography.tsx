@@ -41,11 +41,11 @@ export function Hl({
   return <span className={cn(inverse ? "hl-inverse" : "hl", className)}>{children}</span>;
 }
 
-/** Titre des 4R : le R initial en grand R orange, le reste du mot inchangé */
+/** Titre des 4R : le R initial en grand R marron, le reste du mot inchangé */
 export function FourRTitle({ word }: { word: string }) {
   return (
     <span className="inline-flex items-baseline">
-      <span className="mr-0.5 text-6xl font-black leading-none text-brand-orange">{word.charAt(0)}</span>
+      <span className="mr-0.5 text-6xl font-black leading-none text-brand-red">{word.charAt(0)}</span>
       <Hl>{word.slice(1)}</Hl>
     </span>
   );

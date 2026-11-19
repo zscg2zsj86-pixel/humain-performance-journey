@@ -244,7 +244,7 @@ function Offers() {
       <Squiggle variant="sideRibbon" flip="x" tone="yellow" className="page-ribbon left-0" strokeWidth={50} />
       <div className="relative mx-auto max-w-7xl">
         <SectionTitle eyebrow="Le parcours" align="center">
-          De la <Hl>clarté</Hl> à la <Hl className="text-brand-cream [--hl-mark:var(--brand-red)]">sérénité</Hl>
+          De la <Hl>clarté</Hl> à la <Hl>sérénité</Hl>
         </SectionTitle>
         <p className="mx-auto mt-6 max-w-2xl text-center text-lg text-muted-foreground">
           3 offres pensées comme un chemin :

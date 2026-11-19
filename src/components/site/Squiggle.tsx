@@ -96,12 +96,9 @@ export function Squiggle({
     }
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setSeen(true);
-          io.disconnect();
-        }
+        setSeen(entries.some((e) => e.isIntersecting));
       },
-      { threshold: 0.15 },
+      { threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();

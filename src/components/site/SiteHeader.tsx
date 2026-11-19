@@ -12,7 +12,12 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 py-3 md:px-8">
-        <Link to="/" hash="accueil" hashScrollIntoView={{ behavior: "instant", block: "start" }} className="flex items-center gap-3" aria-label="Vanessa Allain — retour à l’accueil">
+        <Link to="/" hash="accueil" hashScrollIntoView={{ behavior: "instant", block: "start" }} onClick={(event) => {
+          if (window.location.pathname === "/" && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
+        }} className="flex items-center gap-3" aria-label="Vanessa Allain — retour à l’accueil">
           <img src={logo.url} alt="" className="size-11 rounded-full" width={44} height={44} />
           <span className="leading-tight">
             <span className="block text-[0.95rem] font-semibold tracking-wide">Vanessa ALLAIN</span>

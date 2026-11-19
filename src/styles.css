@@ -301,14 +301,16 @@
 }
 
 @utility surface-serenite {
-  --surface-bg: var(--brand-sand);
-  background-color: var(--brand-sand);
+  --surface-bg: var(--brand-cream);
+  background-color: var(--brand-cream);
   --surface-fg: var(--brand-ink);
   --surface-muted: var(--muted-foreground);
   --surface-accent: var(--brand-orange);
-  --hl-fg: var(--brand-cream);
-  --hl-mark: var(--brand-red);
+  --hl-fg: var(--brand-orange);
+  --hl-mark: var(--brand-yellow);
   color: var(--surface-fg);
+  & .hl { color: var(--brand-orange); }
+  & .hl-sub { color: var(--brand-cream); }
 }
 
 /* Orange of the brand sheet (#f3592f) with light text, e.g. « Dans un monde idéal … » */
@@ -431,8 +433,29 @@
 
 /* Every other section of an offer page gets a lighter tint of the page colour (texture stays visible) */
 @utility tint-light {
-  --paper-base: color-mix(in oklab, var(--surface-bg, var(--brand-ember)) 50%, var(--brand-cream));
+  --paper-base: oklch(from var(--surface-bg, var(--brand-ember)) calc(l + 0.035) c h);
   background-color: var(--paper-base);
+}
+
+@utility surface-brown {
+  background-color: var(--brand-red);
+  color: var(--brand-cream);
+  --surface-fg: var(--brand-cream);
+}
+@utility duration-clarte {
+  background-color: var(--brand-ember);
+  color: var(--brand-cream);
+}
+@utility faq-cream {
+  background-color: var(--brand-cream);
+}
+@utility banner-ribbon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7rem;
+  @media (min-width: 768px) { width: 14rem; }
+  @media (min-width: 1280px) { width: 16rem; }
 }
 
 @utility title-brown {

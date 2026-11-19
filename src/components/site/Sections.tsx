@@ -63,7 +63,7 @@ export function BookingSection({ objective, surface }: { objective?: string; sur
   return (
     <section id="rdv" className={cn("ribbon-section px-5 py-24 md:px-8", !tone && "band-brand")}>
       {/* Rubans de côté : ils entrent et ressortent par le même bord, aucun bout visible */}
-      <Squiggle variant="sideKnot" tone={tone?.squiggle} className="banner-knot" strokeWidth={50} />
+      <Squiggle variant="ribbon" flip="x" tone={tone?.squiggle} className="banner-ribbon" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <img
           src={businessCard.url}
@@ -148,9 +148,9 @@ export function OfferCard({ offer }: { offer: Offer }) {
 }
 
 /** « Dans un monde idéal … » sur l'orange de la charte (même encadré sur l'accueil et les offres) */
-export function IdealCard({ text, children, contrast = false }: { text: string; children?: ReactNode; contrast?: boolean }) {
+export function IdealCard({ text, children, contrast = false, brown = false }: { text: string; children?: ReactNode; contrast?: boolean; brown?: boolean }) {
   return (
-    <div className={cn("surface-orange rounded-3xl p-8 md:p-10", contrast && "ideal-contrast")}>
+    <div className={cn(brown ? "surface-brown" : "surface-orange", "rounded-3xl p-8 md:p-10", contrast && "ideal-contrast")}>
       <Sub>Dans un monde idéal{"\u00a0…"}</Sub>
       <RichText text={text} className="mt-6 leading-relaxed" />
       {children}
@@ -163,10 +163,12 @@ export function RealityCard({
   lead,
   items,
   card,
+  brown = false,
 }: {
   lead?: string | undefined;
   items: { title: string; text: string }[];
   card: string;
+  brown?: boolean;
 }) {
   return (
     <div className={cn("surface-light rounded-3xl border border-border p-8 md:p-10", card)}>
@@ -175,7 +177,7 @@ export function RealityCard({
       <ul className="mt-6 space-y-4">
         {items.map((r) => (
           <li key={r.title} className="flex gap-4">
-            <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-brand-orange text-on-brand">
+            <span className={cn("mt-1 grid size-6 shrink-0 place-items-center rounded-full text-on-brand", brown ? "bg-brand-red" : "bg-brand-orange")}>
               <X className="size-3.5" strokeWidth={3} />
             </span>
             <div>

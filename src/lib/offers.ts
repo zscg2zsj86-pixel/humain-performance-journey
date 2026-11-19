@@ -398,7 +398,7 @@ export const OFFERS: Offer[] = [
       {
         title: "Répondre aux questions",
         duration: "30 min",
-        text: "Je répondrai à vos questions liées au fonctionnement des outils, si besoin\nÀ caler sous 1 semaine, à réception de la vidéo du fonctionnement des tableaux de suivi (Étape 4)",
+        text: "Je répondrai à vos questions liées au fonctionnement des outils, si besoin\nÀ caler sous 1 semaine, à réception de la vidéo du fonctionnement des tableaux de suivi (**Étape 4**)",
       },
     ],
     resultsEyebrow: "À la fin du parcours STABILITÉ",

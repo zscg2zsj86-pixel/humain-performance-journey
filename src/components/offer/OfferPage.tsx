@@ -48,7 +48,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
         <OfferHero offer={offer} />
         <ValuesStrip className={tone.strip} />
         {sections.map(([Section, key], i) => (
-          <div key={key} className={cn(tone.surface, "paper", i % 2 === 0 && "tint-light")}>
+          <div key={key} className={cn(tone.surface, offer.slug === "clarte" && i % 2 === 1 ? "paper-banner" : "paper", i % 2 === 0 && "tint-light")}>
             <Section offer={offer} side={(sections.length - i) % 2 === 1 ? "right" : "left"} />
           </div>
         ))}
@@ -154,8 +154,8 @@ function PainSection({ offer, side }: { offer: Offer; side: Side }) {
           ))}
         </div>
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          <IdealCard text={offer.ideal ?? IDEAL} contrast={offer.slug === "clarte"} />
-          <RealityCard lead={offer.realityLead} items={reality} card={tone.card} />
+          <IdealCard text={offer.ideal ?? IDEAL} contrast={offer.slug === "clarte"} brown={offer.slug !== "clarte"} />
+          <RealityCard lead={offer.realityLead} items={reality} card={tone.card} brown={offer.slug !== "clarte"} />
         </div>
       </div>
     </section>
@@ -220,7 +220,7 @@ function Pillars({ offer, side }: { offer: Offer; side: Side }) {
               </li>
             ) : (
               <li key={p.title} className={cn("surface-light flex flex-col rounded-3xl p-7 shadow-soft", tone.panels[2])}>
-                <span className="text-5xl font-black text-brand-orange">{String(i + 1).padStart(2, "0")}</span>
+                <span className={cn("text-5xl font-black", offer.slug === "serenite" ? "text-brand-red" : "text-brand-orange")}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 text-xl">
                   <Hl>{p.title}</Hl>
                 </h3>
@@ -259,7 +259,7 @@ function Steps({ offer, side }: { offer: Offer; side: Side }) {
                   <h3 className="text-lg font-semibold">
                     Étape {i + 1} — {s.title}
                   </h3>
-                  <span className="label-caps rounded-full bg-brand-sand px-3 py-1 text-[0.6rem] text-brand-red">
+                  <span className={cn("label-caps rounded-full px-3 py-1 text-[0.6rem]", offer.slug === "clarte" ? "duration-clarte" : "bg-brand-sand text-brand-red")}>
                     {s.duration}
                   </span>
                 </div>
@@ -279,7 +279,7 @@ function Results({ offer, side }: { offer: Offer; side: Side }) {
     <section className="ribbon-section px-5 py-20 md:px-8">
       <SideRibbon side={side} tone={tone.squiggle} />
       <div className="relative mx-auto max-w-6xl">
-        <SectionTitle eyebrow={offer.resultsEyebrow} className={offer.slug === "serenite" ? "title-brown" : undefined}>
+        <SectionTitle eyebrow={offer.resultsEyebrow}>
           <HlText text={offer.resultsTitle} />
         </SectionTitle>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -393,6 +393,7 @@ function BeforeAfter({ offer }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
+      <Squiggle variant="sideKnot" tone={tone.squiggle} className="absolute left-0 top-2 w-20 md:top-[40%] md:w-52 xl:w-60" strokeWidth={50} />
       <SideRibbon side="right" tone={tone.squiggle} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="La projection" align="center">
@@ -508,7 +509,6 @@ function ListCard({
 }
 
 function FaqSection({ offer, side }: { offer: Offer; side: Side }) {
-  const { faqCard, faqCardAlt } = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
       <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
@@ -518,7 +518,7 @@ function FaqSection({ offer, side }: { offer: Offer; side: Side }) {
         </SectionTitle>
         <Accordion type="single" collapsible defaultValue="q0" className="mt-10">
           {offer.faq.map((f, i) => (
-            <AccordionItem key={f.q} value={`q${i}`} className={cn("mb-4 rounded-2xl border-none px-6 shadow-soft", i % 2 === 0 ? faqCard : faqCardAlt)}>
+            <AccordionItem key={f.q} value={`q${i}`} className="faq-cream surface-light mb-4 rounded-2xl border-none px-6 shadow-soft">
               <AccordionTrigger className="text-base font-semibold hover:no-underline">{f.q}</AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-surface-fg">
                 <RichText text={f.a} />

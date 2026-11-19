@@ -7,3 +7,4 @@
 - [x] Retours V6 : alternance rubans, bouts cachés, fonds alternés offres, nœud, textes, FAQ alternées
 - [x] Retours V7 : textures visibles, retour à l’accueil, FAQ crème, rubans et couleurs des offres, retours à la ligne
 - [x] Résultat 3 de STABILITÉ : retour à la ligne après « ou » (précision de Vanessa)
+- [x] Retours V8 : retour accueil répété, rubans animés à chaque passage, FAQ crème, fonds et accents de la charte, avant/après et Étape 4
