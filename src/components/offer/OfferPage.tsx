@@ -426,7 +426,7 @@ function Pricing({ offer, side }: { offer: Offer; side: Side }) {
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
       <SideRibbon side={side} tone={tone.squiggle} />
-      <div className={cn("surface-light relative mx-auto max-w-5xl overflow-hidden rounded-3xl shadow-soft", offer.slug === "serenite" ? "bg-brand-sand" : tone.card)}>
+      <div className={cn("surface-light relative mx-auto max-w-5xl overflow-hidden rounded-3xl shadow-soft", offer.slug === "serenite" ? tone.panels[3] : tone.card)}>
         {offer.slug !== "serenite" && <div className={cn("h-2.5", tone.surface)} />}
         <div className="grid gap-10 p-8 md:grid-cols-[1.3fr_1fr] md:p-12">
           <div>
