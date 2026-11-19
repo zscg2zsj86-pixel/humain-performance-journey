@@ -202,7 +202,7 @@ export const OFFERS: Offer[] = [
     tone: "orange",
     stage: "Voir clair",
     heroLead:
-      "Obtenez une vision à 360° de vos RH.\nOn identifie précisément ce qui fonctionne, ce qui vous met en risque et le plan d'actions à déployer, par ordre de priorités",
+      "Obtenez une vision à 360° de vos RH.\nJ'identifie précisément ce qui fonctionne, ce qui vous met en risque et le plan d'actions à déployer, par ordre de priorités",
     heroPoints: [
       "Vous bénéficierez d'un regard expert, extérieur et neutre",
       "Vous saurez précisément si votre gestion RH est conforme aux obligations réglementaires",
