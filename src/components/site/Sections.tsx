@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { BOOKING_URL, CLOSING_WORDS, EXPERTISE, TESTIMONIAL, TONE, type Offer, type OfferTone } from "@/lib/offers";
 import { cn } from "@/lib/utils";
 import { Squiggle } from "./Squiggle";
-import { Eyebrow, Hl, RichText, Sub } from "./Typography";
+import { Eyebrow, Hl, OfferNames, RichText, Sub } from "./Typography";
 
 /**
  * Bandeau du bas de la bannière, centré sur la page.
@@ -60,7 +60,7 @@ export function Testimonial({ className }: { className?: string }) {
 export function BookingSection({ objective, surface }: { objective?: string; surface?: OfferTone }) {
   const tone = surface ? TONE[surface] : undefined;
   return (
-    <section id="rdv" className={cn("ribbon-section px-5 py-24 md:px-8", !tone ? "band-brand" : [tone.surface, "paper", surface === "orange" && "tint-light"])}>
+    <section id="rdv" className={cn("ribbon-section px-5 py-24 md:px-8", !tone ? "band-brand" : [tone.surface, "paper", (surface === "orange" || surface === "sand") && "tint-light"])}>
       {/* Rubans de côté : ils entrent et ressortent par le même bord, aucun bout visible */}
       <Squiggle variant="ribbon" flip="x" tone={tone?.squiggle} className="banner-ribbon" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
@@ -126,7 +126,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
               <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded-full", tone.badge)}>
                 <Check className="size-3" strokeWidth={3} />
               </span>
-              {p}
+              <OfferNames text={p} />
             </li>
           ))}
         </ul>
@@ -135,9 +135,9 @@ export function OfferCard({ offer }: { offer: Offer }) {
             <p className="label-caps text-[0.6rem] text-brand-red">{offer.priceLabel}</p>
             <RichText text={offer.priceNote} className="mt-1 text-xs text-muted-foreground" />
           </div>
-          <Button asChild variant={tone.cardCta} size="xl" className="animate-alarm w-full">
+          <Button asChild variant={tone.cardCta} size="xl" className="w-full">
             <Link to={`/${offer.slug}`}>
-              Découvrir {offer.name} <ArrowRight />
+              Découvrir <strong>{offer.name}</strong> <ArrowRight />
             </Link>
           </Button>
         </div>
@@ -172,7 +172,7 @@ export function RealityCard({
   return (
     <div className={cn("surface-light rounded-3xl border border-border p-8 md:p-10", card)}>
       <Sub>Mais la réalité, c'est plutôt{"\u00a0…"}</Sub>
-      {lead && <p className="mt-6 leading-relaxed">{lead}</p>}
+      {lead && <p className="mt-6 leading-relaxed"><OfferNames text={lead} /></p>}
       <ul className="mt-6 space-y-4">
         {items.map((r) => (
           <li key={r.title} className="flex gap-4">

@@ -55,10 +55,15 @@ export function Sub({ children, className }: { children: ReactNode; className?: 
   return <span className={cn("hl-sub text-base md:text-lg", className)}>{children}</span>;
 }
 
+/** Les noms des offres restent en gras même dans les paragraphes et questions */
+export function OfferNames({ text }: { text: string }) {
+  return <>{text.split(/(CLARTÉ|STABILITÉ|SÉRÉNITÉ)/g).map((part, i) => i % 2 === 1 ? <strong key={i}>{part}</strong> : part)}</>;
+}
+
 /** Met en gras les passages entre **…** */
 function withBold(line: string): ReactNode[] {
   // Espace insécable devant « … » pour qu'il ne parte jamais seul à la ligne
-  return line.replace(/ …/g, "\u00a0…").split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part));
+  return line.replace(/ …/g, "\u00a0…").split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : <OfferNames key={i} text={part} />));
 }
 
 /** Titre écrit sous forme de texte : **mot** passe en surligné */
@@ -68,7 +73,7 @@ export function HlText({ text }: { text: string }) {
       {text
         .replace(/ …/g, "\u00a0…")
         .split(/\*\*(.+?)\*\*/g)
-        .map((part, i) => (i % 2 === 1 ? <Hl key={i}>{part}</Hl> : part))}
+        .map((part, i) => (i % 2 === 1 ? <Hl key={i}>{part}</Hl> : part.split(/(CLARTÉ|STABILITÉ|SÉRÉNITÉ)/g).map((word, j) => j % 2 === 1 ? <Hl key={`${i}-${j}`}>{word}</Hl> : word)))}
     </>
   );
 }

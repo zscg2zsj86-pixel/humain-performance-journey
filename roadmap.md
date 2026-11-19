@@ -10,3 +10,4 @@
 - [x] Retours V8 : retour accueil répété, rubans animés à chaque passage, FAQ crème, fonds et accents de la charte, avant/après et Étape 4
 - [x] Retours V9 : espacement accueil, boutons animés, bandeau clair, cartes et fonds CLARTÉ, piliers marron SÉRÉNITÉ, FAQ crème
 - [x] Retours V10 : boutons animés, bandeau clair accueil, carte et fonds SÉRÉNITÉ blanc cassé de l'accueil, FAQ beige « Vous repartez avec », nœuds avant/après centrés, texte des piliers en blanc
+- [x] Retours V11 : boutons des cartes fixes, boutons découverte des offres animés, noms en gras, bandeau final clair, rubans avant/après et couleurs SÉRÉNITÉ — vérifiés sur ordinateur et téléphone

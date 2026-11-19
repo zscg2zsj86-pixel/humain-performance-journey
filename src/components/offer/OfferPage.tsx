@@ -7,7 +7,7 @@ import { BookingSection, IdealCard, OfferCard, RealityCard, ValuesStrip } from "
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Squiggle, type SquiggleTone } from "@/components/site/Squiggle";
-import { Eyebrow, FourRTitle, Hl, HlText, RichText, SectionTitle, Sub } from "@/components/site/Typography";
+import { Eyebrow, FourRTitle, Hl, HlText, OfferNames, RichText, SectionTitle, Sub } from "@/components/site/Typography";
 import {
   BOOKING_URL,
   DIAGNOSTIC,
@@ -53,7 +53,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
           </div>
         ))}
         <BookingSection objective={offer.closing} surface={offer.tone} />
-        <section className={cn("ribbon-section px-5 py-20 md:px-8", tone.surface, offer.slug === "clarte" ? "paper-banner" : "paper tint-light")}>
+        <section className={cn("ribbon-section px-5 py-20 md:px-8", tone.surface, offer.slug === "clarte" ? "paper-banner" : offer.slug === "serenite" ? "paper" : "paper tint-light")}>
           <SideRibbon side="right" tone={tone.squiggle} />
           <div className="relative mx-auto max-w-5xl">
             <SectionTitle eyebrow="Le parcours" align="center">
@@ -75,7 +75,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
 function OfferHero({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
-    <section className="relative overflow-hidden">
+    <section className={cn("relative overflow-hidden", offer.slug === "serenite" && "surface-serenite paper")}>
       {/* Nœud aux 2/3 de la hauteur, qui entre et ressort par le bord gauche */}
       <Squiggle
         variant="sideKnot"
@@ -114,8 +114,8 @@ function OfferHero({ offer }: { offer: Offer }) {
           ))}
         </ul>
         <div className="mt-10 flex flex-wrap items-center gap-5">
-          <span className="inline-block">
-            <Button asChild variant={tone.cta} size="xl">
+          <span className="animate-alarm inline-block">
+            <Button asChild variant={offer.slug === "serenite" ? "ctaLight" : tone.cta} size="xl">
               <a href={BOOKING_URL}>
                 RDV découverte 30 min <ArrowRight />
               </a>
@@ -254,7 +254,7 @@ function Steps({ offer, side }: { offer: Offer; side: Side }) {
               >
                 {i + 1}
               </span>
-              <div className={cn("surface-light rounded-3xl p-6 shadow-soft md:p-7", tone.card)}>
+              <div className={cn("surface-light rounded-3xl p-6 shadow-soft md:p-7", offer.slug === "serenite" ? "bg-brand-sand" : tone.card)}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h3 className="text-lg font-semibold">
                     Étape {i + 1} — {s.title}
@@ -326,7 +326,7 @@ function OptionsTable({ offer, side }: { offer: Offer; side: Side }) {
           ))}
         </div>
         <p className="mt-4 text-center text-sm text-surface-muted">
-          Confort nécessite d'avoir réalisé l'audit CLARTÉ au préalable
+          Confort nécessite d'avoir réalisé l'audit <strong>CLARTÉ</strong> au préalable
         </p>
       </div>
     </section>
@@ -377,7 +377,7 @@ function Bonuses({ offer, side }: { offer: Offer; side: Side }) {
                 {b.benefit && (
                   <p className="mt-2 text-sm leading-relaxed text-foreground/80">
                     <strong>Ce que ça permet : </strong>
-                    {b.benefit}
+                    <OfferNames text={b.benefit} />
                   </p>
                 )}
               </div>
@@ -394,7 +394,7 @@ function BeforeAfter({ offer }: { offer: Offer; side: Side }) {
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
       <Squiggle variant="sideKnot" tone={tone.squiggle} className={cn("absolute left-0 w-20 md:w-52 xl:w-60", "projection-knot")} strokeWidth={50} />
-      <SideRibbon side="right" tone={tone.squiggle} />
+      <Squiggle variant="ribbon" tone={tone.squiggle} className="absolute right-0 top-0 w-28 md:w-56 xl:w-64" strokeWidth={50} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="La projection" align="center">
           <Hl>Avant</Hl> / <Hl>Après</Hl>
@@ -402,7 +402,7 @@ function BeforeAfter({ offer }: { offer: Offer; side: Side }) {
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <div className={cn("surface-light rounded-3xl p-8 shadow-soft md:p-10", tone.card)}>
             <p className="label-caps text-xs text-muted-foreground">Avant</p>
-            <p className="mt-5 leading-relaxed text-foreground/80">{offer.before}</p>
+            <p className="mt-5 leading-relaxed text-foreground/80"><OfferNames text={offer.before} /></p>
           </div>
           <div className={cn("relative overflow-hidden rounded-3xl p-8 shadow-soft md:p-10", tone.after)}>
             <p className="relative label-caps text-xs text-surface-accent">Après</p>
@@ -518,8 +518,8 @@ function FaqSection({ offer, side }: { offer: Offer; side: Side }) {
         </SectionTitle>
         <Accordion type="single" collapsible defaultValue="q0" className="mt-10">
           {offer.faq.map((f, i) => (
-            <AccordionItem key={f.q} value={`q${i}`} className="faq-cream surface-light mb-4 rounded-2xl border-none px-6 shadow-soft">
-              <AccordionTrigger className="text-base font-semibold hover:no-underline">{f.q}</AccordionTrigger>
+            <AccordionItem key={f.q} value={`q${i}`} className={cn("surface-light mb-4 rounded-2xl border-none px-6 shadow-soft", offer.slug === "serenite" ? "bg-background" : "faq-cream")}>
+              <AccordionTrigger className="text-base font-semibold hover:no-underline"><OfferNames text={f.q} /></AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-surface-fg">
                 <RichText text={f.a} />
               </AccordionContent>

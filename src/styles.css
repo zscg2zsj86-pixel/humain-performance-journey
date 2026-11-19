@@ -469,7 +469,7 @@
   background-color: var(--brand-red);
   color: var(--on-brand);
   --hl-fg: var(--on-brand);
-  --hl-mark: var(--brand-orange);
+  --hl-mark: var(--brand-cream);
   & .hl { color: var(--on-brand); }
 }
 @utility banner-ribbon {

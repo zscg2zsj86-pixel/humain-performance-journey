@@ -57,7 +57,7 @@ function Index() {
         <Fit />
         <BookingSection />
       </main>
-      <SiteFooter />
+      <SiteFooter light />
     </div>
   );
 }

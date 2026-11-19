@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import logo from "@/assets/vanessa_allain_logo.png.asset.json";
 import { OFFERS } from "@/lib/offers";
 
-export function SiteFooter() {
+export function SiteFooter({ light = false }: { light?: boolean }) {
   return (
-    <footer className="band-brand">
+    <footer className={light ? "surface-clarte paper tint-light" : "band-brand"}>
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_1fr_1fr] md:px-8">
         <div className="flex items-start gap-4">
           <img src={logo.url} alt="Logo Vanessa ALLAIN, consultante RH" className="size-20 rounded-full ring-2 ring-on-brand/60" />
@@ -21,7 +21,7 @@ export function SiteFooter() {
             {OFFERS.map((o) => (
               <li key={o.slug}>
                 <Link to={`/${o.slug}`} className="hover:text-brand-yellow">
-                  {o.number} · {o.name} — {o.tagline}
+                  {o.number} · <strong>{o.name}</strong> — {o.tagline}
                 </Link>
               </li>
             ))}

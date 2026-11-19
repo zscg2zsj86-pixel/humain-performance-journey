@@ -39,3 +39,4 @@ use the editor.
 - Neutral paper textures use luminosity blending beneath the colour wash to preserve the surface hue; booking sections declare their own surface and texture rather than inheriting the page background.
 - Reusable ribbon observers stay connected and reset drawing off-screen so animations replay in either scroll direction; same-page brand navigation explicitly scrolls to the top.
 - Offer copy in `src/lib/offers.ts` uses a tiny markup rendered by `RichText` (`\n` line break, `**bold**`, leading `– `/`• ` bullets) so copy edits never need template changes.
+- Render inline offer references through `OfferNames` and highlighted titles through `HlText` so names remain consistently emphasized without modifying the source copy.

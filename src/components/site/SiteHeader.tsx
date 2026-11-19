@@ -36,7 +36,7 @@ export function SiteHeader() {
               )}
               activeProps={{ className: "ring-2 ring-brand-red ring-offset-2 ring-offset-background" }}
             >
-              {o.name}
+              <strong>{o.name}</strong>
             </Link>
           ))}
         </nav>
@@ -66,7 +66,7 @@ export function SiteHeader() {
                     onClick={() => setOpen(false)}
                     className={cn("rounded-2xl px-4 py-3 text-lg font-semibold", TONE[o.tone].nav)}
                   >
-                    {o.number} · {o.name}{" "}
+                    {o.number} · <strong>{o.name}</strong>{" "}
                     <span className="font-normal opacity-80">— {o.tagline}</span>
                   </Link>
                 ))}
