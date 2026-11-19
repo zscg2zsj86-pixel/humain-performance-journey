@@ -531,7 +531,7 @@ export const OFFERS: Offer[] = [
     ],
     introTitle: "Ce que vous offre SÉRÉNITÉ",
     intro:
-      "Le service qui vous permet de confier la RH à une experte\nqui assure votre conformité réglementaire\n\nVous passez votre temps à résoudre des problèmes : vos problèmes RH, c'est moi qui les règle,\net vous n'avez plus à vous en soucier",
+      "Le service qui vous permet de confier la RH à une experte\nqui assure votre conformité réglementaire",
     painTitle: "Vos RH sont **structurées** … mais\nle quotidien vous rattrape",
     extraInfo: "Fréquence : à déterminer selon vos besoins (ex. : 1 jour par semaine)",
     situation: [
