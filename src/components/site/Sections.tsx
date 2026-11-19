@@ -98,13 +98,13 @@ export function BookingSection({ objective, surface }: { objective?: string; sur
 }
 
 /** Encart offre — même gabarit pour les trois offres, sur le fond dominant de chaque offre */
-export function OfferCard({ offer }: { offer: Offer }) {
+export function OfferCard({ offer, yellow = false }: { offer: Offer; yellow?: boolean }) {
   const tone = TONE[offer.tone];
   return (
     <article
       className={cn(
         "group relative flex h-full flex-col overflow-hidden rounded-3xl border-2 shadow-soft transition-transform duration-300 hover:-translate-y-1.5",
-        tone.surface,
+        yellow ? "offer-card-yellow" : tone.surface,
         tone.border,
       )}
     >

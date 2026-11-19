@@ -61,13 +61,13 @@ export function OfferPage({ offer }: { offer: Offer }) {
             </SectionTitle>
             <div className="mt-12 grid gap-8 md:grid-cols-2">
               {others.map((o) => (
-                <OfferCard key={o.slug} offer={o} />
+                <OfferCard key={o.slug} offer={o} yellow={offer.slug === "serenite" && o.slug === "clarte"} />
               ))}
             </div>
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter light={offer.slug === "clarte"} />
     </div>
   );
 }
@@ -75,7 +75,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
 function OfferHero({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
-    <section className={cn("relative overflow-hidden", offer.slug === "serenite" && "surface-serenite paper")}>
+    <section className={cn("relative overflow-hidden", offer.slug === "serenite" && "surface-serenite paper serenite-hero-light")}>
       {/* Nœud aux 2/3 de la hauteur, qui entre et ressort par le bord gauche */}
       <Squiggle
         variant="sideKnot"
@@ -254,7 +254,7 @@ function Steps({ offer, side }: { offer: Offer; side: Side }) {
               >
                 {i + 1}
               </span>
-              <div className={cn("surface-light rounded-3xl p-6 shadow-soft md:p-7", offer.slug === "serenite" ? "bg-brand-sand" : tone.card)}>
+              <div className={cn("surface-light rounded-3xl p-6 shadow-soft md:p-7", offer.slug === "serenite" ? tone.panels[3] : tone.card)}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h3 className="text-lg font-semibold">
                     Étape {i + 1} — {s.title}
@@ -426,8 +426,8 @@ function Pricing({ offer, side }: { offer: Offer; side: Side }) {
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
       <SideRibbon side={side} tone={tone.squiggle} />
-      <div className={cn("surface-light relative mx-auto max-w-5xl overflow-hidden rounded-3xl shadow-soft", tone.card)}>
-        <div className={cn("h-2.5", tone.surface)} />
+      <div className={cn("surface-light relative mx-auto max-w-5xl overflow-hidden rounded-3xl shadow-soft", offer.slug === "serenite" ? "bg-brand-sand" : tone.card)}>
+        {offer.slug !== "serenite" && <div className={cn("h-2.5", tone.surface)} />}
         <div className="grid gap-10 p-8 md:grid-cols-[1.3fr_1fr] md:p-12">
           <div>
             <Eyebrow>Ce qui est inclus</Eyebrow>
@@ -518,7 +518,7 @@ function FaqSection({ offer, side }: { offer: Offer; side: Side }) {
         </SectionTitle>
         <Accordion type="single" collapsible defaultValue="q0" className="mt-10">
           {offer.faq.map((f, i) => (
-            <AccordionItem key={f.q} value={`q${i}`} className={cn("surface-light mb-4 rounded-2xl border-none px-6 shadow-soft", offer.slug === "serenite" ? "bg-background" : "faq-cream")}>
+            <AccordionItem key={f.q} value={`q${i}`} className={cn("surface-light mb-4 rounded-2xl border-none px-6 shadow-soft", offer.slug === "serenite" ? "faq-white" : "faq-cream")}>
               <AccordionTrigger className="text-base font-semibold hover:no-underline"><OfferNames text={f.q} /></AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-surface-fg">
                 <RichText text={f.a} />

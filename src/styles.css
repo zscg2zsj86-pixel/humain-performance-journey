@@ -99,6 +99,7 @@
   --brand-rose-soft: color-mix(in oklab, var(--brand-rose) 30%, var(--card));
   --clarte-light: oklch(from var(--brand-ember) calc(l + 0.035) c h);
   --faq-background: var(--brand-sand); /* même beige que « Vous repartez avec » */
+  --faq-white: oklch(1 0 0);
 
   /* Defaults for surface-aware text and highlighter */
   --surface-fg: var(--foreground);
@@ -456,6 +457,26 @@
 @utility faq-cream {
   background-color: var(--faq-background);
 }
+@utility faq-white {
+  background-color: var(--faq-white);
+}
+@utility serenite-hero-light {
+  --paper-base: var(--background);
+  background-color: var(--paper-base);
+  &.paper {
+    --paper-wash: color-mix(in oklab, var(--paper-base) 97%, transparent);
+  }
+}
+@utility offer-card-yellow {
+  background-color: var(--brand-cream);
+  --surface-fg: var(--brand-ink);
+  --surface-muted: var(--muted-foreground);
+  --surface-accent: var(--brand-orange);
+  --hl-fg: var(--brand-red);
+  --hl-mark: var(--brand-yellow);
+  color: var(--surface-fg);
+  & .hl { color: var(--brand-red); }
+}
 @utility strip-clarte-light {
   --paper-base: var(--clarte-light);
   background-color: var(--clarte-light);
@@ -469,7 +490,7 @@
   background-color: var(--brand-red);
   color: var(--on-brand);
   --hl-fg: var(--on-brand);
-  --hl-mark: var(--brand-cream);
+  --hl-mark: var(--brand-amber);
   & .hl { color: var(--on-brand); }
 }
 @utility banner-ribbon {
