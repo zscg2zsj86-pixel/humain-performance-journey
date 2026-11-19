@@ -30,7 +30,7 @@ export interface Bonus {
   title: string;
   scope?: string;
   goal: string;
-  benefit: string;
+  benefit?: string;
 }
 
 export interface Faq {
@@ -52,8 +52,14 @@ export interface Offer {
   introTitle: string;
   intro: string;
   extraInfo?: string;
+  /** Titre de « Votre situation » (**mot** = surligné) ; par défaut le titre de l'accueil */
+  painTitle?: string;
+  /** Colonnes de « Votre situation » ; par défaut le texte de l'accueil */
   situation?: string[];
   ideal?: string;
+  /** « Mais la réalité … » propre à l'offre ; par défaut celle de l'accueil */
+  realityLead?: string;
+  reality?: { title: string; text: string }[];
   pillarsTitle: string;
   pillars: Pillar[];
   pillarsNote?: string;
@@ -62,6 +68,8 @@ export interface Offer {
   steps: Step[];
   /** Petit libellé au-dessus de « Vous repartez avec » */
   resultsEyebrow: string;
+  /** Titre de la section résultats (**mot** = surligné) */
+  resultsTitle: string;
   results: Result[];
   bonuses: Bonus[];
   before: string;
@@ -70,7 +78,6 @@ export interface Offer {
   priceLabel: string;
   priceNote: string;
   payment: string;
-  discounts: string[];
   forYou: string[];
   notForYou: string[];
   includes: string[];
@@ -86,14 +93,22 @@ export const EXPERTISE = {
   companies: "23 entreprises",
 };
 
+export const PAIN_TITLE =
+  "Vous avez peur de ne pas être en **conformité** et d'être rattrapé par un redressement ou un prud'homme ?";
+
+/** « Vous vous reconnaissez ? » : un seul texte, sur toute la largeur des 2 encadrés du dessous */
 export const DIAGNOSTIC = [
   "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) qui conduit à des erreurs ou des oublis : paies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage …",
-  "C'est fatigant et stressant de toujours se demander si vous faites les choses correctement ou non, s'il y a un risque ou non. Vous vous sentez seul, dépassé, avec la peur de mal faire, de l'oubli, d'un redressement ou des prud'hommes",
-  "Vous n'avez pas le temps de mettre en place une organisation pour y pallier. Le temps passe, et vous vous demandez régulièrement si vous êtes en conformité RH",
 ];
 
-export const IDEAL =
-  "Vous êtes animé par le goût d'entreprendre, la liberté de piloter votre activité et la passion de votre cœur de métier. Vous développez une entreprise qui vous ressemble, qui prend soin de vos collaborateurs et fait les choses correctement. Vous êtes rassuré sur vos obligations légales, vous externalisez la complexité administrative RH et vous bénéficiez du soutien neutre et bienveillant d'un tiers de confiance, qui comprend votre réalité sans vous juger et vous aide à poser un cadre clair";
+/** Phrase de Vanessa à garder telle quelle : « Vous passez votre temps à résoudre des problèmes » */
+export const SOLVING_PROBLEMS =
+  "Vous passez votre temps à résoudre des problèmes : avec ces solutions, vous en réglez déjà plusieurs d'un coup, et vous n'aurez plus à vous en soucier";
+
+const TRUSTED_THIRD =
+  "Vous externalisez la complexité administrative RH et vous bénéficiez du soutien neutre et bienveillant d'un tiers de confiance, qui comprend votre réalité sans vous juger et vous aide à poser un cadre clair. Vous êtes rassuré sur vos obligations légales";
+
+export const IDEAL = `Vous êtes animé par le goût d'entreprendre, la liberté de piloter votre activité et la passion de votre cœur de métier. Vous développez une entreprise qui vous ressemble, qui prend soin de vos collaborateurs et fait les choses correctement\n\n${TRUSTED_THIRD}`;
 
 export const IDEAL_POINTS = [
   "Sécurité",
@@ -109,11 +124,11 @@ export const IDEAL_POINTS = [
 export const REALITY: { title: string; text: string }[] = [
   {
     title: "La solitude du dirigeant",
-    text: "Aucun relais en interne pour arbitrer, et le poids de devoir tout gérer de front : stratégie, finance, management",
+    text: "Aucun relais en interne pour arbitrer, et le poids de devoir tout gérer de front : stratégie, finance, management, problèmes, …",
   },
   {
     title: "La peur de l'erreur",
-    text: "Submergé par la complexité des lois et la paperasserie, avec la peur constante de ne pas être « dans les clous » ou d'affronter les prud'hommes",
+    text: "Dépassé par la complexité des lois et la paperasserie, avec la peur constante de ne pas être « dans les clous » ou d'affronter les prud'hommes",
   },
   {
     title: "La gestion humaine de plus en plus compliquée",
@@ -129,7 +144,7 @@ export const REALITY: { title: string; text: string }[] = [
 export const METHOD_4R: Pillar[] = [
   {
     title: "Risqué",
-    text: "Traitement en priorité des risques physiques humains, doublés de risques pénal, financier et d'arrêt ou de réduction de production",
+    text: "Traitement en priorité des risques physiques humains, doublés de risques : pénal, financier et arrêt ou réduction de production",
     result: "Écarter les plus gros risques",
   },
   {
@@ -157,15 +172,6 @@ export const TESTIMONIAL = {
   context: "8 ans dans cette entreprise en tant que RRH",
 };
 
-export const DISCOUNTS = [
-  { value: "-5 %", text: "sur CLARTÉ si CLARTÉ et STABILITÉ\nsont souscrites simultanément" },
-  {
-    value: "-5 %",
-    text: "sur STABILITÉ - Confort si SÉRÉNITÉ\nest souscrite au plus tard le jour de sa restitution",
-  },
-  { value: "-10 %", text: "sur CLARTÉ si les 3 offres\nsont souscrites simultanément" },
-];
-
 export const STABILITE_OPTIONS = {
   features: [
     "Vos outils de suivi",
@@ -181,11 +187,6 @@ export const STABILITE_OPTIONS = {
 
 const CLOSING =
   "J'espère sincèrement pouvoir contribuer à vous permettre d'y voir\nplus clair et avancer vers votre conformité RH";
-
-const DISCOUNT_CLARTE = [
-  "-5 % sur CLARTÉ si CLARTÉ et STABILITÉ sont souscrites simultanément",
-  "-10 % sur CLARTÉ si les 3 offres sont souscrites simultanément",
-];
 
 const PAYMENT_MISSION = "Acompte à la signature — Solde à la fin de la mission";
 
@@ -208,7 +209,7 @@ export const OFFERS: Offer[] = [
       "Et si ce n'est pas le cas, vous saurez combien cela pourrait vous coûter, poste par poste, et les actions à mener pour l'éviter",
     ],
     cardSummary:
-      "Une vision à 360° de vos RH : ce qui fonctionne, ce qui vous met en risque, et le plan d'actions par priorités",
+      "Une vision à 360° de vos RH :\nce qui fonctionne, ce qui vous met en risque,\net le plan d'actions, par priorités",
     cardPoints: [
       "Audit exhaustif, jusqu'aux petites lignes",
       "Risques chiffrés, poste par poste",
@@ -235,67 +236,58 @@ export const OFFERS: Offer[] = [
     stepsNoun: "l'audit",
     steps: [
       {
-        title: "RDV de clarification",
+        title: "Clarifier le périmètre",
         duration: "1 h",
         text: "Vous partagez vos sujets chauds en lien avec l'audit.\nNous définissons ensemble le périmètre de l'audit et je vous communique le tarif",
       },
       {
-        title: "Accès et partage des données",
+        title: "Communiquer les accès et partager les données",
         duration: "30 min",
         text: "Un rendez-vous pour organiser l'accès aux documents nécessaires à l'audit",
       },
       {
-        title: "Réalisation de l'audit",
+        title: "Réaliser l'audit",
         duration: "Selon le périmètre",
         text: "Analyse complète et rédaction du compte-rendu chiffré",
       },
       {
-        title: "RDV de restitution",
+        title: "Restituer",
         duration: "1 h",
         text: "Présentation des points impactants classés par priorité avec la méthode des 4R\n(Risqué → Ruineux → Rapide → Reste) et des préconisations",
       },
     ],
     resultsEyebrow: "À la fin du parcours CLARTÉ",
+    resultsTitle: "Vous **repartez** avec",
     results: [
-      { label: "Compte-rendu", text: "Un compte-rendu chiffré de ce qui est en conformité ou non" },
+      { label: "Vision & clarté", text: "Une visibilité totale sur les risques et les conformités" },
       {
-        label: "Vision & clarté",
-        text: "Une visibilité totale sur les risques et les conformités, avec les préconisations d'actions prioritaires et secondaires",
+        label: "Décisions financières",
+        text: "Un compte-rendu chiffré de ce qui est en conformité ou non, avec les préconisations d'actions prioritaires et secondaires",
       },
       {
         label: "Posture & sécurité",
         text: "Un regard lucide et serein sur votre situation RH, pour décider de la suite en toute connaissance de cause, sans crainte d'une erreur, d'un oubli ou d'une amende",
       },
-      {
-        label: "Système & structure",
-        text: "Un service RH audité, sans jugement, par une experte RH fiable jouant le rôle de tiers de confiance",
-      },
-      {
-        label: "Décisions financières",
-        text: "Vous saurez précisément combien les non-conformités pourraient vous coûter, poste par poste, et les actions à mener pour l'éviter",
-      },
     ],
     bonuses: [
       {
-        title: "Mise en relation avec un expert IPRP qualifié",
+        title: "Mise en relation avec un IPRP qualifié\n(Intervenant en Prévention des Risques Professionnels)",
         scope: "Si nécessaire",
-        goal: "Vous orienter vers un Intervenant en Prévention des Risques Professionnels qualifié",
-        benefit: "Compléter l'audit par un regard spécialisé quand la situation le demande",
+        goal: "Vous mettre en conformité au niveau sécurité, concernant vos 3 obligations suivantes :\n– Avoir 1 Document Unique\n– Avoir 1 référent sécurité\n– Être à jour de vos obligations légales en matière de sécurité",
       },
     ],
     before:
-      "Submergé par la complexité des lois, la paperasserie et la peur constante de l'erreur réglementaire, juridique ou des prud'hommes. Seul face à vos responsabilités, aux tensions de management et à l'urgence permanente, vous manquez de visibilité et de structure. Les oublis conduisent à des erreurs, avec un stress permanent et la peur d'un redressement",
+      "Dépassé par la complexité des lois, la paperasserie et la peur constante de l'erreur réglementaire, juridique ou des prud'hommes. Seul face à vos responsabilités, aux tensions de management et à l'urgence permanente, vous manquez de visibilité et de structure. Les oublis conduisent à des erreurs, avec un stress permanent et la peur d'un redressement",
     after: [
       {
-        text: "Une visibilité totale sur les risques et la conformité, apportant sécurité, cadre, clarté et décharge mentale. Des propositions de solutions concrètes, sans jargon technique, pour vous sentir soutenu, apaiser votre stress et poser un regard lucide et serein sur votre situation RH",
+        text: "Une visibilité totale sur les risques et la conformité, apportant sécurité, cadre, clarté et une charge mentale apaisée. Des propositions de solutions concrètes, sans jargon technique, pour vous sentir soutenu, apaiser votre stress et poser un regard lucide et serein sur votre situation RH",
       },
     ],
     included:
-      "Un accompagnement individuel comprenant un RDV de clarification (1 h), un RDV d'accès et partage de données (30 min) et un RDV de restitution (1 h), en visio ou en présentiel selon la distance de Jargeau (45), ainsi qu'un compte-rendu chiffré et des préconisations d'actions — bonus IPRP inclus si nécessaire",
+      "✓ 1 compte-rendu chiffré\n✓ Des préconisations d'actions, par ordre de priorité\n✓ 1 Bonus : Coordonnées d'un IPRP inclus, si nécessaire",
     priceLabel: "Tarif forfaitaire",
-    priceNote: "Montant fixe, défini lors du RDV de clarification selon le périmètre",
+    priceNote: "Montant fixe, défini lors du RDV de clarification\nselon le périmètre",
     payment: PAYMENT_MISSION,
-    discounts: DISCOUNT_CLARTE,
     forYou: [
       TARGET,
       "Vous cherchez à auditer votre entreprise,\nsans devenir expert RH",
@@ -306,7 +298,6 @@ export const OFFERS: Offer[] = [
       "RDV de restitution de 1 h",
       "Compte-rendu chiffré de ce qui est en conformité ou non",
       "Préconisations d'actions prioritaires et secondaires",
-      "RDV d'accès aux données\n(30 min)",
     ],
     excludes: [
       "Pas de mise en conformité opérationnelle\n(l'offre STABILITÉ le prévoit)",
@@ -314,8 +305,8 @@ export const OFFERS: Offer[] = [
     ],
     faq: [
       {
-        q: "Ça a fonctionné jusqu'à présent : pas de redressement, pas de prud'hommes",
-        a: "Les dirigeants qui tenaient ce discours l'ont regretté le jour où c'est arrivé. Le coût d'un audit est dérisoire comparé au coût d'un prud'hommes ou d'un redressement. Et votre tranquillité d'esprit n'a pas de prix",
+        q: "Ça a fonctionné jusqu'à présent : pas de redressement, pas de prud'homme",
+        a: "Les dirigeants qui tenaient ce discours l'ont regretté le jour où c'est arrivé. Le coût d'un audit est dérisoire comparé au coût d'un prud'homme ou d'un redressement. Et votre tranquillité d'esprit n'a pas de prix",
       },
       {
         q: "Mon expert-comptable s'occupe déjà de mes RH, pourquoi un audit ?",
@@ -323,7 +314,7 @@ export const OFFERS: Offer[] = [
       },
       {
         q: "Combien de temps vais-je devoir y consacrer ?",
-        a: "Environ 2 h 30 de rendez-vous : 1 h de clarification, 30 min pour organiser l'accès aux données et 1 h de restitution. L'analyse et la rédaction du compte-rendu chiffré sont réalisées de mon côté, en autonomie",
+        a: "Environ 2 h 30 de rendez-vous : 1 h de clarification, 30 min pour organiser l'accès aux données et 1 h de restitution",
       },
       {
         q: "Combien coûte l'audit ?",
@@ -335,7 +326,7 @@ export const OFFERS: Offer[] = [
       },
       {
         q: "L'audit se fait-il à distance ou sur place ?",
-        a: "Les rendez-vous ont lieu en visio ou en présentiel, selon la distance de Jargeau (45)",
+        a: "Si votre entreprise est à moins de 30 km de Jargeau (45) : en visio ou en présentiel, selon votre convenance. Au-delà de cette distance, les rendez-vous ont lieu en visio",
       },
     ],
     closing:
@@ -354,29 +345,34 @@ export const OFFERS: Offer[] = [
     tone: "amber",
     stage: "Structurer",
     heroLead:
-      "Fini le flou et la dispersion. On pose des bases solides, des processus clairs et des outils de suivi, pour gérer vos RH facilement et rapidement au quotidien",
+      "Fini le flou et la dispersion. Je vous crée des bases solides, des processus clairs et des outils de suivi, pour gérer vos RH facilement et rapidement au quotidien",
     heroPoints: [
       "Vous saurez exactement les tâches à réaliser :\nEntrée et sortie d'un collaborateur, accident du travail, disciplinaire …",
-      "Vous trouverez rapidement la bonne trame de contrat pour le bon statut, la bonne convocation pour la bonne sanction",
+      "Vous trouverez rapidement la bonne trame de contrat pour le bon statut,\nla bonne convocation pour la bonne sanction",
       "Vous n'aurez plus peur d'oublier une échéance :\nVisites médicales, formations obligatoires, entretiens professionnels, déclarations …",
     ],
     cardSummary:
-      "Des bases solides, des processus clairs et des outils de suivi\n**2 options : Essentiel ou Confort**",
+      "Des bases solides, des processus clairs\net des outils de suivi\n**2 options : Essentiel ou Confort**",
     cardPoints: [
       "Dossier du personnel structuré",
       "Trames types",
       "Tableaux de suivi",
     ],
-    introTitle: "C'est ce que permet STABILITÉ",
+    introTitle: "Ce que permet STABILITÉ",
     intro:
-      "Le service qui pose des bases solides, des processus clairs et des outils de suivi pour les dirigeants de TPE/PME\n2 options : STABILITÉ - Essentiel et STABILITÉ - Confort",
+      "Le service qui pose des bases solides, des processus clairs\net des outils de suivi pour les dirigeants de TPE/PME\n\n2 options : **STABILITÉ - Essentiel** et **STABILITÉ - Confort**",
+    painTitle: "Vous perdez du **temps** à chercher les informations RH",
     situation: [
-      "Vous ne savez pas où classer les documents, que vous cherchez en permanence",
-      "Vous copiez-collez le contrat du salarié précédent et vous le bricolez",
+      "Vous ne savez pas où classer les documents, car aucune organisation n'a été définie. Vous n'avez pas le temps pour cela. Du coup, vous ou votre équipe, cherchez en permanence des documents et vous perdez encore plus de temps",
+      "Vous bricolez les contrats de travail (notamment) car vous n'avez pas de trame. Vous avez peur d'avoir oublié un article important qui pourrait se retourner contre vous",
     ],
-    pillarsTitle: "STABILITÉ, la méthode des 4R\npour déterminer les priorités de mise en conformité",
+    ideal: `Vos collaborateurs résolvent leurs problèmes tous seuls\nVous avez du temps pour vous consacrer à votre métier de cœur, qui vous passionne\nVous avez du temps pour déjeuner sereinement, être avec votre famille ou aller au sport\nLe stress n'existe plus\n\n${TRUSTED_THIRD}\nVous savez comment classer les documents du personnel et vous retrouvez très facilement les informations\nVous suivez vos tableaux de suivi. Vous n'avez plus peur d'oublier une visite médicale\nVous utilisez les trames appropriées pour chaque salarié\nC'est agréable quand c'est fluide, que vous gagnez du temps et que vous savez que ce que vous faites est conforme`,
+    realityLead:
+      "Vous passez votre temps à résoudre des problèmes et vous n'avez pas le temps de gérer les RH. C'est vraiment secondaire. En même temps, vous vous dites que votre méconnaissance des RH peut vous rattraper un jour",
+    reality: [REALITY[0]!, REALITY[3]!, REALITY[2]!],
+    pillarsTitle: "**STABILITÉ**, la méthode des 4R\npour déterminer les priorités\nde mise en conformité",
     pillarsNote:
-      "Les priorités sont déterminées ensemble, grâce aux résultats de l'audit (le cas échéant), à nos échanges et à mon expérience terrain",
+      "Les priorités sont déterminées ensemble, grâce aux résultats de l'audit\n(le cas échéant), à nos échanges et à mon expérience terrain",
     pillars: METHOD_4R,
     stepsNoun: "la structuration",
     steps: [
@@ -391,34 +387,40 @@ export const OFFERS: Offer[] = [
         text: "Arrêter le périmètre de la structuration RH et le support choisi, et vous communiquer le tarif",
       },
       {
-        title: "Structuration",
+        title: "Structurer",
         duration: "Selon le périmètre",
         text: "Je conçois les livrables et rédige le compte-rendu",
       },
       {
-        title: "Restitution",
+        title: "Restituer",
         duration: "1 h",
-        text: "Présentation de la structuration avec les dossiers, les trames et les tableaux de suivi. Partage des préconisations et proposition d'accompagnement",
+        text: "Présentation de la structuration avec les dossiers, les trames et les tableaux de suivi\nPartage des préconisations et proposition d'accompagnement\nRemise d'une vidéo de 30 min pour expliquer le fonctionnement des tableaux de suivi",
+      },
+      {
+        title: "Répondre aux questions",
+        duration: "30 min",
+        text: "Je répondrai à vos questions liées au fonctionnement des outils, si besoin\nÀ caler sous 1 semaine",
       },
     ],
     resultsEyebrow: "À la fin du parcours STABILITÉ",
+    resultsTitle: "Vous **repartez** avec",
     results: [
       {
         label: "Capacité opérationnelle",
-        text: "**Essentiel** : une organisation claire, les supports, les tableaux de suivi et les conseils pour vous mettre aux normes\n**Confort** : un système RH structuré, clé en main et conforme, avec vos propres données saisies",
+        text: "Une organisation claire. Les supports, les tableaux de suivi et les conseils pour vous mettre aux normes",
       },
       {
         label: "Système & structure",
-        text: "– Un dossier du personnel (avec ou sans Notion) avec des sous-dossiers thématiques : identité, visite médicale, formation, disciplinaire …\n– Des tableaux de suivi complets\n– Des trames :\n• Contrats de travail et avenants avec tous les articles adéquats selon la convention collective, déclinés par activité et par statut\n• Convocations et notifications par type de sanction …",
+        text: "– Un dossier du personnel (avec ou sans Notion) avec des sous-dossiers thématiques : Identité, visite médicale, formation, disciplinaire …\n– Des tableaux de suivi complets (Visites médicales, formations, …)\n– Des trames (Contrats de travail et avenants, entretien annuel, entretien de parcours professionnel, …)",
       },
       {
         label: "Ressenti",
-        text: "Vous êtes libéré de la petite voix permanente de la peur de l'oubli ou de l'erreur. C'est apaisant, rassurant et satisfaisant",
+        text: "Vous êtes libéré de la petite voix permanente de la peur de l'oubli ou de l'erreur\nC'est apaisant, rassurant et satisfaisant",
       },
     ],
     bonuses: [
       {
-        title: "Mails types de pré-onboarding selon les statuts",
+        title: "Mails types d'intégration selon les statuts",
         scope: "Essentiel & Confort",
         goal: "Offrir à vos nouveaux embauchés une bonne expérience collaborateur",
         benefit:
@@ -427,8 +429,8 @@ export const OFFERS: Offer[] = [
       {
         title: "Checklist embauche opérationnelle",
         scope: "Confort uniquement",
-        goal: "Sécuriser les embauches, ne rien oublier et éviter les conséquences d'un risque",
-        benefit: "Vous savez exactement ce que vous devez faire et où vous en êtes. Vous gagnez du temps",
+        goal: "Sécuriser les embauches, ne rien oublier et éviter les conséquences d'un risque (70 tâches)",
+        benefit: "Vous savez exactement ce que vous devez faire (70 tâches) et où vous en êtes. Vous gagnez du temps",
       },
     ],
     before:
@@ -444,11 +446,10 @@ export const OFFERS: Offer[] = [
       },
     ],
     included:
-      "Un accompagnement individuel comprenant 1 h de rendez-vous de restitution et un compte-rendu\n**Essentiel** : structuration vierge, vos données sont saisies par vous-même\n**Confort** : réalisation de l'intégralité du travail de structuration à votre place, jusqu'à la saisie de vos données collaborateurs et le classement des documents",
+      "**Essentiel** : structuration vierge, vos données sont saisies par vous-même\n\n**Confort** : réalisation de l'intégralité du travail de structuration à votre place, jusqu'à la saisie de vos données collaborateurs et le classement des documents",
     priceLabel: "Facturation au TJM",
     priceNote: "Taux journalier, selon le périmètre défini ensemble",
     payment: PAYMENT_MISSION,
-    discounts: DISCOUNT_CLARTE,
     forYou: [
       TARGET,
       "Vous cherchez à structurer votre entreprise,\nsans devenir expert RH",
@@ -461,6 +462,8 @@ export const OFFERS: Offer[] = [
     includes: [
       "Essentiel : vos outils de suivi, vos trames types, la structuration de votre dossier du personnel",
       "Confort : tout l'Essentiel + vos données saisies pour vous, les trames sur votre papier en-tête, vos documents renommés et classés",
+      "Bonus : mails types d'intégration selon les statuts\n(Essentiel & Confort)",
+      "Bonus : checklist embauche opérationnelle, 70 tâches\n(Confort uniquement)",
     ],
     excludes: [
       "Essentiel : pas de mise en conformité opérationnelle, ni de mise en application avec vos propres données\n(Confort le prévoit)",
@@ -475,15 +478,19 @@ export const OFFERS: Offer[] = [
       },
       {
         q: "Quelle différence entre Essentiel et Confort ?",
-        a: "Avec **Essentiel**, je mets en place la structure vierge : dossier du personnel, trames types et tableaux de suivi, puis vous saisissez vous-même vos données. Avec **Confort**, je réalise l'intégralité du travail à votre place, jusqu'à la saisie de vos données collaborateurs, le classement de vos documents et les trames sur votre papier en-tête",
+        a: "Avec **Essentiel**, je mets en place la structure vierge : dossier du personnel, trames types et tableaux de suivi, puis vous saisissez vous-même vos données\n\nAvec **Confort**, je réalise l'intégralité du travail à votre place, jusqu'à la saisie de vos données collaborateurs, le classement de vos documents et les trames sur votre papier en-tête",
       },
       {
         q: "Combien de temps vais-je devoir y consacrer ?",
-        a: "Comptez 1 h pour clarifier vos attentes, 30 min pour définir le périmètre et 1 h de restitution. Je conçois les livrables en autonomie. Avec Confort, je prends aussi en charge la saisie et le classement : le temps investi au départ vous fait ensuite gagner du temps au quotidien",
+        a: "Environ 3 h de rendez-vous : 1 h pour clarifier vos attentes, 30 min pour définir le périmètre, 1 h de restitution et 30 min pour répondre à vos questions si besoin. Je conçois les livrables en autonomie. Avec Confort, je prends aussi en charge la saisie et le classement : le temps investi au départ vous fait ensuite gagner du temps au quotidien",
       },
       {
         q: "Sur quel support la structuration est-elle réalisée ?",
-        a: "Sur des dossiers Windows ou sur Notion, selon ce qui vous convient le mieux. Nous le choisissons ensemble lors du premier rendez-vous",
+        a: "Sur des dossiers Windows ou sur Notion, selon ce qui vous convient le mieux\nNous le choisissons ensemble lors du premier rendez-vous",
+      },
+      {
+        q: "Et si mes collaborateurs et moi ne connaissons pas Notion ?",
+        a: "Pas d'inquiétude : une formation peut être prévue, en supplément. Les supports sont des vidéos, que vous et vos collaborateurs regardez quand vous le souhaitez, à votre rythme, et autant de fois que nécessaire",
       },
       {
         q: "J'ai déjà une assistante qui gère l'administratif, est-ce utile ?",
@@ -491,7 +498,7 @@ export const OFFERS: Offer[] = [
       },
       {
         q: "Mes trames seront-elles mises à jour quand la réglementation change ?",
-        a: "Les trames sont conformes au moment de la structuration. La mise à jour liée à l'évolution réglementaire n'est pas incluse dans STABILITÉ : elle est prévue dans l'offre SÉRÉNITÉ",
+        a: "Les trames sont conformes au moment de la structuration. La mise à jour liée à l'évolution réglementaire n'est pas incluse dans STABILITÉ. Elle est prévue dans l'offre SÉRÉNITÉ",
       },
     ],
     closing:
@@ -521,10 +528,12 @@ export const OFFERS: Offer[] = [
     cardPoints: [
       "Missions RH du quotidien prises en charge",
       "Évolutions réglementaires intégrées",
-      "Un co-pilote neutre qui vous conseille",
+      "Une co-pilote neutre qui vous conseille",
     ],
-    introTitle: "C'est ce que vous offre SÉRÉNITÉ",
-    intro: "Le service qui vous permet de confier la RH à une experte\nqui assure votre conformité réglementaire",
+    introTitle: "Ce que vous offre SÉRÉNITÉ",
+    intro:
+      "Le service qui vous permet de confier la RH à une experte\nqui assure votre conformité réglementaire\n\nVous passez votre temps à résoudre des problèmes : vos problèmes RH, c'est moi qui les règle, et vous n'avez plus à vous en soucier",
+    painTitle: "Vos RH sont **structurées** … mais\nle quotidien vous rattrape",
     extraInfo: "Fréquence : à déterminer selon vos besoins (ex. : 1 jour par semaine)",
     situation: [
       "Grâce à CLARTÉ, vous savez ce qui est conforme, ce qui doit être corrigé et dans quel ordre. Grâce à STABILITÉ - Confort, vos RH sont à jour et traitées",
@@ -543,36 +552,32 @@ export const OFFERS: Offer[] = [
     stepsNoun: "l'accompagnement",
     steps: [
       {
-        title: "Présentation de l'offre",
+        title: "Présenter l'offre",
         duration: "30 min",
         text: "À la suite de la restitution STABILITÉ - Confort : présentation du tarif et de l'offre, avec une proposition de durée de mission et de fréquence d'intervention selon vos besoins",
       },
       { title: "Poser le cadre", duration: "30 min", text: "Nous définissons ensemble le cadre de l'intervention" },
-      { title: "Externalisation", duration: "En continu", text: "Exécution de l'externalisation de vos RH" },
+      { title: "Externaliser les RH", duration: "En continu", text: "Exécution de l'externalisation de vos RH" },
     ],
     resultsEyebrow: "Avec le parcours SÉRÉNITÉ",
+    resultsTitle: "Vous vous **équipez** de",
     results: [
       {
-        label: "Capacité opérationnelle",
+        label: "Conformité",
         text: "Un service RH externalisé et dédié, le traitement des missions du quotidien selon vos besoins, la prise en charge des évolutions réglementaires",
       },
-      { label: "Gain de temps", text: "Vous avez délégué toute la gestion des RH, et cela vous libère du temps" },
+      {
+        label: "Efficacité",
+        text: "Vous déléguez toute la gestion des RH, et cela vous libère du temps. C'est un soutien sur-mesure, à la fréquence exacte dont vous avez besoin",
+      },
       {
         label: "Sérénité",
-        text: "Adieu la charge mentale des oublis et des erreurs. Vous pilotez l'esprit tranquille, avec un co-pilote qui connaît son métier, vous soutient, vous conseille et a un avis neutre",
-      },
-      {
-        label: "Conformité RH",
-        text: "Un service RH externalisé et dédié, toujours en conformité (mise à jour réglementaire intégrée)",
-      },
-      {
-        label: "Décisions financières",
-        text: "Un soutien sur-mesure pour piloter l'entreprise, à la fréquence exacte dont vous avez besoin",
+        text: "Adieu la charge mentale des oublis et des erreurs. Vous pilotez l'esprit tranquille, avec une co-pilote qui connaît son métier, vous soutient, vous conseille et a un avis neutre",
       },
     ],
     bonuses: [
       {
-        title: "Checklist sorties",
+        title: "Checklist sorties (40 tâches)",
         goal: "Offrir à vos salariés sortants une bonne expérience collaborateur",
         benefit: "Faciliter les sorties et diffuser une bonne image de l'entreprise, en interne comme à l'extérieur",
       },
@@ -581,14 +586,14 @@ export const OFFERS: Offer[] = [
         scope: "Rupture conventionnelle, licenciement",
         goal: "Sécuriser la partie disciplinaire et éviter les conséquences d'un risque",
         benefit:
-          "Baisser votre charge mentale, savoir précisément quoi dire et ne pas dire, et réduire votre temps de préparation",
+          "Baisser votre charge mentale, savoir précisément quoi dire et ne pas dire, et réduire votre temps\u00a0de\u00a0préparation",
       },
     ],
     before:
-      "Vous savez ce qui est conforme et vos RH sont structurées. Mais vous n'avez pas le temps de gérer le quotidien, vous vous sentez seul face aux décisions et vous avez besoin d'écoute. Même moins stressé, vous l'êtes toujours un peu : les RH sont complexes et la peur de passer à côté de quelque chose persiste",
+      "Vous savez ce qui est conforme et vos RH sont structurées. Mais vous n'avez pas le temps de gérer le quotidien, vous vous sentez seul face aux décisions et vous avez besoin d'écoute. Même moins stressé, vous l'êtes toujours un peu : les RH sont complexes, évoluent en permanence et la peur de passer à côté de quelque chose persiste",
     after: [
       {
-        text: "Vous avez délégué toute la gestion des RH et cela vous libère du temps. Adieu la charge mentale des oublis et des erreurs. Vous pilotez votre entreprise l'esprit tranquille, avec un co-pilote qui connaît son métier, qui vous soutient, qui vous conseille et qui a un avis neutre",
+        text: "Vous avez délégué toute la gestion des RH et cela vous libère du temps. Adieu la charge mentale des oublis et des erreurs. Vous pilotez votre entreprise l'esprit tranquille, avec une co-pilote qui connaît son métier, qui vous soutient, qui vous conseille et qui a un avis neutre",
       },
     ],
     included:
@@ -596,10 +601,6 @@ export const OFFERS: Offer[] = [
     priceLabel: "Facturation au TJM",
     priceNote: "Taux journalier, selon la fréquence d'intervention",
     payment: "Le 15 de chaque mois",
-    discounts: [
-      "-5 % sur STABILITÉ - Confort si SÉRÉNITÉ est souscrite au plus tard le jour de la restitution de STABILITÉ - Confort",
-      "-10 % sur CLARTÉ si les 3 offres sont souscrites simultanément",
-    ],
     forYou: [
       "Vous êtes dirigeant et avez préalablement souscrit à l'offre STABILITÉ - Confort (prérequis obligatoire)",
     ],
@@ -615,6 +616,10 @@ export const OFFERS: Offer[] = [
     ],
     // Questions-réponses rédigées à partir de la fiche « Répondre aux objections des dirigeants »
     faq: [
+      {
+        q: "Je n'ai que quelques salariés, je n'ai pas besoin d'un service RH",
+        a: "Vous n'avez pas besoin d'un responsable RH à temps plein. Mais aujourd'hui, qui s'occupe des entretiens professionnels, des visites médicales, du suivi des dossiers du personnel ? Qui accompagne vos responsables face à une difficulté avec un salarié ? SÉRÉNITÉ vous apporte ces compétences RH à la fréquence dont vous avez besoin, sans créer de poste permanent",
+      },
       {
         q: "Pourquoi faut-il avoir réalisé CLARTÉ et STABILITÉ - Confort avant SÉRÉNITÉ ?",
         a: "CLARTÉ identifie les risques et les actions à mener, puis STABILITÉ - Confort met vos RH en ordre avec vos propres données. SÉRÉNITÉ prend ensuite le relais pour gérer vos RH au quotidien et maintenir leur conformité dans le temps. Sans cet audit et cette structuration préalables, je ne peux pas garantir la conformité RH sur le périmètre défini ensemble",
@@ -633,31 +638,23 @@ export const OFFERS: Offer[] = [
       },
       {
         q: "Combien de temps vais-je devoir vous consacrer ?",
-        a: "Nous définissons ensemble le cadre de l'intervention et sa fréquence (par exemple 1 jour par semaine). Je traite ensuite vos missions RH en autonomie et je vous sollicite pour les décisions qui vous reviennent. Le temps que vous passiez à répondre aux questions de vos salariés, à chercher des documents ou à gérer les imprévus, vous le récupérez",
+        a: "Comptez 1 h de préparation : 30 min de présentation de l'offre et 30 min pour poser le cadre. Nous définissons ensemble le cadre de mon intervention et la fréquence (par exemple 1 jour par semaine). Je traite ensuite vos missions RH en autonomie et je vous sollicite pour les décisions qui vous reviennent. Le temps que vous ou vos collaborateurs passiez à répondre aux questions de vos salariés, à chercher des documents ou à gérer les imprévus, vous le récupérez largement",
       },
       {
-        q: "Je n'ai que quelques salariés, je n'ai pas besoin d'un service RH",
-        a: "Vous n'avez pas besoin d'un responsable RH à temps plein. Mais aujourd'hui, qui s'occupe des entretiens professionnels, des visites médicales, du suivi des dossiers du personnel ? Qui accompagne vos responsables face à une difficulté avec un salarié ? SÉRÉNITÉ vous apporte ces compétences RH à la fréquence dont vous avez besoin, sans créer de poste permanent",
+        q: "Ça me coûtera plus cher qu'un RH salarié ?",
+        a: "Non. Un salarié RH coûte bien plus que son salaire : charges patronales, congés payés, absences, recrutement, formation, poste de travail …\n\nPar exemple, un RH payé 3 000 € brut par mois coûte environ 4 300 € par mois à l'entreprise avec les charges patronales (environ 42 %), soit plus de 51 000 € par an. Et vous le payez aussi pendant ses 5 semaines de congés\n\nAvec SÉRÉNITÉ, je suis indépendante : pas de charges, pas de congés ni d'absences à financer, pas de recrutement. Vous ne payez que les jours où j'interviens pour vous. Et vous n'avez pas besoin d'un temps plein : nous choisissons ensemble la fréquence qui vous convient (par exemple 1 jour par semaine)",
       },
       {
         q: "Je préfère gérer mes salariés moi-même",
-        a: "Et vous avez raison de vouloir garder la main sur vos équipes : vous connaissez votre entreprise mieux que personne. Je ne prends pas les décisions à votre place. Je vous apporte un appui sur les sujets RH qui vous prennent du temps, et un avis neutre quand vous en avez besoin",
+        a: "Et vous avez raison de vouloir manager votre équipe : vous connaissez votre entreprise mieux que personne. Je ne prends pas les décisions à votre place. Je vous apporte un appui sur les sujets RH qui vous prennent du temps, et un avis neutre quand vous en avez besoin",
       },
       {
         q: "J'ai déjà une assistante qui gère tout ça",
         a: "Très bien. Elle s'occupe sans doute du suivi administratif. SÉRÉNITÉ intervient aussi sur les questions d'organisation, de management, de disciplinaire et de relations humaines, avec la mise à jour réglementaire intégrée. Je peux également l'épauler, pour qu'elle dispose de toutes les ressources nécessaires",
       },
-      {
-        q: "Je n'ai pas le budget pour une RH externalisée",
-        a: "Je comprends, quand on dirige une petite entreprise, chaque dépense compte. SÉRÉNITÉ est facturée au TJM, à la fréquence exacte dont vous avez besoin : vous ne payez que le temps réellement consacré à vos RH, sans les charges d'un poste permanent",
-      },
-      {
-        q: "Pourquoi vous plutôt qu'un autre consultant RH ?",
-        a: "J'ai exercé pendant 25 ans en RRH et paie, en lien direct avec les dirigeants, dans des domaines d'activité variés, auprès de 6 groupes, soit 23 entreprises au total. Mais le plus important, c'est que ma façon de travailler corresponde à vos attentes : c'est tout l'objet du RDV découverte",
-      },
     ],
     closing:
-      "SÉRÉNITÉ n'a qu'un seul objectif : que vous ne soyez plus seul. Vous confiez la RH à une experte qui assure votre conformité réglementaire, et vous libérez du temps précieux tout en\nsécurisant votre entreprise",
+      "SÉRÉNITÉ n'a qu'un seul objectif : que vous ne soyez plus seul. Vous confiez la RH à une experte qui assure votre conformité réglementaire et vous libère du temps précieux, tout en\nsécurisant votre entreprise",
     seo: {
       title: "SÉRÉNITÉ — RH externalisée dédiée | Vanessa Allain",
       description:
@@ -688,8 +685,12 @@ export interface ToneClasses {
   border: string;
   /** Variante du bouton principal sur ce fond */
   cta: "cta" | "ctaLight";
-  /** Bouton « Découvrir … » de l'encart offre */
-  cardCta: "cta" | "ctaLight" | "ctaAmber";
+  /** Bouton « Découvrir … » de l'encart offre : même fond que la pastille « Étape … » */
+  cardCta: "cta" | "ctaLight" | "ctaRed";
+  /** Bandeau crème sous le haut de page (fond + texte) */
+  strip: string;
+  /** Encadré « Après » (fond + couleurs de texte) */
+  after: string;
   /** Couleur des rubans sur ce fond */
   squiggle: SquiggleTone;
   /** Fond des cartes « blanches » posées sur la page de l'offre */
@@ -708,9 +709,11 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     border: "border-brand-ember",
     cta: "ctaLight",
     cardCta: "ctaLight",
+    strip: "bg-brand-orange text-on-brand",
+    after: "surface-stabilite",
     squiggle: "amber",
     card: "bg-card",
-    page: "",
+    page: "paper-banner",
     panels: ["bg-card", "bg-brand-cream", "bg-brand-sand", "bg-brand-rose-soft"],
   },
   amber: {
@@ -719,10 +722,12 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     badge: "bg-brand-red text-brand-yellow",
     border: "border-brand-amber",
     cta: "cta",
-    cardCta: "cta",
+    cardCta: "ctaRed",
+    strip: "bg-brand-red text-brand-yellow",
+    after: "bg-brand-red text-brand-cream [--surface-accent:var(--brand-amber)]",
     squiggle: "orange",
     card: "bg-brand-sand",
-    page: "texture",
+    page: "paper",
     panels: ["bg-card", "bg-brand-cream", "bg-brand-rose-soft", "bg-brand-sand"],
   },
   sand: {
@@ -731,10 +736,12 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     badge: "bg-brand-orange text-on-brand",
     border: "border-brand-amber",
     cta: "cta",
-    cardCta: "ctaAmber",
+    cardCta: "cta",
+    strip: "bg-brand-orange text-on-brand",
+    after: "surface-stabilite",
     squiggle: "amber",
     card: "bg-card",
-    page: "texture",
+    page: "paper",
     panels: ["bg-card", "bg-brand-cream", "bg-brand-rose-soft", "bg-background"],
   },
 };

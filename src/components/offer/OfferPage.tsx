@@ -2,18 +2,18 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Gift, Minus, X } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
-import { BookingSection, OfferCard, ValuesStrip } from "@/components/site/Sections";
+import { BookingSection, IdealCard, OfferCard, RealityCard, ValuesStrip } from "@/components/site/Sections";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { Squiggle } from "@/components/site/Squiggle";
-import { Eyebrow, FourRTitle, Hl, RichText, SectionTitle, Sub } from "@/components/site/Typography";
+import { Squiggle, type SquiggleTone } from "@/components/site/Squiggle";
+import { Eyebrow, FourRTitle, Hl, HlText, RichText, SectionTitle, Sub } from "@/components/site/Typography";
 import {
   BOOKING_URL,
   DIAGNOSTIC,
-  EXPERTISE,
   IDEAL,
   METHOD_4R,
   OFFERS,
+  PAIN_TITLE,
   REALITY,
   STABILITE_OPTIONS,
   TONE,
@@ -31,7 +31,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
       <SiteHeader />
       <main className={cn(tone.page, tone.surface)}>
         <OfferHero offer={offer} />
-        <ValuesStrip className="bg-brand-cream" />
+        <ValuesStrip className={tone.strip} />
         <PainSection offer={offer} />
         <Intro offer={offer} />
         <Pillars offer={offer} />
@@ -66,21 +66,20 @@ function OfferHero({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
     <section className="relative overflow-hidden">
+      {/* Nœud aux 2/3 de la hauteur, qui entre et ressort par le bord gauche */}
       <Squiggle
-        variant="knot"
+        variant="sideKnot"
         tone={tone.squiggle}
-        animated
-        className="absolute left-0 top-0 w-40 md:w-64 xl:w-72"
+        className="absolute left-0 top-2 w-20 md:top-[40%] md:w-44 xl:w-52"
         strokeWidth={50}
       />
       <Squiggle
         variant="ribbon"
         tone={tone.squiggle}
-        animated
         className="absolute right-0 top-0 w-28 md:w-52 xl:w-60"
         strokeWidth={50}
       />
-      <div className="animate-rise relative mx-auto max-w-5xl px-5 pb-20 pt-36 md:px-8 md:pb-24 md:pt-20 lg:pl-40">
+      <div className="animate-rise relative mx-auto max-w-5xl px-5 pb-20 pt-44 md:px-8 md:pb-24 md:pt-20 lg:pl-40">
         <div className="flex flex-wrap items-center gap-3">
           <span className={cn("label-caps rounded-full px-3 py-1.5 text-[0.65rem]", tone.badge)}>
             Offre {offer.number} · {offer.stage}
@@ -112,10 +111,6 @@ function OfferHero({ offer }: { offer: Offer }) {
               </a>
             </Button>
           </span>
-          <p className="text-sm text-surface-muted">
-            Expertise RH depuis <strong>{EXPERTISE.years}</strong> · {EXPERTISE.groups}, soit{" "}
-            <strong>{EXPERTISE.companies}</strong>
-          </p>
         </div>
       </div>
     </section>
@@ -124,56 +119,28 @@ function OfferHero({ offer }: { offer: Offer }) {
 
 function PainSection({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
+  const columns = offer.situation ?? DIAGNOSTIC;
+  const reality = offer.reality ?? REALITY;
   return (
     <section className="px-5 py-20 md:px-8">
       <div className="mx-auto max-w-6xl">
         <SectionTitle eyebrow="Votre situation" className="max-w-4xl">
-          {offer.slug === "serenite" ? (
-            <>
-              Vos RH sont <Hl>structurées</Hl>{"\u00a0…"} mais le quotidien vous rattrape
-            </>
-          ) : (
-            <>
-              Vous avez peur de ne pas être en <Hl>conformité</Hl> et d'être rattrapé par un redressement ou un
-              prud'homme
-            </>
-          )}
+          <HlText text={offer.painTitle ?? PAIN_TITLE} />
         </SectionTitle>
-        <div className="mt-10 grid gap-6 text-lg leading-relaxed text-surface-fg/90 md:grid-cols-3">
-          {(offer.slug === "serenite" ? offer.situation ?? [] : DIAGNOSTIC).map((p) => (
+        <div
+          className={cn(
+            "mt-10 grid gap-6 text-lg leading-relaxed text-surface-fg/90",
+            columns.length === 2 && "md:grid-cols-2",
+            columns.length >= 3 && "md:grid-cols-3",
+          )}
+        >
+          {columns.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
         </div>
-        {offer.slug === "stabilite" && offer.situation && (
-          <ul className="mt-8 flex flex-wrap gap-3">
-            {offer.situation.map((s) => (
-              <li key={s} className="rounded-full bg-brand-cream px-4 py-2 text-sm text-brand-red">
-                {s}
-              </li>
-            ))}
-          </ul>
-        )}
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          <div className="surface-light rounded-3xl bg-brand-rose p-8 md:p-10">
-            <Sub>Dans un monde idéal{"\u00a0…"}</Sub>
-            <p className="mt-6 leading-relaxed">{offer.ideal ?? IDEAL}</p>
-          </div>
-          <div className={cn("surface-light rounded-3xl border border-border p-8 md:p-10", tone.card)}>
-            <Sub>Mais la réalité, c'est plutôt{"\u00a0…"}</Sub>
-            <ul className="mt-6 space-y-4">
-              {REALITY.map((r) => (
-                <li key={r.title} className="flex gap-4">
-                  <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-brand-rose text-brand-red">
-                    <X className="size-3.5" strokeWidth={3} />
-                  </span>
-                  <div>
-                    <p className="font-semibold">{r.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <IdealCard text={offer.ideal ?? IDEAL} />
+          <RealityCard lead={offer.realityLead} items={reality} card={tone.card} />
         </div>
       </div>
     </section>
@@ -213,12 +180,15 @@ function Pillars({ offer }: { offer: Offer }) {
   const cols = offer.pillars.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
   const isFourR = offer.pillars === METHOD_4R;
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section className="relative overflow-hidden px-5 py-20 md:px-8">
+      <SideRibbon side="left" tone={tone.squiggle} />
+      <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow={isFourR ? "La méthode" : "Les piliers"} className={isFourR ? "max-w-4xl" : undefined}>
-          {offer.pillarsTitle}
+          <HlText text={offer.pillarsTitle} />
         </SectionTitle>
-        {offer.pillarsNote && <p className="mt-5 max-w-2xl text-lg text-surface-muted">{offer.pillarsNote}</p>}
+        {offer.pillarsNote && (
+          <RichText text={offer.pillarsNote} className="mt-5 max-w-2xl text-lg text-surface-muted" />
+        )}
         <ol className={cn("mt-12 grid gap-5 md:grid-cols-2", cols)}>
           {offer.pillars.map((p, i) =>
             isFourR ? (
@@ -254,8 +224,8 @@ function Steps({ offer }: { offer: Offer }) {
   return (
     <section className="px-5 py-20 md:px-8">
       <div className="mx-auto max-w-4xl">
-        <SectionTitle eyebrow="Le déroulé">
-          Comment se <Hl>déroule</Hl> {offer.stepsNoun}
+        <SectionTitle eyebrow="Le déroulé" className="max-w-4xl">
+          Comment se <Hl>déroule</Hl> {offer.stepsNoun.replace(" ", "\u00a0")}
         </SectionTitle>
         <ol className="relative mt-12 space-y-6 border-l-2 border-dashed border-surface-fg/40 pl-8 md:pl-12">
           {offer.steps.map((s, i) => (
@@ -290,10 +260,11 @@ function Steps({ offer }: { offer: Offer }) {
 function Results({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section className="relative overflow-hidden px-5 py-20 md:px-8">
+      <SideRibbon side="right" tone={tone.squiggle} />
+      <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow={offer.resultsEyebrow}>
-          Vous <Hl>repartez</Hl> avec
+          <HlText text={offer.resultsTitle} />
         </SectionTitle>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {offer.results.map((r, i) => (
@@ -378,15 +349,19 @@ function Bonuses({ offer }: { offer: Offer }) {
               </span>
               <div>
                 {b.scope && <p className="label-caps text-[0.6rem] text-brand-orange">{b.scope}</p>}
-                <h3 className="mt-1 text-lg font-semibold">{b.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed">
+                <h3 className="mt-1 text-lg font-semibold">
+                  <RichText text={b.title} />
+                </h3>
+                <div className="mt-3 text-sm leading-relaxed">
                   <strong>Objectif : </strong>
-                  {b.goal}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/80">
-                  <strong>Ce que ça permet : </strong>
-                  {b.benefit}
-                </p>
+                  <RichText text={b.goal} className="inline" />
+                </div>
+                {b.benefit && (
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/80">
+                    <strong>Ce que ça permet : </strong>
+                    {b.benefit}
+                  </p>
+                )}
               </div>
             </div>
           ))}
@@ -409,13 +384,13 @@ function BeforeAfter({ offer }: { offer: Offer }) {
             <p className="label-caps text-xs text-muted-foreground">Avant</p>
             <p className="mt-5 leading-relaxed text-foreground/80">{offer.before}</p>
           </div>
-          <div className="grain relative overflow-hidden rounded-3xl bg-brand-red p-8 text-brand-cream shadow-soft md:p-10">
+          <div className={cn("relative overflow-hidden rounded-3xl p-8 shadow-soft md:p-10", tone.after)}>
             <Squiggle flip="y" tone="rose" className="absolute bottom-0 right-0 w-28 opacity-60" strokeWidth={34} />
-            <p className="relative label-caps text-xs text-brand-amber">Après</p>
+            <p className="relative label-caps text-xs text-surface-accent">Après</p>
             <div className="relative mt-5 space-y-5">
               {offer.after.map((a) => (
                 <div key={a.text.slice(0, 20)}>
-                  {a.label && <p className="mb-2 font-semibold text-brand-amber">{a.label}</p>}
+                  {a.label && <p className="mb-2 font-semibold text-surface-accent">{a.label}</p>}
                   <p className="leading-relaxed">{a.text}</p>
                 </div>
               ))}
@@ -430,8 +405,9 @@ function BeforeAfter({ offer }: { offer: Offer }) {
 function Pricing({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className={cn("surface-light mx-auto max-w-5xl overflow-hidden rounded-3xl shadow-soft", tone.card)}>
+    <section className="relative overflow-hidden px-5 py-20 md:px-8">
+      <SideRibbon side="left" tone={tone.squiggle} />
+      <div className={cn("surface-light relative mx-auto max-w-5xl overflow-hidden rounded-3xl shadow-soft", tone.card)}>
         <div className={cn("h-2.5", tone.surface)} />
         <div className="grid gap-10 p-8 md:grid-cols-[1.3fr_1fr] md:p-12">
           <div>
@@ -445,22 +421,11 @@ function Pricing({ offer }: { offer: Offer }) {
             <div className={cn("rounded-2xl p-6", tone.panels[1])}>
               <p className="label-caps text-[0.6rem] text-brand-red">Tarif</p>
               <p className="mt-2 text-2xl font-bold">{offer.priceLabel}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{offer.priceNote}</p>
+              <RichText text={offer.priceNote} className="mt-1 text-sm text-muted-foreground" />
             </div>
             <div>
               <p className="label-caps text-[0.6rem] text-muted-foreground">Paiement</p>
               <RichText text={offer.payment} className="mt-1 text-sm" />
-            </div>
-            <div>
-              <p className="label-caps text-[0.6rem] text-muted-foreground">Remises parcours</p>
-              <ul className="mt-2 space-y-2">
-                {offer.discounts.map((d) => (
-                  <li key={d} className="flex gap-2 text-sm">
-                    <Check className="mt-0.5 size-4 shrink-0 text-brand-orange" strokeWidth={3} />
-                    <RichText text={d} />
-                  </li>
-                ))}
-              </ul>
             </div>
             <Button asChild variant="cta" size="xl" className="mt-2">
               <a href={BOOKING_URL}>
@@ -543,5 +508,18 @@ function FaqSection({ offer }: { offer: Offer }) {
         </Accordion>
       </div>
     </section>
+  );
+}
+
+/** Ruban de côté : il entre et ressort par le même bord de la page (gauche ou droite, en alternance) */
+function SideRibbon({ side, tone }: { side: "left" | "right"; tone: SquiggleTone }) {
+  return (
+    <Squiggle
+      variant="sideRibbon"
+      flip={side === "left" ? "x" : undefined}
+      tone={tone}
+      className={cn("absolute top-[42%] hidden w-16 md:block xl:w-24", side === "left" ? "left-0" : "right-0")}
+      strokeWidth={44}
+    />
   );
 }

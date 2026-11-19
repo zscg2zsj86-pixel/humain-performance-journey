@@ -21,6 +21,8 @@ const buttonVariants = cva(
           "rounded-full bg-brand-yellow font-label font-bold uppercase tracking-wider text-brand-red shadow-offset transition-all hover:-translate-y-0.5 hover:bg-brand-cream hover:shadow-none",
         ctaAmber:
           "rounded-full bg-brand-amber font-label font-bold uppercase tracking-wider text-brand-red shadow-offset transition-all hover:-translate-y-0.5 hover:bg-brand-yellow hover:shadow-none",
+        ctaRed:
+          "rounded-full bg-brand-red font-label font-bold uppercase tracking-wider text-brand-yellow shadow-offset transition-all hover:-translate-y-0.5 hover:bg-brand-orange hover:text-on-brand hover:shadow-none",
         ctaGhost:
           "rounded-full border-2 border-current font-label font-bold uppercase tracking-wider transition-colors hover:bg-brand-yellow hover:text-brand-red hover:border-brand-yellow",
       },

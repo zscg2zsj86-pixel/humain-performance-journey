@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { DIAGNOSTIC, DISCOUNTS, METHOD_4R, OFFERS, REALITY, getOffer } from "@/lib/offers";
+import { DIAGNOSTIC, IDEAL, METHOD_4R, OFFERS, PAIN_TITLE, REALITY, SOLVING_PROBLEMS, getOffer } from "@/lib/offers";
 
 // Tous les textes affichés d'une offre (hors balises SEO)
 function visibleTexts(): string[] {
-  const out: string[] = [...DIAGNOSTIC, ...REALITY.map((r) => r.text), ...DISCOUNTS.map((d) => d.text)];
+  const out: string[] = [...DIAGNOSTIC, ...REALITY.map((r) => r.text), IDEAL, SOLVING_PROBLEMS];
   for (const o of OFFERS) {
     out.push(o.heroLead, ...o.heroPoints, o.cardSummary, ...o.cardPoints, o.intro, o.closing, o.included, o.payment);
     out.push(...o.pillars.map((p) => p.text), ...o.steps.map((s) => s.text), ...o.results.map((r) => r.text));
     out.push(...o.forYou, ...o.notForYou, ...o.includes, ...o.excludes, o.before, ...o.after.map((a) => a.text));
-    out.push(...o.faq.map((f) => f.a), ...o.faq.map((f) => f.q));
+    out.push(...o.faq.map((f) => f.a), ...o.faq.map((f) => f.q), o.priceNote, ...(o.situation ?? []));
+    out.push(o.ideal ?? "", o.realityLead ?? "", ...o.bonuses.map((b) => b.goal));
   }
   return out;
 }
@@ -39,10 +40,47 @@ describe("Règles des offres", () => {
     expect(getOffer("stabilite").results).toHaveLength(3);
   });
 
-  it("SÉRÉNITÉ : Gain de temps, Sérénité, Conformité RH", () => {
-    const labels = getOffer("serenite").results.map((r) => r.label);
-    expect(labels).toEqual(expect.arrayContaining(["Gain de temps", "Sérénité", "Conformité RH"]));
-    expect(labels).not.toContain("Vision & clarté");
+  it("SÉRÉNITÉ : Conformité, Efficacité, Sérénité", () => {
+    expect(getOffer("serenite").results.map((r) => r.label)).toEqual(["Conformité", "Efficacité", "Sérénité"]);
+  });
+
+  it("CLARTÉ : Vision & clarté, puis Décisions financières, puis Posture & sécurité", () => {
+    expect(getOffer("clarte").results.map((r) => r.label)).toEqual([
+      "Vision & clarté",
+      "Décisions financières",
+      "Posture & sécurité",
+    ]);
+  });
+
+  it("aucune remise n'est affichée", () => {
+    const all = JSON.stringify(OFFERS);
+    expect(all).not.toMatch(/-\s?\d+\s?%/);
+    expect(all).not.toMatch(/remises? parcours|souscrites? simultanément/i);
+  });
+
+  it("« Vous passez votre temps à résoudre des problèmes » est repris tel quel", () => {
+    expect(SOLVING_PROBLEMS.startsWith("Vous passez votre temps à résoudre des problèmes")).toBe(true);
+  });
+
+  it("le titre du problème finit par « prud'homme ? »", () => {
+    expect(PAIN_TITLE.endsWith("prud'homme ?")).toBe(true);
+  });
+
+  it("STABILITÉ : 5 étapes, la 5e pour répondre aux questions", () => {
+    const steps = getOffer("stabilite").steps;
+    expect(steps).toHaveLength(5);
+    expect(steps[4]?.title).toBe("Répondre aux questions");
+  });
+
+  it("SÉRÉNITÉ : « Je n'ai que quelques salariés » en 1re question, sans budget ni « pourquoi vous »", () => {
+    const qs = getOffer("serenite").faq.map((f) => f.q);
+    expect(qs[0]).toMatch(/^Je n'ai que quelques salariés/);
+    expect(qs.some((q) => /budget|Pourquoi vous/.test(q))).toBe(false);
+  });
+
+  it("CLARTÉ : rendez-vous en présentiel possible à moins de 30 km de Jargeau", () => {
+    const last = getOffer("clarte").faq.at(-1)?.a ?? "";
+    expect(last).toContain("moins de 30 km de Jargeau (45)");
   });
 
   it("CLARTÉ : le RDV de restitution est le premier point inclus, sans RDV de clarification", () => {

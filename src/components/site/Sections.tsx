@@ -1,22 +1,32 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check, Quote } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowRight, Check, Quote, X } from "lucide-react";
 import businessCard from "@/assets/vanessa_allain_carte_visite.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { BOOKING_URL, CLOSING_WORDS, EXPERTISE, TESTIMONIAL, TONE, type Offer, type OfferTone } from "@/lib/offers";
 import { cn } from "@/lib/utils";
 import { Squiggle } from "./Squiggle";
-import { Eyebrow, Hl, RichText } from "./Typography";
+import { Eyebrow, Hl, RichText, Sub } from "./Typography";
 
-/** Bandeau crème du bas de la bannière */
-export function ValuesStrip({ className }: { className?: string }) {
-  const items = [`+${EXPERTISE.years} d'expérience RH`, "Conseil RH", "TPE & PME", `${EXPERTISE.groups} · ${EXPERTISE.companies}`];
+/**
+ * Bandeau du bas de la bannière, centré sur la page.
+ * `className` fixe le fond et la couleur du texte ; `figures` = false retire « 6 groupes · 23 entreprises »
+ * (l'accueil les affiche déjà juste en dessous).
+ */
+export function ValuesStrip({ className, figures = true }: { className?: string | undefined; figures?: boolean }) {
+  const items = [
+    `Expertise RH depuis ${EXPERTISE.years}`,
+    "Conseil RH",
+    "TPE & PME",
+    ...(figures ? [`${EXPERTISE.groups} · ${EXPERTISE.companies} accompagnées`] : []),
+  ];
   return (
-    <div className={cn("bg-brand-sand", className)}>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-4 md:justify-end md:px-8">
+    <div className={cn("bg-brand-sand text-brand-orange", className)}>
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-4 md:px-8">
         {items.map((t, i) => (
           <span key={t} className="flex items-center gap-6">
-            {i > 0 && <span className="hidden h-4 w-0.5 bg-brand-orange md:block" aria-hidden="true" />}
-            <span className="label-caps text-[0.7rem] font-extrabold! tracking-[0.3em] text-brand-orange md:text-xs">{t}</span>
+            {i > 0 && <span className="hidden h-4 w-0.5 bg-current md:block" aria-hidden="true" />}
+            <span className="label-caps text-center text-[0.7rem] font-extrabold! tracking-[0.3em] md:text-xs">{t}</span>
           </span>
         ))}
       </div>
@@ -26,7 +36,7 @@ export function ValuesStrip({ className }: { className?: string }) {
 
 export function Testimonial({ className }: { className?: string }) {
   return (
-    <section className={cn("px-5 py-20 md:px-8", className)}>
+    <section className={cn("band-brand px-5 py-20 md:px-8", className)}>
       <figure className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-brand-red px-8 py-14 text-on-brand shadow-soft md:px-16">
         <Squiggle tone="yellow" className="absolute right-0 top-0 w-40" strokeWidth={36} />
         <Quote className="relative size-10 text-brand-yellow" aria-hidden="true" />
@@ -51,14 +61,19 @@ export function BookingSection({ objective, surface }: { objective?: string; sur
   const tone = surface ? TONE[surface] : undefined;
   return (
     <section id="rdv" className={cn("relative overflow-hidden px-5 py-24 md:px-8", !tone && "band-brand")}>
+      {/* Rubans de côté : ils entrent et ressortent par le même bord, aucun bout visible */}
       <Squiggle
-        variant="knot"
-        flip="y"
+        variant="sideKnot"
         tone={tone?.squiggle}
-        className="absolute bottom-0 left-0 hidden w-64 md:block lg:w-72"
-        strokeWidth={48}
+        className="absolute left-0 top-[30%] hidden w-44 md:block lg:w-52"
+        strokeWidth={46}
       />
-      <Squiggle variant="ribbon" tone={tone?.squiggle} className="absolute right-0 top-0 w-28 md:w-36 xl:w-44" strokeWidth={48} />
+      <Squiggle
+        variant="sideRibbon"
+        tone={tone?.squiggle}
+        className="absolute right-0 top-[52%] w-16 md:w-24 xl:w-28"
+        strokeWidth={46}
+      />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <img
           src={businessCard.url}
@@ -86,7 +101,6 @@ export function BookingSection({ objective, surface }: { objective?: string; sur
                 </a>
               </Button>
             </span>
-            <span className="label-caps text-[0.65rem] text-surface-accent">— Vanessa ALLAIN</span>
           </div>
         </div>
       </div>
@@ -130,7 +144,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
         <div className="mt-auto pt-8">
           <div className="surface-light mb-6 min-h-20 rounded-2xl bg-card px-4 py-3">
             <p className="label-caps text-[0.6rem] text-brand-red">{offer.priceLabel}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{offer.priceNote}</p>
+            <RichText text={offer.priceNote} className="mt-1 text-xs text-muted-foreground" />
           </div>
           <Button asChild variant={tone.cardCta} size="xl" className="w-full">
             <Link to={`/${offer.slug}`}>
@@ -142,3 +156,46 @@ export function OfferCard({ offer }: { offer: Offer }) {
     </article>
   );
 }
+
+/** « Dans un monde idéal … » sur l'orange de la charte (même encadré sur l'accueil et les offres) */
+export function IdealCard({ text, children }: { text: string; children?: ReactNode }) {
+  return (
+    <div className="surface-orange rounded-3xl p-8 md:p-10">
+      <Sub>Dans un monde idéal{"\u00a0…"}</Sub>
+      <RichText text={text} className="mt-6 leading-relaxed" />
+      {children}
+    </div>
+  );
+}
+
+/** « Mais la réalité … » avec les croix sur l'orange de la charte */
+export function RealityCard({
+  lead,
+  items,
+  card,
+}: {
+  lead?: string | undefined;
+  items: { title: string; text: string }[];
+  card: string;
+}) {
+  return (
+    <div className={cn("surface-light rounded-3xl border border-border p-8 md:p-10", card)}>
+      <Sub>Mais la réalité, c'est plutôt{"\u00a0…"}</Sub>
+      {lead && <p className="mt-6 leading-relaxed">{lead}</p>}
+      <ul className="mt-6 space-y-4">
+        {items.map((r) => (
+          <li key={r.title} className="flex gap-4">
+            <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-brand-orange text-on-brand">
+              <X className="size-3.5" strokeWidth={3} />
+            </span>
+            <div>
+              <p className="font-semibold">{r.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+

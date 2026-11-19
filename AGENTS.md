@@ -33,5 +33,6 @@ use the editor.
 - All offer copy lives in `src/lib/offers.ts`; pages read from it so the three offers never drift apart.
 - The three offer pages share one template (`src/components/offer/OfferPage.tsx`); change layout there, not per page, to keep them visually consistent.
 - Brand styles (highlighter titles, pills, grain, squiggles) are defined as utilities in `src/styles.css`; components use those, never ad hoc colours.
-- Decorative ribbons use `Squiggle` corner shapes anchored flush to an `overflow-hidden` container corner so both ends exit through container edges.
+- Decorative ribbons use `Squiggle`: page sections use side shapes (`sideKnot`, `sideRibbon`) flush to a left/right edge of an `overflow-hidden` section, because sections of the same colour blend and top/bottom exits would show as visible ends; corner shapes are only for boxes with visible edges (cards, hero under the header). Ribbons draw themselves when scrolled into view.
+- Page backgrounds get the banner texture (`paper-banner` on red-orange, `paper` grey texture blended on other colours); cards never carry it.
 - Offer copy in `src/lib/offers.ts` uses a tiny markup rendered by `RichText` (`\n` line break, `**bold**`, leading `– `/`• ` bullets) so copy edits never need template changes.

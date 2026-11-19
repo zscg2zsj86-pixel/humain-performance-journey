@@ -1,22 +1,24 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Check, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/vanessa_allain_photo_cercle.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { BookingSection, OfferCard, Testimonial, ValuesStrip } from "@/components/site/Sections";
+import { BookingSection, IdealCard, OfferCard, RealityCard, Testimonial, ValuesStrip } from "@/components/site/Sections";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CursorTag } from "@/components/site/CursorTag";
 import { Squiggle } from "@/components/site/Squiggle";
-import { Eyebrow, Hl, SectionTitle, Sub } from "@/components/site/Typography";
+import { Eyebrow, Hl, HlText, SectionTitle } from "@/components/site/Typography";
 import {
   BOOKING_URL,
   DIAGNOSTIC,
-  DISCOUNTS,
   EXPERTISE,
   IDEAL,
   IDEAL_POINTS,
   OFFERS,
+  PAIN_TITLE,
   REALITY,
+  SOLVING_PROBLEMS,
 } from "@/lib/offers";
 
 export const Route = createFileRoute("/")({
@@ -42,18 +44,17 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen">
+    <div className="paper min-h-screen bg-background">
       <SiteHeader />
       <main>
         <Hero />
-        <ValuesStrip />
-        <Stats />
-        <Pains />
+        <ValuesStrip figures={false} />
+        <Problem />
+        <Ideal />
         <Offers />
         <Testimonial />
         <About />
         <Fit />
-        <Discounts />
         <BookingSection />
       </main>
       <SiteFooter />
@@ -64,8 +65,9 @@ function Index() {
 function Hero() {
   return (
     <section className="band-brand relative overflow-hidden">
-      <Squiggle variant="knot" animated className="absolute left-0 top-0 w-44 md:w-72 xl:w-80" strokeWidth={50} />
-      <Squiggle variant="ribbon" animated className="absolute right-0 top-0 w-28 md:w-56 xl:w-64" strokeWidth={50} />
+      {/* Nœud aux 2/3 de la hauteur : il entre et ressort par le bord gauche */}
+      <Squiggle variant="sideKnot" className="absolute left-0 top-2 w-20 md:top-[34%] md:w-52 xl:w-60" strokeWidth={50} />
+      <Squiggle variant="ribbon" className="absolute right-0 top-0 w-28 md:w-56 xl:w-64" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-40 md:px-8 md:pb-28 md:pt-28 lg:grid-cols-[1.2fr_0.8fr] lg:pl-56 xl:pl-64">
         <div className="animate-rise relative z-10">
           <p className="label-caps text-sm text-brand-yellow md:text-base">Conseil RH – TPE & PME</p>
@@ -81,7 +83,10 @@ function Hero() {
               <br />
               À voir clair, à structurer, à déléguer vos RH
             </p>
-            <p>Le but : Être en conformité, sans devenir expert RH</p>
+            <p>
+              Le but : Être en conformité, gagner du temps <br className="hidden md:inline" />
+              et de la sérénité, sans devenir expert RH
+            </p>
           </div>
           <div className="mt-10 flex flex-wrap gap-4">
             <span className="animate-alarm inline-block">
@@ -128,75 +133,108 @@ function Hero() {
   );
 }
 
-function Stats() {
+/** Chiffre qui défile jusqu'à sa valeur quand il arrive à l'écran, puis reste fixe */
+function CountUp({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setShown(0);
+    let frame = 0;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const start = performance.now();
+        const duration = 1800;
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          setShown(Math.round(value * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+  return (
+    <span ref={ref} className="tabular-nums">
+      {shown}
+    </span>
+  );
+}
+
+/** Page 2 : les chiffres, puis le problème (le nœud = le problème) */
+function Problem() {
   const stats = [
-    { value: "25", unit: "ans", label: "d'expertise RH et paie" },
-    { value: "6", unit: "groupes", label: "accompagnés" },
-    { value: "23", unit: "entreprises", label: "au total" },
+    { value: 25, unit: "ans", label: "d'expertise RH et paie" },
+    { value: 6, unit: "groupes", label: "accompagnés" },
+    { value: 23, unit: "entreprises", label: "accompagnées" },
   ];
   return (
-    <section className="px-5 py-16 md:px-8">
-      <dl className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-3">
+    <section className="relative overflow-hidden px-5 pb-16 pt-16 md:px-8">
+      <Squiggle
+        variant="sideKnot"
+        flip="x"
+        className="absolute right-0 top-[38%] hidden w-40 md:block lg:w-48"
+        strokeWidth={46}
+      />
+      <dl className="relative mx-auto grid max-w-5xl gap-6 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label} className="rounded-3xl border border-border bg-card p-6 text-center">
             <dt className="sr-only">{s.label}</dt>
             <dd>
-              <span className="text-5xl font-black text-brand-orange">{s.value}</span>{" "}
+              <span className="text-5xl font-black text-brand-orange">
+                <CountUp value={s.value} />
+              </span>{" "}
               <span className="font-semibold text-brand-red">{s.unit}</span>
               <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
             </dd>
           </div>
         ))}
       </dl>
-    </section>
-  );
-}
-
-function Pains() {
-  return (
-    <section className="relative overflow-hidden px-5 py-20 md:px-8">
-      <Squiggle variant="ribbon" className="absolute right-0 top-0 hidden w-48 md:block" strokeWidth={46} />
-      <Squiggle variant="knot" flip="y" className="absolute bottom-0 left-0 hidden w-56 lg:block" strokeWidth={46} />
-      <div className="relative mx-auto max-w-6xl">
+      <div className="relative mx-auto mt-14 max-w-6xl md:pr-40">
         <SectionTitle eyebrow="Vous vous reconnaissez ?" className="max-w-4xl">
-          Vous avez peur de ne pas être en <Hl>conformité</Hl> et d'être rattrapé par un redressement ou un
-          prud'homme
+          <HlText text={PAIN_TITLE} />
         </SectionTitle>
-        <div className="mt-10 grid gap-6 text-lg leading-relaxed text-foreground/85 md:grid-cols-3">
+        <div className="mt-10 space-y-6 text-lg leading-relaxed text-foreground/85">
           {DIAGNOSTIC.map((p) => (
             <p key={p.slice(0, 20)}>{p}</p>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl bg-brand-rose p-8 md:p-10">
-            <Sub>Dans un monde idéal{"\u00a0…"}</Sub>
-            <p className="mt-6 leading-relaxed">{IDEAL}</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {IDEAL_POINTS.map((p) => (
-                <span key={p} className="label-caps rounded-full bg-card px-3 py-1.5 text-[0.6rem] text-brand-red">
-                  {p}
-                </span>
-              ))}
-            </div>
+/** Page 3 : le monde idéal et la réalité */
+function Ideal() {
+  return (
+    <section className="relative overflow-hidden px-5 py-16 md:px-8">
+      <Squiggle
+        variant="sideRibbon"
+        flip="x"
+        className="absolute left-0 top-[20%] hidden w-14 md:block xl:w-20"
+        strokeWidth={44}
+      />
+      <div className="relative mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+        <IdealCard text={IDEAL}>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {IDEAL_POINTS.map((p) => (
+              <span key={p} className="label-caps rounded-full bg-card px-3 py-1.5 text-[0.6rem] text-brand-red">
+                {p}
+              </span>
+            ))}
           </div>
-          <div className="rounded-3xl border border-border bg-card p-8 md:p-10">
-            <Sub>Mais la réalité, c'est plutôt{"\u00a0…"}</Sub>
-            <ul className="mt-6 space-y-5">
-              {REALITY.map((r) => (
-                <li key={r.title} className="flex gap-4">
-                  <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-brand-rose text-brand-red">
-                    <X className="size-3.5" strokeWidth={3} />
-                  </span>
-                  <div>
-                    <p className="font-semibold">{r.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        </IdealCard>
+        <RealityCard items={REALITY} card="bg-card" />
       </div>
     </section>
   );
@@ -205,7 +243,6 @@ function Pains() {
 function Offers() {
   return (
     <section id="offres" className="relative scroll-mt-20 overflow-hidden bg-brand-sand px-5 py-24 md:px-8">
-      <Squiggle className="absolute right-0 top-0 w-44 opacity-90" strokeWidth={40} />
       <div className="relative mx-auto max-w-7xl">
         <SectionTitle eyebrow="Le parcours" align="center">
           De la <Hl>clarté</Hl> à la <Hl>sérénité</Hl>
@@ -217,6 +254,7 @@ function Offers() {
           <br />
           Chaque étape peut se suivre indépendamment, selon votre situation
         </p>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-lg font-semibold text-brand-red">{SOLVING_PROBLEMS}</p>
 
         <ol className="mx-auto mt-12 hidden max-w-4xl items-center justify-between lg:flex" aria-hidden="true">
           {OFFERS.map((o, i) => (
@@ -262,21 +300,30 @@ function About() {
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-foreground/85">
             <div>
               <p>Une expertise métier exercée :</p>
-              <ul className="mt-2 space-y-1">
-                <li>
-                  – depuis <strong>{EXPERTISE.years}</strong> en RRH et paie
-                </li>
-                <li>– en lien direct avec les dirigeants</li>
-                <li>– dans des domaines d'activité variés</li>
-                <li>
-                  – déjà déployée et éprouvée auprès de <strong>{EXPERTISE.groups}</strong>, soit{" "}
-                  <strong>{EXPERTISE.companies}</strong> au total
-                </li>
+              <ul className="mt-3 space-y-2">
+                {[
+                  <>
+                    déjà déployée et éprouvée auprès de <strong>{EXPERTISE.groups}</strong>, soit{" "}
+                    <strong>{EXPERTISE.companies}</strong>
+                  </>,
+                  <>
+                    depuis <strong>{EXPERTISE.years}</strong> en RRH et paie
+                  </>,
+                  <>en lien direct avec les dirigeants</>,
+                  <>dans des domaines d'activité variés</>,
+                ].map((item, i) => (
+                  <li key={i} className="flex gap-3">
+                    <Check className="mt-1 size-5 shrink-0 text-brand-orange" strokeWidth={3} />
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
             </div>
             <p>
-              Mon rôle : être votre tiers de confiance. Un regard expert, extérieur et neutre, qui écoute, comprend votre
-              réalité sans vous juger et vous aide à poser un cadre clair
+              Mon rôle : être votre tiers de confiance.
+              <br />
+              Un regard expert, extérieur et neutre, qui écoute, comprend votre réalité sans vous juger et vous aide à
+              poser un cadre clair
             </p>
             <p className="text-base text-muted-foreground">
               Basée à Jargeau (45) — rendez-vous en visio ou en présentiel selon la distance
@@ -290,8 +337,13 @@ function About() {
 
 function Fit() {
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section className="relative overflow-hidden px-5 py-20 md:px-8">
+      <Squiggle
+        variant="sideRibbon"
+        className="absolute right-0 top-[15%] hidden w-14 md:block xl:w-20"
+        strokeWidth={44}
+      />
+      <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Pour qui ?" align="center">
           Ces offres sont <Hl>pour vous</Hl>{"\u00a0… ou\u00a0pas"}
         </SectionTitle>
@@ -302,7 +354,7 @@ function Fit() {
               {[
                 "Dirigeant d'une TPE/PME jusqu'à 40 salariés\n(ou cumulés sur plusieurs sociétés), en France",
                 "Sans responsable RH dédié",
-                "Désireux de sécuriser vos RH sans devenir expert, en vous appuyant sur une experte",
+                "Désireux de sécuriser vos RH sans devenir expert,\nen vous appuyant sur une experte",
               ].map((t) => (
                 <li key={t} className="flex gap-3 whitespace-pre-line">
                   <Check className="mt-1 size-5 shrink-0 text-brand-orange" strokeWidth={3} />
@@ -322,31 +374,6 @@ function Fit() {
               ))}
             </ul>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Discounts() {
-  return (
-    <section className="px-5 pb-24 md:px-8">
-      <div className="mx-auto max-w-6xl rounded-3xl border-2 border-dashed border-brand-orange/50 p-8 md:p-12">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionTitle eyebrow="Avantage parcours">
-            Combinez les offres, et <Hl>gagnez</Hl>
-          </SectionTitle>
-          <Link to="/clarte" className="label-caps text-xs text-brand-orange hover:text-brand-red">
-            Commencer par CLARTÉ →
-          </Link>
-        </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {DISCOUNTS.map((d) => (
-            <div key={d.text} className="rounded-2xl bg-card p-6">
-              <p className="text-4xl font-black text-brand-orange">{d.value}</p>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-foreground/80">{d.text}</p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

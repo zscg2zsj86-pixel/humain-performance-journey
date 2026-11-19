@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,6 +27,25 @@ const SHAPES = {
       "M 364 150 C 364 202, 262 222, 202 252 C 122 292, 88 342, 98 402 C 110 472, 200 532, 400 566",
     ],
   },
+  /**
+   * Nœud de côté — bord gauche : entre et ressort par le bord gauche (aucun bout visible,
+   * même quand deux sections de même couleur se suivent). Le brin du dessus démarre là où
+   * le ruban descend vers la gauche, pour que son ombre reste cachée sous lui.
+   */
+  sideKnot: {
+    w: 320,
+    h: 560,
+    layers: [
+      "M -90 600 C 40 560, 170 470, 215 350 C 250 255, 215 160, 140 150 C 105 145, 75 160, 58 185",
+      "M 58 185 C 41 210, 45 245, 85 270 C 130 320, 250 330, 285 240 C 320 150, 250 40, -90 -30",
+    ],
+  },
+  /** Ruban de côté — bord droit : entre et ressort par le bord droit */
+  sideRibbon: {
+    w: 240,
+    h: 560,
+    layers: ["M 330 -20 C 160 10, 50 90, 70 200 C 90 300, 210 290, 190 390 C 170 480, 60 540, 330 600"],
+  },
   /** Petit ruban d'angle — coin haut-droit : entre par le haut, sort par le bord droit */
   corner: {
     w: 300,
@@ -50,7 +69,7 @@ export type SquiggleTone = keyof typeof TONES;
 interface SquiggleProps {
   variant?: SquiggleVariant;
   /** Miroir pour changer de coin : x = gauche/droite, y = haut/bas */
-  flip?: "x" | "y" | "xy";
+  flip?: "x" | "y" | "xy" | undefined;
   tone?: SquiggleTone | undefined;
   className?: string;
   style?: CSSProperties;
@@ -65,8 +84,31 @@ export function Squiggle({
   className,
   style,
   strokeWidth = 44,
-  animated = false,
+  animated = true,
 }: SquiggleProps) {
+  // Les rubans se dessinent quand ils arrivent à l'écran (comme en haut de l'accueil)
+  const ref = useRef<SVGSVGElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (!animated) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setSeen(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setSeen(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [animated]);
+  const drawClass = animated ? (seen ? "animate-draw" : "draw-wait") : undefined;
   // Repli sûr si une ancienne forme ou couleur (ex. « wave ») est encore demandée
   const shape = (SHAPES as Record<string, (typeof SHAPES)[SquiggleVariant]>)[variant] ?? SHAPES.corner;
   const colors = (TONES as Record<string, (typeof TONES)[SquiggleTone]>)[tone] ?? TONES.amber;
@@ -82,6 +124,7 @@ export function Squiggle({
   const offset = Math.round(strokeWidth * 0.28);
   return (
     <svg
+      ref={ref}
       viewBox={`0 0 ${shape.w} ${shape.h}`}
       fill="none"
       aria-hidden="true"
@@ -102,9 +145,9 @@ export function Squiggle({
         return (
           <g key={d}>
             <g transform={`translate(${-offset} ${offset})`}>
-              <path {...common} className={cn(colors.shadow, animated && "animate-draw")} />
+              <path {...common} className={cn(colors.shadow, drawClass)} />
             </g>
-            <path {...common} className={cn(colors.main, animated && "animate-draw")} />
+            <path {...common} className={cn(colors.main, drawClass)} />
           </g>
         );
       })}

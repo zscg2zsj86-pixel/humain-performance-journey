@@ -105,11 +105,12 @@
   --hl-fg: var(--brand-red);
   --hl-mark: var(--brand-yellow);
 
-  --background: oklch(0.975 0.018 81.3);
+  /* Plus aucun fond blanc : fond de page et cartes en crème de la charte */
+  --background: color-mix(in oklab, var(--brand-cream) 32%, oklch(0.995 0.004 85));
   --foreground: var(--brand-ink);
-  --card: oklch(0.993 0.008 85);
+  --card: color-mix(in oklab, var(--brand-cream) 60%, oklch(0.995 0.004 85));
   --card-foreground: var(--brand-ink);
-  --popover: oklch(0.993 0.008 85);
+  --popover: var(--card);
   --popover-foreground: var(--brand-ink);
   --primary: var(--brand-orange);
   --primary-foreground: var(--on-brand);
@@ -173,7 +174,7 @@
   );
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  padding-inline: 0.12em;
+  padding-inline: 0 0.14em;
 }
 
 /* Same highlighter on dark/orange backgrounds: yellow letters on red block */
@@ -189,7 +190,7 @@
   );
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  padding-inline: 0.12em;
+  padding-inline: 0 0.14em;
 }
 
 /* Subtitle: full highlighted block */
@@ -258,12 +259,26 @@
   }
 }
 
-/* Offer surfaces: each offer has one dominant background, text tokens follow it */
-/* Red-orange surfaces use the paper texture cut from Vanessa's banner (src/assets/texture_banniere.jpg.asset.json) */
-@utility surface-clarte {
-  background-color: var(--brand-ember);
+/*
+ * Page backgrounds carry the banner paper texture; cards never do.
+ * paper-banner = the banner's own red-orange texture (src/assets/texture_banniere.jpg.asset.json)
+ * paper = the same texture in neutral grey (src/assets/texture_papier.jpg.asset.json),
+ * blended onto any background colour.
+ */
+@utility paper-banner {
   background-image: url("/__l5e/assets-v1/a204c3fe-b52f-4192-9e18-de19446138ba/texture_banniere.jpg");
   background-size: 512px 512px;
+}
+
+@utility paper {
+  background-image: url("/__l5e/assets-v1/f68aa2b2-3538-48ef-9829-3e1a3befd4b7/texture_papier.jpg");
+  background-size: 512px 512px;
+  background-blend-mode: soft-light;
+}
+
+/* Offer surfaces: each offer has one dominant background colour, text tokens follow it */
+@utility surface-clarte {
+  background-color: var(--brand-ember);
   --surface-fg: var(--on-brand);
   --surface-muted: color-mix(in oklab, var(--on-brand) 88%, transparent);
   --surface-accent: var(--brand-yellow);
@@ -289,6 +304,17 @@
   --surface-accent: var(--brand-orange);
   --hl-fg: var(--brand-red);
   --hl-mark: var(--brand-yellow);
+  color: var(--surface-fg);
+}
+
+/* Orange of the brand sheet (#f3592f) with light text, e.g. « Dans un monde idéal … » */
+@utility surface-orange {
+  background-color: var(--brand-orange);
+  --surface-fg: var(--on-brand);
+  --surface-muted: color-mix(in oklab, var(--on-brand) 88%, transparent);
+  --surface-accent: var(--brand-yellow);
+  --hl-fg: var(--brand-yellow);
+  --hl-mark: var(--brand-red);
   color: var(--surface-fg);
 }
 
@@ -355,6 +381,12 @@
   animation: draw-line 1.6s ease-out both;
 }
 
+/* Ruban pas encore arrivé à l'écran : invisible jusqu'à son dessin */
+@utility draw-wait {
+  stroke-dasharray: 1 1.01;
+  stroke-dashoffset: 1;
+}
+
 @utility animate-rise {
   animation: rise-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -365,5 +397,8 @@
   .animate-draw,
   .animate-rise {
     animation: none;
+  }
+  .draw-wait {
+    stroke-dashoffset: 0;
   }
 }

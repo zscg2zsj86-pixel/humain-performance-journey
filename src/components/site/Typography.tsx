@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Libellé de catégorie (Montserrat, capitales espacées) */
@@ -21,7 +22,7 @@ export function SectionTitle({
   return (
     <div className={cn(align === "center" && "mx-auto text-center", "max-w-3xl", className)}>
       {eyebrow && <Eyebrow className="mb-4">{eyebrow}</Eyebrow>}
-      <h2 className="whitespace-pre-line text-3xl font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-[2.75rem]">
+      <h2 className="text-3xl md:whitespace-pre-line font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-[2.75rem]">
         {children}
       </h2>
     </div>
@@ -60,14 +61,37 @@ function withBold(line: string): ReactNode[] {
   return line.replace(/ …/g, "\u00a0…").split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part));
 }
 
+/** Titre écrit sous forme de texte : **mot** passe en surligné */
+export function HlText({ text }: { text: string }) {
+  return (
+    <>
+      {text
+        .replace(/ …/g, "\u00a0…")
+        .split(/\*\*(.+?)\*\*/g)
+        .map((part, i) => (i % 2 === 1 ? <Hl key={i}>{part}</Hl> : part))}
+    </>
+  );
+}
+
 /**
- * Texte des offres : chaque \n est un retour à la ligne, **mot** passe en gras,
- * une ligne qui commence par « – » ou « • » devient une puce (« • » = sous-puce).
+ * Texte des offres : chaque \n est un retour à la ligne (ligne vide = espace), **mot** passe en gras,
+ * une ligne qui commence par « – » ou « • » devient une puce (« • » = sous-puce),
+ * « ✓ » devient une coche orange.
  */
 export function RichText({ text, className }: { text: string; className?: string }) {
   return (
     <span className={cn("block", className)}>
       {text.split("\n").map((line, i) => {
+        if (line.trim() === "") return <span key={i} className="block h-3" aria-hidden="true" />;
+        const check = /^✓ (.*)$/.exec(line);
+        if (check) {
+          return (
+            <span key={i} className="relative block py-1 pl-8">
+              <Check className="absolute left-0 top-1.5 size-5 text-brand-orange" strokeWidth={3} aria-hidden="true" />
+              {withBold(check[1] ?? "")}
+            </span>
+          );
+        }
         const bullet = /^([–•]) (.*)$/.exec(line);
         if (bullet) {
           const sub = bullet[1] === "•";
