@@ -302,7 +302,7 @@
   --surface-fg: var(--brand-ink);
   --surface-muted: var(--muted-foreground);
   --surface-accent: var(--brand-orange);
-  --hl-fg: var(--brand-red);
+  --hl-fg: var(--brand-orange);
   --hl-mark: var(--brand-yellow);
   color: var(--surface-fg);
 }
@@ -401,4 +401,26 @@
   .draw-wait {
     stroke-dashoffset: 0;
   }
+}
+
+/* One scale for side decorations, with a reserved gutter for readable content */
+@utility page-ribbon {
+  position: absolute;
+  width: 5rem;
+  top: 0;
+  height: 100%;
+  @media (min-width: 768px) { width: 11rem; }
+  @media (min-width: 1280px) { width: 11rem; }
+}
+@utility ribbon-section {
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .ribbon-section { padding-inline: 10rem; }
+}
+@utility ideal-contrast {
+  background-color: var(--brand-yellow);
+  --surface-fg: var(--brand-ink);
+  color: var(--surface-fg);
 }

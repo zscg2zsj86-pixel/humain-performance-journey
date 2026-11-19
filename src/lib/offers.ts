@@ -98,7 +98,7 @@ export const PAIN_TITLE =
 
 /** « Vous vous reconnaissez ? » : un seul texte, sur toute la largeur des 2 encadrés du dessous */
 export const DIAGNOSTIC = [
-  "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) qui conduit à des erreurs ou des oublis : paies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage …",
+  "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) qui conduit à des erreurs ou des oublis : paies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage, …",
 ];
 
 /** Phrase de Vanessa à garder telle quelle : « Vous passez votre temps à résoudre des problèmes » */
@@ -106,7 +106,7 @@ export const SOLVING_PROBLEMS =
   "Vous passez votre temps à résoudre des problèmes : avec ces solutions, vous en réglez déjà plusieurs d'un coup, et vous n'aurez plus à vous en soucier";
 
 const TRUSTED_THIRD =
-  "Vous externalisez la complexité administrative RH et vous bénéficiez du soutien neutre et bienveillant d'un tiers de confiance, qui comprend votre réalité sans vous juger et vous aide à poser un cadre clair. Vous êtes rassuré sur vos obligations légales";
+  "Vous externalisez la complexité administrative RH et vous bénéficiez du soutien neutre et bienveillant d'un tiers de confiance, qui comprend votre réalité sans vous juger et vous aide à poser un cadre clair\n\nVous êtes rassuré sur vos obligations légales";
 
 export const IDEAL = `Vous êtes animé par le goût d'entreprendre, la liberté de piloter votre activité et la passion de votre cœur de métier. Vous développez une entreprise qui vous ressemble, qui prend soin de vos collaborateurs et fait les choses correctement\n\n${TRUSTED_THIRD}`;
 
@@ -273,7 +273,7 @@ export const OFFERS: Offer[] = [
       {
         title: "Mise en relation avec un IPRP qualifié\n(Intervenant en Prévention des Risques Professionnels)",
         scope: "Si nécessaire",
-        goal: "Vous mettre en conformité au niveau sécurité, concernant vos 3 obligations suivantes :\n– Avoir 1 Document Unique\n– Avoir 1 référent sécurité\n– Être à jour de vos obligations légales en matière de sécurité",
+        goal: "Vous mettre en conformité au niveau sécurité, concernant vos 3 obligations suivantes :\n– Avoir 1 Document Unique mis à jour annuellement\n– Avoir 1 référent sécurité\n– Être à jour de vos obligations légales en matière de sécurité",
       },
     ],
     before:
@@ -295,7 +295,6 @@ export const OFFERS: Offer[] = [
     ],
     notForYou: ["Entreprises de plus de 50 salariés", "Secteurs d'activité : Industrie et GMS"],
     includes: [
-      "RDV de restitution de 1 h",
       "Compte-rendu chiffré de ce qui est en conformité ou non",
       "Préconisations d'actions prioritaires et secondaires",
     ],
@@ -330,7 +329,7 @@ export const OFFERS: Offer[] = [
       },
     ],
     closing:
-      "CLARTÉ a pour unique objectif de vous offrir une vision à 360°\nde vos RH, en identifiant ce qui fonctionne, vos risques et le plan d'actions à déployer par ordre de priorités",
+      "**CLARTÉ** a pour unique objectif de vous offrir une vision à 360°\nde vos RH, en identifiant ce qui fonctionne, vos risques et le plan d'actions à déployer par ordre de priorités",
     seo: {
       title: "CLARTÉ — L'audit RH pour TPE & PME | Vanessa Allain",
       description:
@@ -361,7 +360,7 @@ export const OFFERS: Offer[] = [
     introTitle: "Ce que permet STABILITÉ",
     intro:
       "Le service qui pose des bases solides, des processus clairs\net des outils de suivi pour les dirigeants de TPE/PME\n\n2 options : **STABILITÉ - Essentiel** et **STABILITÉ - Confort**",
-    painTitle: "Vous perdez du **temps** à chercher les informations RH",
+    painTitle: "Vous perdez du **temps** à chercher\nles informations RH",
     situation: [
       "Vous ne savez pas où classer les documents, car aucune organisation n'a été définie. Vous n'avez pas le temps pour cela. Du coup, vous ou votre équipe, cherchez en permanence des documents et vous perdez encore plus de temps",
       "Vous bricolez les contrats de travail (notamment) car vous n'avez pas de trame. Vous avez peur d'avoir oublié un article important qui pourrait se retourner contre vous",
@@ -369,7 +368,7 @@ export const OFFERS: Offer[] = [
     ideal: `Vos collaborateurs résolvent leurs problèmes tous seuls\nVous avez du temps pour vous consacrer à votre métier de cœur, qui vous passionne\nVous avez du temps pour déjeuner sereinement, être avec votre famille ou aller au sport\nLe stress n'existe plus\n\n${TRUSTED_THIRD}\nVous savez comment classer les documents du personnel et vous retrouvez très facilement les informations\nVous suivez vos tableaux de suivi. Vous n'avez plus peur d'oublier une visite médicale\nVous utilisez les trames appropriées pour chaque salarié\nC'est agréable quand c'est fluide, que vous gagnez du temps et que vous savez que ce que vous faites est conforme`,
     realityLead:
       "Vous passez votre temps à résoudre des problèmes et vous n'avez pas le temps de gérer les RH. C'est vraiment secondaire. En même temps, vous vous dites que votre méconnaissance des RH peut vous rattraper un jour",
-    reality: [REALITY[0]!, REALITY[3]!, REALITY[2]!],
+    reality: REALITY,
     pillarsTitle: "**STABILITÉ**, la méthode des 4R\npour déterminer les priorités\nde mise en conformité",
     pillarsNote:
       "Les priorités sont déterminées ensemble, grâce aux résultats de l'audit\n(le cas échéant), à nos échanges et à mon expérience terrain",
@@ -399,7 +398,7 @@ export const OFFERS: Offer[] = [
       {
         title: "Répondre aux questions",
         duration: "30 min",
-        text: "Je répondrai à vos questions liées au fonctionnement des outils, si besoin\nÀ caler sous 1 semaine",
+        text: "Je répondrai à vos questions liées au fonctionnement des outils, si besoin\nÀ caler sous 1 semaine, après réception de la vidéo du fonctionnement des tableaux de suivi",
       },
     ],
     resultsEyebrow: "À la fin du parcours STABILITÉ",
@@ -407,15 +406,15 @@ export const OFFERS: Offer[] = [
     results: [
       {
         label: "Capacité opérationnelle",
-        text: "Une organisation claire. Les supports, les tableaux de suivi et les conseils pour vous mettre aux normes",
+        text: "Une organisation claire\nLes supports, les tableaux de suivi et les conseils pour vous être aux normes",
       },
       {
         label: "Système & structure",
-        text: "– Un dossier du personnel (avec ou sans Notion) avec des sous-dossiers thématiques : Identité, visite médicale, formation, disciplinaire …\n– Des tableaux de suivi complets (Visites médicales, formations, …)\n– Des trames (Contrats de travail et avenants, entretien annuel, entretien de parcours professionnel, …)",
+        text: "– Un dossier du personnel (avec ou sans Notion) avec des sous-dossiers thématiques : Identité, visite médicale, formation, disciplinaire …\n– Des tableaux de suivi complets\n(Visites médicales, formations, …)\n– Des trames (Contrats de travail et avenants, entretien annuel, entretien de parcours professionnel, …)",
       },
       {
         label: "Ressenti",
-        text: "Vous êtes libéré de la petite voix permanente de la peur de l'oubli ou de l'erreur\nC'est apaisant, rassurant et satisfaisant",
+        text: "Vous êtes libéré\nde la petite voix permanente de la peur de l'oubli ou de l'erreur\nC'est apaisant, rassurant et satisfaisant",
       },
     ],
     bonuses: [
@@ -427,10 +426,10 @@ export const OFFERS: Offer[] = [
           "Faciliter les embauches et la rétention, et diffuser une bonne image de l'entreprise, en interne comme à l'extérieur",
       },
       {
-        title: "Checklist embauche opérationnelle",
+        title: "Checklist embauche (70 tâches)",
         scope: "Confort uniquement",
-        goal: "Sécuriser les embauches, ne rien oublier et éviter les conséquences d'un risque (70 tâches)",
-        benefit: "Vous savez exactement ce que vous devez faire (70 tâches) et où vous en êtes. Vous gagnez du temps",
+        goal: "Sécuriser les embauches, ne rien oublier et éviter les conséquences d'un risque",
+        benefit: "Vous savez exactement ce que vous devez faire et où vous en êtes. Vous gagnez du temps",
       },
     ],
     before:
@@ -438,7 +437,7 @@ export const OFFERS: Offer[] = [
     after: [
       {
         label: "Essentiel",
-        text: "Une organisation claire. Les supports, les tableaux de suivi et les conseils pour vous mettre aux normes. Vous savez où ranger et trouver vos documents, et vous avez toutes les trames nécessaires",
+        text: "Une organisation claire\nLes supports, les tableaux de suivi et les conseils pour vous être aux normes. Vous savez où ranger et trouver vos documents, et vous avez toutes les trames nécessaires",
       },
       {
         label: "Confort",
@@ -463,7 +462,7 @@ export const OFFERS: Offer[] = [
       "Essentiel : vos outils de suivi, vos trames types, la structuration de votre dossier du personnel",
       "Confort : tout l'Essentiel + vos données saisies pour vous, les trames sur votre papier en-tête, vos documents renommés et classés",
       "Bonus : mails types d'intégration selon les statuts\n(Essentiel & Confort)",
-      "Bonus : checklist embauche opérationnelle, 70 tâches\n(Confort uniquement)",
+      "Bonus : checklist embauche (70 tâches)\n(Confort uniquement)",
     ],
     excludes: [
       "Essentiel : pas de mise en conformité opérationnelle, ni de mise en application avec vos propres données\n(Confort le prévoit)",
@@ -490,7 +489,7 @@ export const OFFERS: Offer[] = [
       },
       {
         q: "Et si mes collaborateurs et moi ne connaissons pas Notion ?",
-        a: "Pas d'inquiétude : une formation peut être prévue, en supplément. Les supports sont des vidéos, que vous et vos collaborateurs regardez quand vous le souhaitez, à votre rythme, et autant de fois que nécessaire",
+        a: "Pas d'inquiétude : une formation peut être prévue (en supplément). Les supports sont des vidéos, que vous et vos collaborateurs regardez quand vous le souhaitez, à votre rythme, et autant de fois que nécessaire",
       },
       {
         q: "J'ai déjà une assistante qui gère l'administratif, est-ce utile ?",
@@ -502,7 +501,7 @@ export const OFFERS: Offer[] = [
       },
     ],
     closing:
-      "STABILITÉ a pour seul objectif de vous faire bénéficier d'un service RH structuré, qui vous permettra de sécuriser, gérer facilement et rapidement vos RH au quotidien",
+      "**STABILITÉ** a pour seul objectif de vous faire bénéficier d'un service RH structuré, qui vous permettra de sécuriser, gérer facilement et rapidement vos RH au quotidien",
     seo: {
       title: "STABILITÉ — Structuration RH pour TPE & PME | Vanessa Allain",
       description:
@@ -642,7 +641,7 @@ export const OFFERS: Offer[] = [
       },
       {
         q: "Ça me coûtera plus cher qu'un RH salarié ?",
-        a: "Non. Un salarié RH coûte bien plus que son salaire : charges patronales, congés payés, absences, recrutement, formation, poste de travail …\n\nPar exemple, un RH payé 3 000 € brut par mois coûte environ 4 300 € par mois à l'entreprise avec les charges patronales (environ 42 %), soit plus de 51 000 € par an. Et vous le payez aussi pendant ses 5 semaines de congés\n\nAvec SÉRÉNITÉ, je suis indépendante : pas de charges, pas de congés ni d'absences à financer, pas de recrutement. Vous ne payez que les jours où j'interviens pour vous. Et vous n'avez pas besoin d'un temps plein : nous choisissons ensemble la fréquence qui vous convient (par exemple 1 jour par semaine)",
+        a: "Un salarié RH coûte bien plus que son salaire : charges patronales, congés payés, absences, formation, mutuelle, tickets restaurant (le cas échéant), …\n\nEn tant qu’indépendante : pas de charges supplémentaires, pas de congés ni d’absences à financer, pas de formation. Vous ne payez que les jours où j’interviens pour vous. Et vous n’avez pas besoin d’un temps plein : nous choisissons ensemble la fréquence qui vous convient (par exemple 1 jour par semaine)",
       },
       {
         q: "Je préfère gérer mes salariés moi-même",
@@ -654,7 +653,7 @@ export const OFFERS: Offer[] = [
       },
     ],
     closing:
-      "SÉRÉNITÉ n'a qu'un seul objectif : que vous ne soyez plus seul. Vous confiez la RH à une experte qui assure votre conformité réglementaire et vous libère du temps précieux, tout en\nsécurisant votre entreprise",
+      "**SÉRÉNITÉ** n'a qu'un seul objectif : que vous ne soyez plus seul. Vous confiez la RH à une experte qui assure votre conformité réglementaire et vous libère du temps précieux, tout en\nsécurisant votre entreprise",
     seo: {
       title: "SÉRÉNITÉ — RH externalisée dédiée | Vanessa Allain",
       description:
@@ -689,6 +688,7 @@ export interface ToneClasses {
   cardCta: "cta" | "ctaLight" | "ctaRed";
   /** Bandeau crème sous le haut de page (fond + texte) */
   strip: string;
+  faqCard: string;
   /** Encadré « Après » (fond + couleurs de texte) */
   after: string;
   /** Couleur des rubans sur ce fond */
@@ -709,9 +709,10 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     border: "border-brand-ember",
     cta: "ctaLight",
     cardCta: "ctaLight",
-    strip: "bg-brand-orange text-on-brand",
+    strip: "bg-brand-yellow text-brand-red",
+    faqCard: "surface-stabilite",
     after: "surface-stabilite",
-    squiggle: "amber",
+    squiggle: "yellow",
     card: "bg-card",
     page: "paper-banner",
     panels: ["bg-card", "bg-brand-cream", "bg-brand-sand", "bg-brand-rose-soft"],
@@ -724,6 +725,7 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     cta: "cta",
     cardCta: "ctaRed",
     strip: "bg-brand-red text-brand-yellow",
+    faqCard: "surface-light bg-brand-sand",
     after: "bg-brand-red text-brand-cream [--surface-accent:var(--brand-amber)]",
     squiggle: "orange",
     card: "bg-brand-sand",
@@ -738,8 +740,9 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     cta: "cta",
     cardCta: "cta",
     strip: "bg-brand-orange text-on-brand",
+    faqCard: "surface-orange",
     after: "surface-stabilite",
-    squiggle: "amber",
+    squiggle: "yellow",
     card: "bg-card",
     page: "paper",
     panels: ["bg-card", "bg-brand-cream", "bg-brand-rose-soft", "bg-background"],

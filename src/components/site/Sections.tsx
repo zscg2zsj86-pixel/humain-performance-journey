@@ -36,8 +36,9 @@ export function ValuesStrip({ className, figures = true }: { className?: string 
 
 export function Testimonial({ className }: { className?: string }) {
   return (
-    <section className={cn("band-brand px-5 py-20 md:px-8", className)}>
-      <figure className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-brand-red px-8 py-14 text-on-brand shadow-soft md:px-16">
+    <section className={cn("paper ribbon-section bg-background px-5 py-20 md:px-8", className)}>
+      <Squiggle variant="sideRibbon" className="page-ribbon left-0" flip="x" tone="yellow" strokeWidth={50} />
+      <figure className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl surface-orange px-8 py-14 text-on-brand shadow-soft md:px-16">
         <Squiggle tone="yellow" className="absolute right-0 top-0 w-40" strokeWidth={36} />
         <Quote className="relative size-10 text-brand-yellow" aria-hidden="true" />
         <Eyebrow className="relative mt-6 text-brand-yellow">Avis de dirigeant</Eyebrow>
@@ -60,7 +61,7 @@ export function Testimonial({ className }: { className?: string }) {
 export function BookingSection({ objective, surface }: { objective?: string; surface?: OfferTone }) {
   const tone = surface ? TONE[surface] : undefined;
   return (
-    <section id="rdv" className={cn("relative overflow-hidden px-5 py-24 md:px-8", !tone && "band-brand")}>
+    <section id="rdv" className={cn("ribbon-section px-5 py-24 md:px-8", !tone && "band-brand")}>
       {/* Rubans de côté : ils entrent et ressortent par le même bord, aucun bout visible */}
       <Squiggle
         variant="sideKnot"
@@ -71,7 +72,7 @@ export function BookingSection({ objective, surface }: { objective?: string; sur
       <Squiggle
         variant="sideRibbon"
         tone={tone?.squiggle}
-        className="absolute right-0 top-[52%] w-16 md:w-24 xl:w-28"
+        className="page-ribbon right-0"
         strokeWidth={46}
       />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
@@ -158,9 +159,9 @@ export function OfferCard({ offer }: { offer: Offer }) {
 }
 
 /** « Dans un monde idéal … » sur l'orange de la charte (même encadré sur l'accueil et les offres) */
-export function IdealCard({ text, children }: { text: string; children?: ReactNode }) {
+export function IdealCard({ text, children, contrast = false }: { text: string; children?: ReactNode; contrast?: boolean }) {
   return (
-    <div className="surface-orange rounded-3xl p-8 md:p-10">
+    <div className={cn("surface-orange rounded-3xl p-8 md:p-10", contrast && "ideal-contrast")}>
       <Sub>Dans un monde idéal{"\u00a0…"}</Sub>
       <RichText text={text} className="mt-6 leading-relaxed" />
       {children}

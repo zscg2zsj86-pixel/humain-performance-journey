@@ -83,9 +83,9 @@ describe("Règles des offres", () => {
     expect(last).toContain("moins de 30 km de Jargeau (45)");
   });
 
-  it("CLARTÉ : le RDV de restitution est le premier point inclus, sans RDV de clarification", () => {
+  it("CLARTÉ : le périmètre inclus ne liste plus les rendez-vous", () => {
     const includes = getOffer("clarte").includes;
-    expect(includes[0]).toBe("RDV de restitution de 1 h");
+    expect(includes[0]).toBe("Compte-rendu chiffré de ce qui est en conformité ou non");
     expect(includes.some((i) => i.includes("clarification"))).toBe(false);
   });
 
@@ -93,3 +93,12 @@ describe("Règles des offres", () => {
     for (const o of OFFERS) expect(o.faq.length).toBeGreaterThan(1);
   });
 });
+
+ describe("Règles V5", () => {
+  it("CLARTÉ : Document Unique actualisé chaque année", () => {
+    expect(getOffer("clarte").bonuses[0]?.goal).toContain("Document Unique mis à jour annuellement");
+  });
+  it("STABILITÉ : les questions sont calées dans la semaine suivant la vidéo", () => {
+    expect(getOffer("stabilite").steps[4]?.text).toContain("sous 1 semaine, après réception de la vidéo du fonctionnement des tableaux de suivi");
+  });
+ });

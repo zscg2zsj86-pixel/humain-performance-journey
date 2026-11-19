@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CursorTag } from "@/components/site/CursorTag";
 import { Squiggle } from "@/components/site/Squiggle";
-import { Eyebrow, Hl, HlText, SectionTitle } from "@/components/site/Typography";
+import { Eyebrow, Hl, HlText, RichText, SectionTitle } from "@/components/site/Typography";
 import {
   BOOKING_URL,
   DIAGNOSTIC,
@@ -89,7 +89,7 @@ function Hero() {
             </p>
           </div>
           <div className="mt-10 flex flex-wrap gap-4">
-            <span className="animate-alarm inline-block">
+            <span className="inline-block">
               <Button asChild variant="ctaLight" size="xl">
                 <a href={BOOKING_URL}>
                   RDV découverte 30 min <ArrowRight />
@@ -148,7 +148,7 @@ function CountUp({ value }: { value: number }) {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
         const start = performance.now();
-        const duration = 1800;
+        const duration = 2600;
         const tick = (now: number) => {
           const t = Math.min(1, (now - start) / duration);
           setShown(Math.round(value * (1 - Math.pow(1 - t, 3))));
@@ -156,7 +156,7 @@ function CountUp({ value }: { value: number }) {
         };
         frame = requestAnimationFrame(tick);
       },
-      { threshold: 0.4 },
+      { threshold: 1, rootMargin: "0px 0px -100px 0px" },
     );
     io.observe(el);
     return () => {
@@ -165,7 +165,7 @@ function CountUp({ value }: { value: number }) {
     };
   }, [value]);
   return (
-    <span ref={ref} className="tabular-nums">
+    <span ref={ref} className="inline-block tabular-nums">
       {shown}
     </span>
   );
@@ -179,13 +179,13 @@ function Problem() {
     { value: 23, unit: "entreprises", label: "accompagnées" },
   ];
   return (
-    <section className="relative overflow-hidden px-5 pb-16 pt-16 md:px-8">
+    <section className="paper ribbon-section bg-background px-5 pb-6 pt-16 md:px-8">
       <Squiggle
         variant="sideKnot"
-        flip="x"
-        className="absolute right-0 top-[38%] hidden w-40 md:block lg:w-48"
+        className="page-ribbon right-0"
         strokeWidth={46}
       />
+      <Squiggle variant="sideRibbon" flip="x" tone="yellow" className="page-ribbon left-0" strokeWidth={50} />
       <dl className="relative mx-auto grid max-w-5xl gap-6 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label} className="rounded-3xl border border-border bg-card p-6 text-center">
@@ -200,13 +200,13 @@ function Problem() {
           </div>
         ))}
       </dl>
-      <div className="relative mx-auto mt-14 max-w-6xl md:pr-40">
+      <div className="relative mx-auto mt-14 max-w-6xl">
         <SectionTitle eyebrow="Vous vous reconnaissez ?" className="max-w-4xl">
           <HlText text={PAIN_TITLE} />
         </SectionTitle>
         <div className="mt-10 space-y-6 text-lg leading-relaxed text-foreground/85">
           {DIAGNOSTIC.map((p) => (
-            <p key={p.slice(0, 20)}>{p}</p>
+            <RichText key={p.slice(0, 20)} text={p} className="lg:text-sm lg:leading-relaxed" />
           ))}
         </div>
       </div>
@@ -217,12 +217,11 @@ function Problem() {
 /** Page 3 : le monde idéal et la réalité */
 function Ideal() {
   return (
-    <section className="relative overflow-hidden px-5 py-16 md:px-8">
+    <section className="paper ribbon-section bg-background px-5 pb-16 pt-6 md:px-8">
       <Squiggle
         variant="sideRibbon"
-        flip="x"
-        className="absolute left-0 top-[20%] hidden w-14 md:block xl:w-20"
-        strokeWidth={44}
+        className="page-ribbon right-0"
+        strokeWidth={50}
       />
       <div className="relative mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
         <IdealCard text={IDEAL}>
@@ -242,10 +241,11 @@ function Ideal() {
 
 function Offers() {
   return (
-    <section id="offres" className="relative scroll-mt-20 overflow-hidden bg-brand-sand px-5 py-24 md:px-8">
+    <section id="offres" className="paper ribbon-section scroll-mt-20 bg-brand-sand px-5 py-24 md:px-8">
+      <Squiggle variant="sideRibbon" flip="x" tone="yellow" className="page-ribbon left-0" strokeWidth={50} />
       <div className="relative mx-auto max-w-7xl">
         <SectionTitle eyebrow="Le parcours" align="center">
-          De la <Hl>clarté</Hl> à la <Hl>sérénité</Hl>
+          De la <Hl>clarté</Hl> à la <Hl className="text-brand-orange">sérénité</Hl>
         </SectionTitle>
         <p className="mx-auto mt-6 max-w-2xl text-center text-lg text-muted-foreground">
           3 offres pensées comme un chemin :
@@ -279,7 +279,8 @@ function Offers() {
 
 function About() {
   return (
-    <section className="px-5 py-20 md:px-8">
+    <section className="paper ribbon-section bg-brand-sand px-5 py-20 md:px-8">
+      <Squiggle variant="sideRibbon" className="page-ribbon right-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto">
           <img
@@ -337,11 +338,12 @@ function About() {
 
 function Fit() {
   return (
-    <section className="relative overflow-hidden px-5 py-20 md:px-8">
+    <section className="paper ribbon-section bg-background px-5 py-20 md:px-8">
       <Squiggle
         variant="sideRibbon"
-        className="absolute right-0 top-[15%] hidden w-14 md:block xl:w-20"
-        strokeWidth={44}
+        flip="x"
+        className="page-ribbon left-0"
+        strokeWidth={50}
       />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Pour qui ?" align="center">

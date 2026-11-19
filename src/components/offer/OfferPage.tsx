@@ -44,8 +44,9 @@ export function OfferPage({ offer }: { offer: Offer }) {
         <Scope offer={offer} />
         {offer.faq.length > 0 && <FaqSection offer={offer} />}
         <BookingSection objective={offer.closing} surface={offer.tone} />
-        <section className="px-5 py-20 md:px-8">
-          <div className="mx-auto max-w-5xl">
+        <section className="ribbon-section px-5 py-20 md:px-8">
+          <SideRibbon side="right" tone={tone.squiggle} />
+          <div className="relative mx-auto max-w-5xl">
             <SectionTitle eyebrow="Le parcours" align="center">
               Les <Hl>autres</Hl> étapes
             </SectionTitle>
@@ -70,13 +71,13 @@ function OfferHero({ offer }: { offer: Offer }) {
       <Squiggle
         variant="sideKnot"
         tone={tone.squiggle}
-        className="absolute left-0 top-2 w-20 md:top-[40%] md:w-44 xl:w-52"
+        className="absolute left-0 top-2 w-20 md:top-[40%] md:w-52 xl:w-60"
         strokeWidth={50}
       />
       <Squiggle
         variant="ribbon"
         tone={tone.squiggle}
-        className="absolute right-0 top-0 w-28 md:w-52 xl:w-60"
+        className="absolute right-0 top-0 w-28 md:w-56 xl:w-64"
         strokeWidth={50}
       />
       <div className="animate-rise relative mx-auto max-w-5xl px-5 pb-20 pt-44 md:px-8 md:pb-24 md:pt-20 lg:pl-40">
@@ -122,8 +123,9 @@ function PainSection({ offer }: { offer: Offer }) {
   const columns = offer.situation ?? DIAGNOSTIC;
   const reality = offer.reality ?? REALITY;
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section className="ribbon-section px-5 py-20 md:px-8">
+      <SideRibbon side="right" tone={TONE[offer.tone].squiggle} variant="sideKnot" />
+      <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Votre situation" className="max-w-4xl">
           <HlText text={offer.painTitle ?? PAIN_TITLE} />
         </SectionTitle>
@@ -135,11 +137,11 @@ function PainSection({ offer }: { offer: Offer }) {
           )}
         >
           {columns.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
+            <RichText key={p.slice(0, 24)} text={p} />
           ))}
         </div>
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          <IdealCard text={offer.ideal ?? IDEAL} />
+          <IdealCard text={offer.ideal ?? IDEAL} contrast={offer.slug === "clarte"} />
           <RealityCard lead={offer.realityLead} items={reality} card={tone.card} />
         </div>
       </div>
@@ -150,7 +152,8 @@ function PainSection({ offer }: { offer: Offer }) {
 function Intro({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
-    <section className="px-5 py-16 md:px-8">
+    <section className="ribbon-section px-5 py-16 md:px-8">
+      <SideRibbon side="left" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
       <div
         className={cn(
           "surface-light relative mx-auto max-w-4xl overflow-hidden rounded-3xl px-8 py-14 text-center shadow-soft md:px-16",
@@ -180,7 +183,7 @@ function Pillars({ offer }: { offer: Offer }) {
   const cols = offer.pillars.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
   const isFourR = offer.pillars === METHOD_4R;
   return (
-    <section className="relative overflow-hidden px-5 py-20 md:px-8">
+    <section className="ribbon-section px-5 py-20 md:px-8">
       <SideRibbon side="left" tone={tone.squiggle} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow={isFourR ? "La méthode" : "Les piliers"} className={isFourR ? "max-w-4xl" : undefined}>
@@ -222,8 +225,9 @@ function Pillars({ offer }: { offer: Offer }) {
 function Steps({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className="mx-auto max-w-4xl">
+    <section className="ribbon-section px-5 py-20 md:px-8">
+      <SideRibbon side="right" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <div className="relative mx-auto max-w-4xl">
         <SectionTitle eyebrow="Le déroulé" className="max-w-4xl">
           Comment se <Hl>déroule</Hl> {offer.stepsNoun.replace(" ", "\u00a0")}
         </SectionTitle>
@@ -260,7 +264,7 @@ function Steps({ offer }: { offer: Offer }) {
 function Results({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
-    <section className="relative overflow-hidden px-5 py-20 md:px-8">
+    <section className="ribbon-section px-5 py-20 md:px-8">
       <SideRibbon side="right" tone={tone.squiggle} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow={offer.resultsEyebrow}>
@@ -286,8 +290,9 @@ function OptionsTable({ offer }: { offer: Offer }) {
   const { features, essentiel, confort } = STABILITE_OPTIONS;
   const tone = TONE[offer.tone];
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className="mx-auto max-w-4xl">
+    <section className="ribbon-section px-5 py-20 md:px-8">
+      <SideRibbon side="left" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <div className="relative mx-auto max-w-4xl">
         <SectionTitle eyebrow="2 options" align="center">
           <Hl>Essentiel</Hl> ou <Hl>Confort</Hl> ?
         </SectionTitle>
@@ -336,8 +341,9 @@ function Mark({ on }: { on: boolean }) {
 
 function Bonuses({ offer }: { offer: Offer }) {
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section className="ribbon-section px-5 py-20 md:px-8">
+      <SideRibbon side="right" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Bonus inclus">
           {offer.bonuses.length === 1 ? "Le petit" : "Les petits"} <Hl>plus</Hl>
         </SectionTitle>
@@ -374,8 +380,9 @@ function Bonuses({ offer }: { offer: Offer }) {
 function BeforeAfter({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section className="ribbon-section px-5 py-20 md:px-8">
+      <SideRibbon side="left" tone={TONE[offer.tone].squiggle} variant="sideKnot" />
+      <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="La projection" align="center">
           <Hl>Avant</Hl> / <Hl>Après</Hl>
         </SectionTitle>
@@ -391,7 +398,7 @@ function BeforeAfter({ offer }: { offer: Offer }) {
               {offer.after.map((a) => (
                 <div key={a.text.slice(0, 20)}>
                   {a.label && <p className="mb-2 font-semibold text-surface-accent">{a.label}</p>}
-                  <p className="leading-relaxed">{a.text}</p>
+                  <RichText text={a.text} className="leading-relaxed" />
                 </div>
               ))}
             </div>
@@ -405,7 +412,7 @@ function BeforeAfter({ offer }: { offer: Offer }) {
 function Pricing({ offer }: { offer: Offer }) {
   const tone = TONE[offer.tone];
   return (
-    <section className="relative overflow-hidden px-5 py-20 md:px-8">
+    <section className="ribbon-section px-5 py-20 md:px-8">
       <SideRibbon side="left" tone={tone.squiggle} />
       <div className={cn("surface-light relative mx-auto max-w-5xl overflow-hidden rounded-3xl shadow-soft", tone.card)}>
         <div className={cn("h-2.5", tone.surface)} />
@@ -442,8 +449,9 @@ function Pricing({ offer }: { offer: Offer }) {
 function Scope({ offer }: { offer: Offer }) {
   const card = TONE[offer.tone].card;
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section className="ribbon-section px-5 py-20 md:px-8">
+      <SideRibbon side="right" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Pour qui ? Et jusqu'où ?">
           Cette offre est <Hl>pour vous</Hl>{"\u00a0… ou\u00a0pas"}
         </SectionTitle>
@@ -489,18 +497,19 @@ function ListCard({
 }
 
 function FaqSection({ offer }: { offer: Offer }) {
-  const card = TONE[offer.tone].card;
+  const card = TONE[offer.tone].faqCard;
   return (
-    <section className="px-5 py-20 md:px-8">
-      <div className="mx-auto max-w-3xl">
+    <section className="ribbon-section px-5 py-20 md:px-8">
+      <SideRibbon side="left" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <div className="relative mx-auto max-w-3xl">
         <SectionTitle eyebrow="Questions fréquentes">
           Vous vous <Hl>demandez</Hl> peut-être{"\u00a0…"}
         </SectionTitle>
         <Accordion type="single" collapsible defaultValue="q0" className="mt-10">
           {offer.faq.map((f, i) => (
-            <AccordionItem key={f.q} value={`q${i}`} className={cn("surface-light mb-4 rounded-2xl border-none px-6 shadow-soft", card)}>
+            <AccordionItem key={f.q} value={`q${i}`} className={cn("mb-4 rounded-2xl border-none px-6 shadow-soft", card)}>
               <AccordionTrigger className="text-base font-semibold hover:no-underline">{f.q}</AccordionTrigger>
-              <AccordionContent className="text-base leading-relaxed text-foreground/80">
+              <AccordionContent className="text-base leading-relaxed text-surface-fg">
                 <RichText text={f.a} />
               </AccordionContent>
             </AccordionItem>
@@ -512,14 +521,14 @@ function FaqSection({ offer }: { offer: Offer }) {
 }
 
 /** Ruban de côté : il entre et ressort par le même bord de la page (gauche ou droite, en alternance) */
-function SideRibbon({ side, tone }: { side: "left" | "right"; tone: SquiggleTone }) {
+function SideRibbon({ side, tone, variant = "sideRibbon" }: { side: "left" | "right"; tone: SquiggleTone; variant?: "sideRibbon" | "sideKnot" }) {
   return (
     <Squiggle
-      variant="sideRibbon"
-      flip={side === "left" ? "x" : undefined}
+      variant={variant}
+      flip={(variant === "sideKnot" ? side === "right" : side === "left") ? "x" : undefined}
       tone={tone}
-      className={cn("absolute top-[42%] hidden w-16 md:block xl:w-24", side === "left" ? "left-0" : "right-0")}
-      strokeWidth={44}
+      className={cn("page-ribbon", side === "left" ? "left-0" : "right-0")}
+      strokeWidth={50}
     />
   );
 }

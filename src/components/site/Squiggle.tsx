@@ -23,8 +23,7 @@ const SHAPES = {
     w: 300,
     h: 600,
     layers: [
-      "M 72 -70 C 56 40, 48 122, 104 160 C 150 192, 202 140, 252 110 C 302 80, 362 100, 364 150",
-      "M 364 150 C 364 202, 262 222, 202 252 C 122 292, 88 342, 98 402 C 110 472, 200 532, 400 566",
+      "M 72 -70 C 56 40, 48 122, 104 160 C 150 192, 202 140, 252 110 C 302 80, 362 100, 364 150 C 364 202, 262 222, 202 252 C 122 292, 88 342, 98 402 C 110 472, 200 532, 400 566",
     ],
   },
   /**
@@ -36,8 +35,7 @@ const SHAPES = {
     w: 320,
     h: 560,
     layers: [
-      "M -90 600 C 40 560, 170 470, 215 350 C 250 255, 215 160, 140 150 C 105 145, 75 160, 58 185",
-      "M 58 185 C 41 210, 45 245, 85 270 C 130 320, 250 330, 285 240 C 320 150, 250 40, -90 -30",
+      "M -90 600 C 40 560, 170 470, 215 350 C 250 255, 215 160, 140 150 C 105 145, 75 160, 58 185 C 41 210, 45 245, 85 270 C 130 320, 250 330, 285 240 C 320 150, 250 40, -90 -30",
     ],
   },
   /** Ruban de côté — bord droit : entre et ressort par le bord droit */
@@ -125,7 +123,8 @@ export function Squiggle({
   return (
     <svg
       ref={ref}
-      viewBox={`0 0 ${shape.w} ${shape.h}`}
+      viewBox={variant === "sideKnot" || variant === "sideRibbon" ? `0 -100 ${shape.w} ${shape.h + 240}` : `0 0 ${shape.w} ${shape.h}`}
+      preserveAspectRatio={className?.includes("page-ribbon") ? "none" : "xMidYMid meet"}
       fill="none"
       aria-hidden="true"
       className={cn("pointer-events-none h-auto overflow-visible", className)}
