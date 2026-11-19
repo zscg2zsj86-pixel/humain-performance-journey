@@ -220,11 +220,11 @@ function Pillars({ offer, side }: { offer: Offer; side: Side }) {
               </li>
             ) : (
               <li key={p.title} className={cn("flex flex-col rounded-3xl p-7 shadow-soft", offer.slug === "serenite" ? "pillar-brown" : ["surface-light", tone.panels[2]])}>
-                <span className={cn("text-5xl font-black", offer.slug === "serenite" ? "text-brand-cream" : "text-brand-orange")}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={cn("text-5xl font-black", offer.slug === "serenite" ? "text-on-brand" : "text-brand-orange")}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 text-xl">
                   <Hl>{p.title}</Hl>
                 </h3>
-                <RichText text={p.text} className={cn("mt-4 text-sm leading-relaxed", offer.slug === "serenite" ? "text-brand-cream" : "text-foreground/80")} />
+                <RichText text={p.text} className={cn("mt-4 text-sm leading-relaxed", offer.slug === "serenite" ? "text-on-brand" : "text-foreground/80")} />
               </li>
             ),
           )}
@@ -393,7 +393,7 @@ function BeforeAfter({ offer }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <Squiggle variant="sideKnot" tone={tone.squiggle} className={cn("absolute left-0 w-20 md:w-52 xl:w-60", offer.slug === "clarte" ? "projection-knot" : "top-2 md:top-[40%]")} strokeWidth={50} />
+      <Squiggle variant="sideKnot" tone={tone.squiggle} className={cn("absolute left-0 w-20 md:w-52 xl:w-60", "projection-knot")} strokeWidth={50} />
       <SideRibbon side="right" tone={tone.squiggle} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="La projection" align="center">

@@ -9,3 +9,4 @@
 - [x] Résultat 3 de STABILITÉ : retour à la ligne après « ou » (précision de Vanessa)
 - [x] Retours V8 : retour accueil répété, rubans animés à chaque passage, FAQ crème, fonds et accents de la charte, avant/après et Étape 4
 - [x] Retours V9 : espacement accueil, boutons animés, bandeau clair, cartes et fonds CLARTÉ, piliers marron SÉRÉNITÉ, FAQ crème
+- [x] Retours V10 : boutons animés, bandeau clair accueil, carte et fonds SÉRÉNITÉ blanc cassé de l'accueil, FAQ beige « Vous repartez avec », nœuds avant/après centrés, texte des piliers en blanc

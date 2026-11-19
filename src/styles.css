@@ -98,7 +98,7 @@
   --on-brand: oklch(0.99 0.01 85);
   --brand-rose-soft: color-mix(in oklab, var(--brand-rose) 30%, var(--card));
   --clarte-light: oklch(from var(--brand-ember) calc(l + 0.035) c h);
-  --faq-background: var(--card);
+  --faq-background: var(--brand-sand); /* même beige que « Vous repartez avec » */
 
   /* Defaults for surface-aware text and highlighter */
   --surface-fg: var(--foreground);
@@ -303,8 +303,9 @@
 }
 
 @utility surface-serenite {
-  --surface-bg: var(--brand-cream);
-  background-color: var(--brand-cream);
+  /* Fond clair de l'accueil ; une section sur deux est un peu plus foncée, même teinte */
+  --surface-bg: var(--background);
+  background-color: var(--background);
   --surface-fg: var(--brand-ink);
   --surface-muted: var(--muted-foreground);
   --surface-accent: var(--brand-orange);
@@ -314,7 +315,7 @@
   & .hl { color: var(--brand-orange); }
   & .hl-sub { color: var(--brand-cream); }
   &.tint-light {
-    --paper-base: oklch(from var(--brand-cream) calc(l - 0.045) c h);
+    --paper-base: oklch(from var(--background) calc(l - 0.035) c h);
     background-color: var(--paper-base);
   }
 }
@@ -466,10 +467,10 @@
 }
 @utility pillar-brown {
   background-color: var(--brand-red);
-  color: var(--brand-cream);
-  --hl-fg: var(--brand-cream);
+  color: var(--on-brand);
+  --hl-fg: var(--on-brand);
   --hl-mark: var(--brand-orange);
-  & .hl { color: var(--brand-cream); }
+  & .hl { color: var(--on-brand); }
 }
 @utility banner-ribbon {
   position: absolute;

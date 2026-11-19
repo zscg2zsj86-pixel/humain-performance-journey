@@ -89,7 +89,7 @@ function Hero() {
             </p>
           </div>
           <div className="mt-10 flex flex-wrap gap-4">
-            <span className="inline-block">
+            <span className="animate-alarm inline-block">
               <Button asChild variant="ctaLight" size="xl">
                 <a href={BOOKING_URL}>
                   RDV découverte 30 min <ArrowRight />

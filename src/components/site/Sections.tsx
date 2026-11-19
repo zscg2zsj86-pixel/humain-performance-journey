@@ -21,7 +21,7 @@ export function ValuesStrip({ className, figures = true }: { className?: string 
     ...(figures ? [`${EXPERTISE.groups} · ${EXPERTISE.companies} accompagnées`] : []),
   ];
   return (
-    <div className={cn("paper bg-brand-sand text-brand-orange [--paper-base:var(--brand-sand)]", className)}>
+    <div className={cn("paper", className ?? "bg-brand-sand text-brand-orange [--paper-base:var(--brand-sand)]")}>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-4 md:px-8">
         {items.map((t, i) => (
           <span key={t} className="flex items-center gap-6">
