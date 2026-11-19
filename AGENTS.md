@@ -35,4 +35,5 @@ use the editor.
 - Brand styles (highlighter titles, pills, grain, squiggles) are defined as utilities in `src/styles.css`; components use those, never ad hoc colours.
 - Decorative ribbons use `Squiggle`: page sections use side shapes (`sideKnot`, `sideRibbon`) flush to a left/right edge of an `overflow-hidden` section, because sections of the same colour blend and top/bottom exits would show as visible ends; corner shapes are only for boxes with visible edges (cards, hero under the header). Ribbons draw themselves when scrolled into view. Use the shared `page-ribbon` scale and `ribbon-section` gutters so decorations stay consistent and never obscure text.
 - Page backgrounds get the banner texture (`paper-banner` on red-orange, `paper` grey texture blended on other colours); cards never carry it.
+- Offer section alternation sets an explicit surface background and neutral paper texture on each section wrapper; do not use an inset-shadow tint, which masks the texture.
 - Offer copy in `src/lib/offers.ts` uses a tiny markup rendered by `RichText` (`\n` line break, `**bold**`, leading `– `/`• ` bullets) so copy edits never need template changes.

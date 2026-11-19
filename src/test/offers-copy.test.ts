@@ -99,6 +99,6 @@ describe("Règles des offres", () => {
     expect(getOffer("clarte").bonuses[0]?.goal).toContain("Document Unique mis à jour annuellement");
   });
   it("STABILITÉ : les questions sont calées dans la semaine suivant la vidéo", () => {
-    expect(getOffer("stabilite").steps[4]?.text).toContain("sous 1 semaine, après réception de la vidéo du fonctionnement des tableaux de suivi");
+    expect(getOffer("stabilite").steps[4]?.text).toContain("sous 1 semaine, à réception de la vidéo du fonctionnement des tableaux de suivi (Étape 4)");
   });
  });

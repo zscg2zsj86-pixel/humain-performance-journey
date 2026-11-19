@@ -271,13 +271,15 @@
 }
 
 @utility paper {
-  background-image: url("/__l5e/assets-v1/f68aa2b2-3538-48ef-9829-3e1a3befd4b7/texture_papier.jpg");
+  --paper-wash: color-mix(in oklab, var(--paper-base, var(--surface-bg, var(--background))) 88%, transparent);
+  background-image: linear-gradient(var(--paper-wash), var(--paper-wash)), url("/__l5e/assets-v1/f68aa2b2-3538-48ef-9829-3e1a3befd4b7/texture_papier.jpg");
   background-size: 512px 512px;
-  background-blend-mode: soft-light;
+  background-blend-mode: normal;
 }
 
 /* Offer surfaces: each offer has one dominant background colour, text tokens follow it */
 @utility surface-clarte {
+  --surface-bg: var(--brand-ember);
   background-color: var(--brand-ember);
   --surface-fg: var(--on-brand);
   --surface-muted: color-mix(in oklab, var(--on-brand) 88%, transparent);
@@ -288,6 +290,7 @@
 }
 
 @utility surface-stabilite {
+  --surface-bg: var(--brand-amber);
   background-color: var(--brand-amber);
   --surface-fg: var(--brand-ink);
   --surface-muted: color-mix(in oklab, var(--brand-ink) 82%, transparent);
@@ -298,12 +301,13 @@
 }
 
 @utility surface-serenite {
+  --surface-bg: var(--brand-sand);
   background-color: var(--brand-sand);
   --surface-fg: var(--brand-ink);
   --surface-muted: var(--muted-foreground);
   --surface-accent: var(--brand-orange);
-  --hl-fg: var(--brand-orange);
-  --hl-mark: var(--brand-yellow);
+  --hl-fg: var(--brand-cream);
+  --hl-mark: var(--brand-red);
   color: var(--surface-fg);
 }
 
@@ -427,5 +431,21 @@
 
 /* Every other section of an offer page gets a lighter tint of the page colour (texture stays visible) */
 @utility tint-light {
-  box-shadow: inset 0 0 0 100vmax color-mix(in oklab, var(--brand-cream) 28%, transparent);
+  --paper-base: color-mix(in oklab, var(--surface-bg, var(--brand-ember)) 50%, var(--brand-cream));
+  background-color: var(--paper-base);
+}
+
+@utility title-brown {
+  --hl-fg: var(--brand-red);
+  --hl-mark: var(--brand-yellow);
+}
+
+/* The same undistorted knot and placement as the home banner */
+@utility banner-knot {
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 5rem;
+  @media (min-width: 768px) { width: 13rem; top: 34%; }
+  @media (min-width: 1280px) { width: 15rem; }
 }

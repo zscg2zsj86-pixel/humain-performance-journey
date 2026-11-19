@@ -21,7 +21,7 @@ export function ValuesStrip({ className, figures = true }: { className?: string 
     ...(figures ? [`${EXPERTISE.groups} · ${EXPERTISE.companies} accompagnées`] : []),
   ];
   return (
-    <div className={cn("paper bg-brand-sand text-brand-orange", className)}>
+    <div className={cn("paper bg-brand-sand text-brand-orange [--paper-base:var(--brand-sand)]", className)}>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-4 md:px-8">
         {items.map((t, i) => (
           <span key={t} className="flex items-center gap-6">
@@ -63,7 +63,7 @@ export function BookingSection({ objective, surface }: { objective?: string; sur
   return (
     <section id="rdv" className={cn("ribbon-section px-5 py-24 md:px-8", !tone && "band-brand")}>
       {/* Rubans de côté : ils entrent et ressortent par le même bord, aucun bout visible */}
-      <Squiggle variant="sideKnot" flip="x" tone={tone?.squiggle} className="page-ribbon left-0" strokeWidth={50} />
+      <Squiggle variant="sideKnot" tone={tone?.squiggle} className="banner-knot" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <img
           src={businessCard.url}
@@ -180,7 +180,7 @@ export function RealityCard({
             </span>
             <div>
               <p className="font-semibold">{r.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{r.text}</p>
+              <RichText text={r.text} className="mt-1 text-sm leading-relaxed text-muted-foreground" />
             </div>
           </li>
         ))}

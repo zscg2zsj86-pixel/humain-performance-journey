@@ -98,12 +98,12 @@ export const PAIN_TITLE =
 
 /** « Vous vous reconnaissez ? » : un seul texte, sur toute la largeur des 2 encadrés du dessous */
 export const DIAGNOSTIC = [
-  "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) qui conduit à des erreurs ou des oublis :\nPaies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage, …",
+  "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier)\nqui conduit à des erreurs ou des oublis :\nPaies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage, …",
 ];
 
 /** Phrase de Vanessa à garder telle quelle : « Vous passez votre temps à résoudre des problèmes » */
 export const SOLVING_PROBLEMS =
-  "Vous passez votre temps à résoudre des problèmes :\nAvec ces solutions, vous en réglez plusieurs d'un coup, et vous n'aurez plus à vous en soucier";
+  "Vous passez votre temps à résoudre des problèmes :\nAvec ces solutions, vous en réglez plusieurs d'un coup,\net vous n'avez plus à vous en soucier";
 
 const TRUSTED_THIRD =
   "Vous externalisez la complexité administrative RH et vous bénéficiez du soutien neutre et bienveillant d'un tiers de confiance, qui comprend votre réalité sans vous juger et vous aide à poser un cadre clair\n\nVous êtes rassuré sur vos obligations légales";
@@ -128,7 +128,7 @@ export const REALITY: { title: string; text: string }[] = [
   },
   {
     title: "La peur de l'erreur",
-    text: "Dépassé par la complexité des lois et la paperasserie, avec la peur constante de ne pas être « dans les clous » ou d'affronter les prud'hommes",
+    text: "Dépassé par la complexité des lois et la paperasserie,\navec la peur constante de ne pas être « dans les clous »\nou d'affronter les prud'hommes",
   },
   {
     title: "La gestion humaine de plus en plus compliquée",
@@ -398,7 +398,7 @@ export const OFFERS: Offer[] = [
       {
         title: "Répondre aux questions",
         duration: "30 min",
-        text: "Je répondrai à vos questions liées au fonctionnement des outils, si besoin\nÀ caler sous 1 semaine, après réception de la vidéo du fonctionnement des tableaux de suivi (étape 4)",
+        text: "Je répondrai à vos questions liées au fonctionnement des outils, si besoin\nÀ caler sous 1 semaine, à réception de la vidéo du fonctionnement des tableaux de suivi (Étape 4)",
       },
     ],
     resultsEyebrow: "À la fin du parcours STABILITÉ",
@@ -410,11 +410,11 @@ export const OFFERS: Offer[] = [
       },
       {
         label: "Système & structure",
-        text: "– Un dossier du personnel (avec ou sans Notion) avec des sous-dossiers thématiques : Identité, visite médicale, formation, disciplinaire …\n– Des tableaux de suivi complets (Visites médicales, formations, …)\n– Des trames (Contrats de travail et avenants, entretien annuel, entretien de parcours professionnel, …)",
+        text: "– Un dossier du personnel (avec ou sans Notion) avec des sous-dossiers thématiques : Identité, visite médicale, formation, disciplinaire …\n– Des tableaux de suivi complets\n  (Visites médicales, formations, …)\n– Des trames (Contrats de travail et avenants, entretien annuel, entretien de parcours professionnel, …)",
       },
       {
         label: "Ressenti",
-        text: "Vous êtes libéré de la petite voix permanente de la peur de l'oubli ou de l'erreur\nC'est apaisant, rassurant et satisfaisant",
+        text: "Vous êtes libéré de la petite voix permanente de la peur de l'oubli ou\nde l'erreur\nC'est apaisant, rassurant et satisfaisant",
       },
     ],
     bonuses: [
@@ -531,7 +531,7 @@ export const OFFERS: Offer[] = [
     ],
     introTitle: "Ce que vous offre SÉRÉNITÉ",
     intro:
-      "Le service qui vous permet de confier la RH à une experte\nqui assure votre conformité réglementaire\n\nVous passez votre temps à résoudre des problèmes : vos problèmes RH, c'est moi qui les règle, et vous n'avez plus à vous en soucier",
+      "Le service qui vous permet de confier la RH à une experte\nqui assure votre conformité réglementaire\n\nVous passez votre temps à résoudre des problèmes : vos problèmes RH, c'est moi qui les règle,\net vous n'avez plus à vous en soucier",
     painTitle: "Vos RH sont **structurées** … mais\nle quotidien vous rattrape",
     extraInfo: "Fréquence : à déterminer selon vos besoins (ex. : 1 jour par semaine)",
     situation: [
@@ -583,7 +583,7 @@ export const OFFERS: Offer[] = [
       {
         title: "Ce qu'il faut dire et ne pas dire en entretien",
         scope: "Rupture conventionnelle, licenciement",
-        goal: "Sécuriser la partie disciplinaire et éviter les conséquences d'un risque",
+        goal: "Sécuriser la partie disciplinaire et éviter les conséquences\nd'un risque",
         benefit:
           "Baisser votre charge mentale, savoir précisément quoi dire et ne pas dire, et réduire votre temps\u00a0de\u00a0préparation",
       },
@@ -710,9 +710,9 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     border: "border-brand-ember",
     cta: "ctaLight",
     cardCta: "ctaLight",
-    strip: "bg-brand-yellow text-brand-red",
-    faqCard: "surface-stabilite",
-    faqCardAlt: "surface-light bg-brand-yellow",
+    strip: "bg-brand-yellow text-brand-red [--paper-base:var(--brand-yellow)]",
+    faqCard: "surface-light bg-brand-cream",
+    faqCardAlt: "surface-light bg-brand-cream",
     after: "surface-stabilite",
     squiggle: "yellow",
     card: "bg-card",
@@ -726,8 +726,8 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     border: "border-brand-amber",
     cta: "cta",
     cardCta: "ctaRed",
-    strip: "bg-brand-red text-brand-yellow",
-    faqCard: "surface-light bg-brand-sand",
+    strip: "bg-brand-red text-brand-yellow [--paper-base:var(--brand-red)]",
+    faqCard: "surface-light bg-brand-cream",
     faqCardAlt: "surface-light bg-brand-cream",
     after: "bg-brand-red text-brand-cream [--surface-accent:var(--brand-amber)]",
     squiggle: "orange",
@@ -742,13 +742,13 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     border: "border-brand-amber",
     cta: "cta",
     cardCta: "cta",
-    strip: "bg-brand-orange text-on-brand",
-    faqCard: "surface-light bg-brand-orange",
-    faqCardAlt: "surface-light bg-brand-amber",
+    strip: "bg-brand-orange text-on-brand [--paper-base:var(--brand-orange)]",
+    faqCard: "surface-light bg-brand-cream",
+    faqCardAlt: "surface-light bg-brand-cream",
     after: "surface-stabilite",
     squiggle: "yellow",
     card: "bg-card",
     page: "paper",
-    panels: ["bg-card", "bg-brand-cream", "bg-brand-rose-soft", "bg-background"],
+    panels: ["bg-card", "bg-brand-cream", "bg-brand-cream", "bg-background"],
   },
 };

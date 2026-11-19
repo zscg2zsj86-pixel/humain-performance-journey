@@ -64,9 +64,9 @@ function Index() {
 
 function Hero() {
   return (
-    <section className="band-brand relative overflow-hidden">
+    <section id="accueil" className="band-brand relative scroll-mt-18 overflow-hidden">
       {/* Nœud aux 2/3 de la hauteur : il entre et ressort par le bord gauche */}
-      <Squiggle variant="sideKnot" className="absolute left-0 top-2 w-20 md:top-[34%] md:w-52 xl:w-60" strokeWidth={50} />
+      <Squiggle variant="sideKnot" className="banner-knot" strokeWidth={50} />
       <Squiggle variant="ribbon" className="absolute right-0 top-0 w-28 md:w-56 xl:w-64" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-40 md:px-8 md:pb-28 md:pt-28 lg:grid-cols-[1.2fr_0.8fr] lg:pl-56 xl:pl-64">
         <div className="animate-rise relative z-10">

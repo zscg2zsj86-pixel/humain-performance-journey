@@ -105,8 +105,8 @@ export function RichText({ text, className }: { text: string; className?: string
           );
         }
         return (
-          <span key={i} className="block">
-            {withBold(line)}
+          <span key={i} className={cn("block", line.startsWith("  ") && "pl-4")}>
+            {withBold(line.trimStart())}
           </span>
         );
       })}

@@ -48,12 +48,12 @@ export function OfferPage({ offer }: { offer: Offer }) {
         <OfferHero offer={offer} />
         <ValuesStrip className={tone.strip} />
         {sections.map(([Section, key], i) => (
-          <div key={key} className={(sections.length - i) % 2 === 0 ? "tint-light" : undefined}>
+          <div key={key} className={cn(tone.surface, "paper", i % 2 === 0 && "tint-light")}>
             <Section offer={offer} side={(sections.length - i) % 2 === 1 ? "right" : "left"} />
           </div>
         ))}
         <BookingSection objective={offer.closing} surface={offer.tone} />
-        <section className="ribbon-section px-5 py-20 md:px-8">
+        <section className={cn("paper tint-light ribbon-section px-5 py-20 md:px-8", tone.surface)}>
           <SideRibbon side="right" tone={tone.squiggle} />
           <div className="relative mx-auto max-w-5xl">
             <SectionTitle eyebrow="Le parcours" align="center">
@@ -133,7 +133,11 @@ function PainSection({ offer, side }: { offer: Offer; side: Side }) {
   const reality = offer.reality ?? REALITY;
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideKnot" />
+      {offer.slug === "clarte" ? (
+        <Squiggle variant="sideKnot" tone={tone.squiggle} className="banner-knot" strokeWidth={50} />
+      ) : (
+        <SideRibbon side={side} tone={tone.squiggle} variant="sideKnot" />
+      )}
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Votre situation" className="max-w-4xl">
           <HlText text={offer.painTitle ?? PAIN_TITLE} />
@@ -169,7 +173,6 @@ function Intro({ offer, side }: { offer: Offer; side: Side }) {
           tone.panels[1],
         )}
       >
-        <Squiggle flip="x" tone={tone.squiggle} className="absolute left-0 top-0 w-36 opacity-90" strokeWidth={36} />
         <Eyebrow className="relative">La solution</Eyebrow>
         <h2 className="relative mt-4 text-3xl font-semibold md:text-4xl">
           {offer.introTitle.replace(offer.name, "")}
@@ -276,7 +279,7 @@ function Results({ offer, side }: { offer: Offer; side: Side }) {
     <section className="ribbon-section px-5 py-20 md:px-8">
       <SideRibbon side={side} tone={tone.squiggle} />
       <div className="relative mx-auto max-w-6xl">
-        <SectionTitle eyebrow={offer.resultsEyebrow}>
+        <SectionTitle eyebrow={offer.resultsEyebrow} className={offer.slug === "serenite" ? "title-brown" : undefined}>
           <HlText text={offer.resultsTitle} />
         </SectionTitle>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -386,11 +389,11 @@ function Bonuses({ offer, side }: { offer: Offer; side: Side }) {
   );
 }
 
-function BeforeAfter({ offer, side }: { offer: Offer; side: Side }) {
+function BeforeAfter({ offer }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideKnot" />
+      <SideRibbon side="right" tone={tone.squiggle} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="La projection" align="center">
           <Hl>Avant</Hl> / <Hl>Après</Hl>
@@ -401,7 +404,6 @@ function BeforeAfter({ offer, side }: { offer: Offer; side: Side }) {
             <p className="mt-5 leading-relaxed text-foreground/80">{offer.before}</p>
           </div>
           <div className={cn("relative overflow-hidden rounded-3xl p-8 shadow-soft md:p-10", tone.after)}>
-            <Squiggle flip="y" tone="rose" className="absolute bottom-0 right-0 w-28 opacity-60" strokeWidth={34} />
             <p className="relative label-caps text-xs text-surface-accent">Après</p>
             <div className="relative mt-5 space-y-5">
               {offer.after.map((a) => (

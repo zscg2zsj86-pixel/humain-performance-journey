@@ -5,3 +5,5 @@
 
 - [x] Retours V5 : textures des fonds, alternance crème, rubans harmonisés sans raccord visible, chiffres à l’arrivée, couleurs et textes des trois offres
 - [x] Retours V6 : alternance rubans, bouts cachés, fonds alternés offres, nœud, textes, FAQ alternées
+- [x] Retours V7 : textures visibles, retour à l’accueil, FAQ crème, rubans et couleurs des offres, retours à la ligne
+- [x] Résultat 3 de STABILITÉ : retour à la ligne après « ou » (précision de Vanessa)
