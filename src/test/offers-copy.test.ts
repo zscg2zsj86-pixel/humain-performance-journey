@@ -101,4 +101,10 @@ describe("Règles des offres", () => {
   it("STABILITÉ : les questions sont calées dans la semaine suivant la vidéo", () => {
     expect(getOffer("stabilite").steps[4]?.text.replace(/\*\*/g, "")).toContain("sous 1 semaine, à réception de la vidéo du fonctionnement des tableaux de suivi (Étape 4)");
   });
+  it("STABILITÉ : « mettre aux normes », jamais « être aux normes »", () => {
+    const o = getOffer("stabilite");
+    expect(o.results[0]?.text).toContain("les conseils pour vous mettre aux normes");
+    expect(o.after[0]?.text).toContain("les conseils pour vous mettre aux normes");
+    expect(JSON.stringify(o)).not.toContain("être aux normes");
+  });
  });

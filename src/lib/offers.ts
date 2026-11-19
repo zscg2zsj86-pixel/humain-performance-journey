@@ -406,7 +406,7 @@ export const OFFERS: Offer[] = [
     results: [
       {
         label: "Capacité opérationnelle",
-        text: "Une organisation claire\n\nLes supports, les tableaux de suivi et les conseils pour vous être aux normes",
+        text: "Une organisation claire\n\nLes supports, les tableaux de suivi et les conseils pour vous mettre aux normes",
       },
       {
         label: "Système & structure",
@@ -437,7 +437,7 @@ export const OFFERS: Offer[] = [
     after: [
       {
         label: "Essentiel",
-        text: "Une organisation claire\nLes supports, les tableaux de suivi et les conseils pour vous être aux normes. Vous savez où ranger et trouver vos documents, et vous avez toutes les trames nécessaires",
+        text: "Une organisation claire\nLes supports, les tableaux de suivi et les conseils pour vous mettre aux normes. Vous savez où ranger et trouver vos documents, et vous avez toutes les trames nécessaires",
       },
       {
         label: "Confort",
