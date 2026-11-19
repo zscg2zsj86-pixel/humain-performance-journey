@@ -98,12 +98,12 @@ export const PAIN_TITLE =
 
 /** « Vous vous reconnaissez ? » : un seul texte, sur toute la largeur des 2 encadrés du dessous */
 export const DIAGNOSTIC = [
-  "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) qui conduit à des erreurs ou des oublis : paies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage, …",
+  "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) qui conduit à des erreurs ou des oublis :\nPaies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage, …",
 ];
 
 /** Phrase de Vanessa à garder telle quelle : « Vous passez votre temps à résoudre des problèmes » */
 export const SOLVING_PROBLEMS =
-  "Vous passez votre temps à résoudre des problèmes : avec ces solutions, vous en réglez déjà plusieurs d'un coup, et vous n'aurez plus à vous en soucier";
+  "Vous passez votre temps à résoudre des problèmes :\nAvec ces solutions, vous en réglez plusieurs d'un coup, et vous n'aurez plus à vous en soucier";
 
 const TRUSTED_THIRD =
   "Vous externalisez la complexité administrative RH et vous bénéficiez du soutien neutre et bienveillant d'un tiers de confiance, qui comprend votre réalité sans vous juger et vous aide à poser un cadre clair\n\nVous êtes rassuré sur vos obligations légales";
@@ -398,7 +398,7 @@ export const OFFERS: Offer[] = [
       {
         title: "Répondre aux questions",
         duration: "30 min",
-        text: "Je répondrai à vos questions liées au fonctionnement des outils, si besoin\nÀ caler sous 1 semaine, après réception de la vidéo du fonctionnement des tableaux de suivi",
+        text: "Je répondrai à vos questions liées au fonctionnement des outils, si besoin\nÀ caler sous 1 semaine, après réception de la vidéo du fonctionnement des tableaux de suivi (étape 4)",
       },
     ],
     resultsEyebrow: "À la fin du parcours STABILITÉ",
@@ -406,15 +406,15 @@ export const OFFERS: Offer[] = [
     results: [
       {
         label: "Capacité opérationnelle",
-        text: "Une organisation claire\nLes supports, les tableaux de suivi et les conseils pour vous être aux normes",
+        text: "Une organisation claire\n\nLes supports, les tableaux de suivi et les conseils pour vous être aux normes",
       },
       {
         label: "Système & structure",
-        text: "– Un dossier du personnel (avec ou sans Notion) avec des sous-dossiers thématiques : Identité, visite médicale, formation, disciplinaire …\n– Des tableaux de suivi complets\n(Visites médicales, formations, …)\n– Des trames (Contrats de travail et avenants, entretien annuel, entretien de parcours professionnel, …)",
+        text: "– Un dossier du personnel (avec ou sans Notion) avec des sous-dossiers thématiques : Identité, visite médicale, formation, disciplinaire …\n– Des tableaux de suivi complets (Visites médicales, formations, …)\n– Des trames (Contrats de travail et avenants, entretien annuel, entretien de parcours professionnel, …)",
       },
       {
         label: "Ressenti",
-        text: "Vous êtes libéré\nde la petite voix permanente de la peur de l'oubli ou de l'erreur\nC'est apaisant, rassurant et satisfaisant",
+        text: "Vous êtes libéré de la petite voix permanente de la peur de l'oubli ou de l'erreur\nC'est apaisant, rassurant et satisfaisant",
       },
     ],
     bonuses: [
@@ -640,7 +640,7 @@ export const OFFERS: Offer[] = [
         a: "Comptez 1 h de préparation : 30 min de présentation de l'offre et 30 min pour poser le cadre. Nous définissons ensemble le cadre de mon intervention et la fréquence (par exemple 1 jour par semaine). Je traite ensuite vos missions RH en autonomie et je vous sollicite pour les décisions qui vous reviennent. Le temps que vous ou vos collaborateurs passiez à répondre aux questions de vos salariés, à chercher des documents ou à gérer les imprévus, vous le récupérez largement",
       },
       {
-        q: "Ça me coûtera plus cher qu'un RH salarié ?",
+        q: "Ça me coûte plus cher qu'un RH ?",
         a: "Un salarié RH coûte bien plus que son salaire : charges patronales, congés payés, absences, formation, mutuelle, tickets restaurant (le cas échéant), …\n\nEn tant qu’indépendante : pas de charges supplémentaires, pas de congés ni d’absences à financer, pas de formation. Vous ne payez que les jours où j’interviens pour vous. Et vous n’avez pas besoin d’un temps plein : nous choisissons ensemble la fréquence qui vous convient (par exemple 1 jour par semaine)",
       },
       {
@@ -689,6 +689,7 @@ export interface ToneClasses {
   /** Bandeau crème sous le haut de page (fond + texte) */
   strip: string;
   faqCard: string;
+  faqCardAlt: string;
   /** Encadré « Après » (fond + couleurs de texte) */
   after: string;
   /** Couleur des rubans sur ce fond */
@@ -711,6 +712,7 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     cardCta: "ctaLight",
     strip: "bg-brand-yellow text-brand-red",
     faqCard: "surface-stabilite",
+    faqCardAlt: "surface-light bg-brand-yellow",
     after: "surface-stabilite",
     squiggle: "yellow",
     card: "bg-card",
@@ -726,6 +728,7 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     cardCta: "ctaRed",
     strip: "bg-brand-red text-brand-yellow",
     faqCard: "surface-light bg-brand-sand",
+    faqCardAlt: "surface-light bg-brand-cream",
     after: "bg-brand-red text-brand-cream [--surface-accent:var(--brand-amber)]",
     squiggle: "orange",
     card: "bg-brand-sand",
@@ -740,7 +743,8 @@ export const TONE: Record<OfferTone, ToneClasses> = {
     cta: "cta",
     cardCta: "cta",
     strip: "bg-brand-orange text-on-brand",
-    faqCard: "surface-orange",
+    faqCard: "surface-light bg-brand-orange",
+    faqCardAlt: "surface-light bg-brand-amber",
     after: "surface-stabilite",
     squiggle: "yellow",
     card: "bg-card",

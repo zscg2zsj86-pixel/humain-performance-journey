@@ -4,3 +4,4 @@
 - [x] Retours V4 (19/11) : rubans/nœuds qui entrent et sortent par les côtés + animés à l'arrivée, texture sur tous les fonds, fonds crème, surlignage, remises retirées, bandeaux, chiffres animés, textes Accueil/CLARTÉ/STABILITÉ/SÉRÉNITÉ, FAQ
 
 - [x] Retours V5 : textures des fonds, alternance crème, rubans harmonisés sans raccord visible, chiffres à l’arrivée, couleurs et textes des trois offres
+- [x] Retours V6 : alternance rubans, bouts cachés, fonds alternés offres, nœud, textes, FAQ alternées

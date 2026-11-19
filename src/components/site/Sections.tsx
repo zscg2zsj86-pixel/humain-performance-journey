@@ -21,7 +21,7 @@ export function ValuesStrip({ className, figures = true }: { className?: string 
     ...(figures ? [`${EXPERTISE.groups} · ${EXPERTISE.companies} accompagnées`] : []),
   ];
   return (
-    <div className={cn("bg-brand-sand text-brand-orange", className)}>
+    <div className={cn("paper bg-brand-sand text-brand-orange", className)}>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-4 md:px-8">
         {items.map((t, i) => (
           <span key={t} className="flex items-center gap-6">
@@ -37,7 +37,7 @@ export function ValuesStrip({ className, figures = true }: { className?: string 
 export function Testimonial({ className }: { className?: string }) {
   return (
     <section className={cn("paper ribbon-section bg-background px-5 py-20 md:px-8", className)}>
-      <Squiggle variant="sideRibbon" className="page-ribbon left-0" flip="x" tone="yellow" strokeWidth={50} />
+      <Squiggle variant="sideRibbon" className="page-ribbon right-0" tone="yellow" strokeWidth={50} />
       <figure className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl surface-orange px-8 py-14 text-on-brand shadow-soft md:px-16">
         <Squiggle tone="yellow" className="absolute right-0 top-0 w-40" strokeWidth={36} />
         <Quote className="relative size-10 text-brand-yellow" aria-hidden="true" />
@@ -63,18 +63,7 @@ export function BookingSection({ objective, surface }: { objective?: string; sur
   return (
     <section id="rdv" className={cn("ribbon-section px-5 py-24 md:px-8", !tone && "band-brand")}>
       {/* Rubans de côté : ils entrent et ressortent par le même bord, aucun bout visible */}
-      <Squiggle
-        variant="sideKnot"
-        tone={tone?.squiggle}
-        className="absolute left-0 top-[30%] hidden w-44 md:block lg:w-52"
-        strokeWidth={46}
-      />
-      <Squiggle
-        variant="sideRibbon"
-        tone={tone?.squiggle}
-        className="page-ribbon right-0"
-        strokeWidth={46}
-      />
+      <Squiggle variant="sideKnot" flip="x" tone={tone?.squiggle} className="page-ribbon left-0" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <img
           src={businessCard.url}

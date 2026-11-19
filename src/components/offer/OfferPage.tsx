@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Gift, Minus, X } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -26,23 +27,31 @@ import { cn } from "@/lib/utils";
 export function OfferPage({ offer }: { offer: Offer }) {
   const others = OFFERS.filter((o) => o.slug !== offer.slug);
   const tone = TONE[offer.tone];
+  // Les rubans alternent droite/gauche d'une partie à l'autre, en finissant à gauche avant le RDV (nœud à gauche)
+  const sections: [ComponentType<{ offer: Offer; side: Side }>, string][] = [
+    [PainSection, "pain"],
+    [Intro, "intro"],
+    [Pillars, "pillars"],
+    [Steps, "steps"],
+    [Results, "results"],
+    ...(offer.slug === "stabilite" ? [[OptionsTable, "options"] as [typeof OptionsTable, string]] : []),
+    [Bonuses, "bonuses"],
+    [BeforeAfter, "before"],
+    [Pricing, "pricing"],
+    [Scope, "scope"],
+    ...(offer.faq.length > 0 ? [[FaqSection, "faq"] as [typeof FaqSection, string]] : []),
+  ];
   return (
     <div className="min-h-screen">
       <SiteHeader />
       <main className={cn(tone.page, tone.surface)}>
         <OfferHero offer={offer} />
         <ValuesStrip className={tone.strip} />
-        <PainSection offer={offer} />
-        <Intro offer={offer} />
-        <Pillars offer={offer} />
-        <Steps offer={offer} />
-        <Results offer={offer} />
-        {offer.slug === "stabilite" && <OptionsTable offer={offer} />}
-        <Bonuses offer={offer} />
-        <BeforeAfter offer={offer} />
-        <Pricing offer={offer} />
-        <Scope offer={offer} />
-        {offer.faq.length > 0 && <FaqSection offer={offer} />}
+        {sections.map(([Section, key], i) => (
+          <div key={key} className={(sections.length - i) % 2 === 0 ? "tint-light" : undefined}>
+            <Section offer={offer} side={(sections.length - i) % 2 === 1 ? "right" : "left"} />
+          </div>
+        ))}
         <BookingSection objective={offer.closing} surface={offer.tone} />
         <section className="ribbon-section px-5 py-20 md:px-8">
           <SideRibbon side="right" tone={tone.squiggle} />
@@ -105,7 +114,7 @@ function OfferHero({ offer }: { offer: Offer }) {
           ))}
         </ul>
         <div className="mt-10 flex flex-wrap items-center gap-5">
-          <span className="animate-alarm inline-block">
+          <span className="inline-block">
             <Button asChild variant={tone.cta} size="xl">
               <a href={BOOKING_URL}>
                 RDV découverte 30 min <ArrowRight />
@@ -118,13 +127,13 @@ function OfferHero({ offer }: { offer: Offer }) {
   );
 }
 
-function PainSection({ offer }: { offer: Offer }) {
+function PainSection({ offer, side }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   const columns = offer.situation ?? DIAGNOSTIC;
   const reality = offer.reality ?? REALITY;
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side="right" tone={TONE[offer.tone].squiggle} variant="sideKnot" />
+      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideKnot" />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Votre situation" className="max-w-4xl">
           <HlText text={offer.painTitle ?? PAIN_TITLE} />
@@ -149,11 +158,11 @@ function PainSection({ offer }: { offer: Offer }) {
   );
 }
 
-function Intro({ offer }: { offer: Offer }) {
+function Intro({ offer, side }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-16 md:px-8">
-      <SideRibbon side="left" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
       <div
         className={cn(
           "surface-light relative mx-auto max-w-4xl overflow-hidden rounded-3xl px-8 py-14 text-center shadow-soft md:px-16",
@@ -178,13 +187,13 @@ function Intro({ offer }: { offer: Offer }) {
   );
 }
 
-function Pillars({ offer }: { offer: Offer }) {
+function Pillars({ offer, side }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   const cols = offer.pillars.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
   const isFourR = offer.pillars === METHOD_4R;
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side="left" tone={tone.squiggle} />
+      <SideRibbon side={side} tone={tone.squiggle} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow={isFourR ? "La méthode" : "Les piliers"} className={isFourR ? "max-w-4xl" : undefined}>
           <HlText text={offer.pillarsTitle} />
@@ -222,11 +231,11 @@ function Pillars({ offer }: { offer: Offer }) {
   );
 }
 
-function Steps({ offer }: { offer: Offer }) {
+function Steps({ offer, side }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side="right" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
       <div className="relative mx-auto max-w-4xl">
         <SectionTitle eyebrow="Le déroulé" className="max-w-4xl">
           Comment se <Hl>déroule</Hl> {offer.stepsNoun.replace(" ", "\u00a0")}
@@ -261,11 +270,11 @@ function Steps({ offer }: { offer: Offer }) {
   );
 }
 
-function Results({ offer }: { offer: Offer }) {
+function Results({ offer, side }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side="right" tone={tone.squiggle} />
+      <SideRibbon side={side} tone={tone.squiggle} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow={offer.resultsEyebrow}>
           <HlText text={offer.resultsTitle} />
@@ -286,12 +295,12 @@ function Results({ offer }: { offer: Offer }) {
   );
 }
 
-function OptionsTable({ offer }: { offer: Offer }) {
+function OptionsTable({ offer, side }: { offer: Offer; side: Side }) {
   const { features, essentiel, confort } = STABILITE_OPTIONS;
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side="left" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
       <div className="relative mx-auto max-w-4xl">
         <SectionTitle eyebrow="2 options" align="center">
           <Hl>Essentiel</Hl> ou <Hl>Confort</Hl> ?
@@ -339,10 +348,10 @@ function Mark({ on }: { on: boolean }) {
   );
 }
 
-function Bonuses({ offer }: { offer: Offer }) {
+function Bonuses({ offer, side }: { offer: Offer; side: Side }) {
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side="right" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Bonus inclus">
           {offer.bonuses.length === 1 ? "Le petit" : "Les petits"} <Hl>plus</Hl>
@@ -377,11 +386,11 @@ function Bonuses({ offer }: { offer: Offer }) {
   );
 }
 
-function BeforeAfter({ offer }: { offer: Offer }) {
+function BeforeAfter({ offer, side }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side="left" tone={TONE[offer.tone].squiggle} variant="sideKnot" />
+      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideKnot" />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="La projection" align="center">
           <Hl>Avant</Hl> / <Hl>Après</Hl>
@@ -409,11 +418,11 @@ function BeforeAfter({ offer }: { offer: Offer }) {
   );
 }
 
-function Pricing({ offer }: { offer: Offer }) {
+function Pricing({ offer, side }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side="left" tone={tone.squiggle} />
+      <SideRibbon side={side} tone={tone.squiggle} />
       <div className={cn("surface-light relative mx-auto max-w-5xl overflow-hidden rounded-3xl shadow-soft", tone.card)}>
         <div className={cn("h-2.5", tone.surface)} />
         <div className="grid gap-10 p-8 md:grid-cols-[1.3fr_1fr] md:p-12">
@@ -446,11 +455,11 @@ function Pricing({ offer }: { offer: Offer }) {
   );
 }
 
-function Scope({ offer }: { offer: Offer }) {
+function Scope({ offer, side }: { offer: Offer; side: Side }) {
   const card = TONE[offer.tone].card;
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side="right" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Pour qui ? Et jusqu'où ?">
           Cette offre est <Hl>pour vous</Hl>{"\u00a0… ou\u00a0pas"}
@@ -496,18 +505,18 @@ function ListCard({
   );
 }
 
-function FaqSection({ offer }: { offer: Offer }) {
-  const card = TONE[offer.tone].faqCard;
+function FaqSection({ offer, side }: { offer: Offer; side: Side }) {
+  const { faqCard, faqCardAlt } = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side="left" tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
       <div className="relative mx-auto max-w-3xl">
         <SectionTitle eyebrow="Questions fréquentes">
           Vous vous <Hl>demandez</Hl> peut-être{"\u00a0…"}
         </SectionTitle>
         <Accordion type="single" collapsible defaultValue="q0" className="mt-10">
           {offer.faq.map((f, i) => (
-            <AccordionItem key={f.q} value={`q${i}`} className={cn("mb-4 rounded-2xl border-none px-6 shadow-soft", card)}>
+            <AccordionItem key={f.q} value={`q${i}`} className={cn("mb-4 rounded-2xl border-none px-6 shadow-soft", i % 2 === 0 ? faqCard : faqCardAlt)}>
               <AccordionTrigger className="text-base font-semibold hover:no-underline">{f.q}</AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-surface-fg">
                 <RichText text={f.a} />
@@ -519,6 +528,8 @@ function FaqSection({ offer }: { offer: Offer }) {
     </section>
   );
 }
+
+type Side = "left" | "right";
 
 /** Ruban de côté : il entre et ressort par le même bord de la page (gauche ou droite, en alternance) */
 function SideRibbon({ side, tone, variant = "sideRibbon" }: { side: "left" | "right"; tone: SquiggleTone; variant?: "sideRibbon" | "sideKnot" }) {

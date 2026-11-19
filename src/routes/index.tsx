@@ -145,8 +145,12 @@ function CountUp({ value }: { value: number }) {
     let frame = 0;
     const io = new IntersectionObserver(
       (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        io.disconnect();
+        const visible = entries.some((e) => e.isIntersecting);
+        cancelAnimationFrame(frame);
+        if (!visible) {
+          setShown(0);
+          return;
+        }
         const start = performance.now();
         const duration = 2600;
         const tick = (now: number) => {
@@ -156,7 +160,7 @@ function CountUp({ value }: { value: number }) {
         };
         frame = requestAnimationFrame(tick);
       },
-      { threshold: 1, rootMargin: "0px 0px -100px 0px" },
+      { threshold: [0, 1], rootMargin: "0px 0px -100px 0px" },
     );
     io.observe(el);
     return () => {
@@ -180,11 +184,6 @@ function Problem() {
   ];
   return (
     <section className="paper ribbon-section bg-background px-5 pb-6 pt-16 md:px-8">
-      <Squiggle
-        variant="sideKnot"
-        className="page-ribbon right-0"
-        strokeWidth={46}
-      />
       <Squiggle variant="sideRibbon" flip="x" tone="yellow" className="page-ribbon left-0" strokeWidth={50} />
       <dl className="relative mx-auto grid max-w-5xl gap-6 sm:grid-cols-3">
         {stats.map((s) => (
@@ -206,7 +205,7 @@ function Problem() {
         </SectionTitle>
         <div className="mt-10 space-y-6 text-lg leading-relaxed text-foreground/85">
           {DIAGNOSTIC.map((p) => (
-            <RichText key={p.slice(0, 20)} text={p} className="lg:text-sm lg:leading-relaxed" />
+            <RichText key={p.slice(0, 20)} text={p} />
           ))}
         </div>
       </div>
@@ -245,7 +244,7 @@ function Offers() {
       <Squiggle variant="sideRibbon" flip="x" tone="yellow" className="page-ribbon left-0" strokeWidth={50} />
       <div className="relative mx-auto max-w-7xl">
         <SectionTitle eyebrow="Le parcours" align="center">
-          De la <Hl>clarté</Hl> à la <Hl className="text-brand-orange">sérénité</Hl>
+          De la <Hl>clarté</Hl> à la <Hl className="text-brand-cream [--hl-mark:var(--brand-red)]">sérénité</Hl>
         </SectionTitle>
         <p className="mx-auto mt-6 max-w-2xl text-center text-lg text-muted-foreground">
           3 offres pensées comme un chemin :
@@ -254,7 +253,7 @@ function Offers() {
           <br />
           Chaque étape peut se suivre indépendamment, selon votre situation
         </p>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-lg font-semibold text-brand-red">{SOLVING_PROBLEMS}</p>
+        <p className="mx-auto mt-4 max-w-2xl text-center whitespace-pre-line text-lg text-brand-red">{SOLVING_PROBLEMS}</p>
 
         <ol className="mx-auto mt-12 hidden max-w-4xl items-center justify-between lg:flex" aria-hidden="true">
           {OFFERS.map((o, i) => (
@@ -280,7 +279,7 @@ function Offers() {
 function About() {
   return (
     <section className="paper ribbon-section bg-brand-sand px-5 py-20 md:px-8">
-      <Squiggle variant="sideRibbon" className="page-ribbon right-0" tone="yellow" strokeWidth={50} />
+      <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto">
           <img
@@ -341,8 +340,7 @@ function Fit() {
     <section className="paper ribbon-section bg-background px-5 py-20 md:px-8">
       <Squiggle
         variant="sideRibbon"
-        flip="x"
-        className="page-ribbon left-0"
+        className="page-ribbon right-0"
         strokeWidth={50}
       />
       <div className="relative mx-auto max-w-6xl">

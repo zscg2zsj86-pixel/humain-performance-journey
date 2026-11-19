@@ -424,3 +424,8 @@
   --surface-fg: var(--brand-ink);
   color: var(--surface-fg);
 }
+
+/* Every other section of an offer page gets a lighter tint of the page colour (texture stays visible) */
+@utility tint-light {
+  box-shadow: inset 0 0 0 100vmax color-mix(in oklab, var(--brand-cream) 28%, transparent);
+}
