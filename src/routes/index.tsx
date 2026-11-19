@@ -122,7 +122,7 @@ function Hero() {
           </CursorTag>
           <CursorTag
             arrow="top-left"
-            className="bottom-6 right-12 [animation-delay:2.4s]"
+            className="bottom-6 right-0 [animation-delay:2.4s]"
             style={{ ["--tilt" as string]: "-3deg" }}
           >
             Bienveillance
