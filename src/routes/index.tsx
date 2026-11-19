@@ -111,7 +111,7 @@ function Hero() {
             height={384}
           />
           <CursorTag arrow="top-left" className="left-[58%] top-[60%]" style={{ ["--tilt" as string]: "-6deg" }}>
-            Bienveillance
+            Agilité
           </CursorTag>
           <CursorTag
             arrow="top-right"
@@ -125,7 +125,7 @@ function Hero() {
             className="bottom-6 right-12 [animation-delay:2.4s]"
             style={{ ["--tilt" as string]: "-3deg" }}
           >
-            Agilité
+            Bienveillance
           </CursorTag>
         </div>
       </div>
