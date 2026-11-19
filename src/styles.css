@@ -97,6 +97,8 @@
   --brand-ink: oklch(0.221 0.039 38.4);
   --on-brand: oklch(0.99 0.01 85);
   --brand-rose-soft: color-mix(in oklab, var(--brand-rose) 30%, var(--card));
+  --clarte-light: oklch(from var(--brand-ember) calc(l + 0.035) c h);
+  --faq-background: var(--card);
 
   /* Defaults for surface-aware text and highlighter */
   --surface-fg: var(--foreground);
@@ -274,7 +276,7 @@
   --paper-wash: color-mix(in oklab, var(--paper-base, var(--surface-bg, var(--background))) 88%, transparent);
   background-image: linear-gradient(var(--paper-wash), var(--paper-wash)), url("/__l5e/assets-v1/f68aa2b2-3538-48ef-9829-3e1a3befd4b7/texture_papier.jpg");
   background-size: 512px 512px;
-  background-blend-mode: normal;
+  background-blend-mode: normal, luminosity;
 }
 
 /* Offer surfaces: each offer has one dominant background colour, text tokens follow it */
@@ -311,6 +313,10 @@
   color: var(--surface-fg);
   & .hl { color: var(--brand-orange); }
   & .hl-sub { color: var(--brand-cream); }
+  &.tint-light {
+    --paper-base: oklch(from var(--brand-cream) calc(l - 0.045) c h);
+    background-color: var(--paper-base);
+  }
 }
 
 /* Orange of the brand sheet (#f3592f) with light text, e.g. « Dans un monde idéal … » */
@@ -447,7 +453,23 @@
   color: var(--brand-cream);
 }
 @utility faq-cream {
-  background-color: var(--brand-cream);
+  background-color: var(--faq-background);
+}
+@utility strip-clarte-light {
+  --paper-base: var(--clarte-light);
+  background-color: var(--clarte-light);
+  color: var(--brand-cream);
+}
+@utility projection-knot {
+  top: 50%;
+  transform: translateY(-50%);
+}
+@utility pillar-brown {
+  background-color: var(--brand-red);
+  color: var(--brand-cream);
+  --hl-fg: var(--brand-cream);
+  --hl-mark: var(--brand-orange);
+  & .hl { color: var(--brand-cream); }
 }
 @utility banner-ribbon {
   position: absolute;

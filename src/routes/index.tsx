@@ -48,7 +48,7 @@ function Index() {
       <SiteHeader />
       <main>
         <Hero />
-        <ValuesStrip figures={false} />
+        <ValuesStrip figures={false} className="strip-clarte-light" />
         <Problem />
         <Ideal />
         <Offers />
@@ -216,7 +216,7 @@ function Problem() {
 /** Page 3 : le monde idéal et la réalité */
 function Ideal() {
   return (
-    <section className="paper ribbon-section bg-background px-5 pb-16 pt-6 md:px-8">
+    <section className="paper ribbon-section bg-background px-5 pb-8 pt-6 md:px-8">
       <Squiggle
         variant="sideRibbon"
         className="page-ribbon right-0"
@@ -240,7 +240,7 @@ function Ideal() {
 
 function Offers() {
   return (
-    <section id="offres" className="paper ribbon-section scroll-mt-20 bg-brand-sand px-5 py-24 md:px-8">
+    <section id="offres" className="paper ribbon-section scroll-mt-20 bg-brand-sand px-5 pb-24 pt-12 md:px-8">
       <Squiggle variant="sideRibbon" flip="x" tone="yellow" className="page-ribbon left-0" strokeWidth={50} />
       <div className="relative mx-auto max-w-7xl">
         <SectionTitle eyebrow="Le parcours" align="center">

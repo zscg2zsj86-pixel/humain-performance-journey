@@ -53,7 +53,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
           </div>
         ))}
         <BookingSection objective={offer.closing} surface={offer.tone} />
-        <section className={cn("paper tint-light ribbon-section px-5 py-20 md:px-8", tone.surface)}>
+        <section className={cn("ribbon-section px-5 py-20 md:px-8", tone.surface, offer.slug === "clarte" ? "paper-banner" : "paper tint-light")}>
           <SideRibbon side="right" tone={tone.squiggle} />
           <div className="relative mx-auto max-w-5xl">
             <SectionTitle eyebrow="Le parcours" align="center">
@@ -219,12 +219,12 @@ function Pillars({ offer, side }: { offer: Offer; side: Side }) {
                 </p>
               </li>
             ) : (
-              <li key={p.title} className={cn("surface-light flex flex-col rounded-3xl p-7 shadow-soft", tone.panels[2])}>
-                <span className={cn("text-5xl font-black", offer.slug === "serenite" ? "text-brand-red" : "text-brand-orange")}>{String(i + 1).padStart(2, "0")}</span>
+              <li key={p.title} className={cn("flex flex-col rounded-3xl p-7 shadow-soft", offer.slug === "serenite" ? "pillar-brown" : ["surface-light", tone.panels[2]])}>
+                <span className={cn("text-5xl font-black", offer.slug === "serenite" ? "text-brand-cream" : "text-brand-orange")}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 text-xl">
                   <Hl>{p.title}</Hl>
                 </h3>
-                <RichText text={p.text} className="mt-4 text-sm leading-relaxed text-foreground/80" />
+                <RichText text={p.text} className={cn("mt-4 text-sm leading-relaxed", offer.slug === "serenite" ? "text-brand-cream" : "text-foreground/80")} />
               </li>
             ),
           )}
@@ -284,7 +284,7 @@ function Results({ offer, side }: { offer: Offer; side: Side }) {
         </SectionTitle>
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {offer.results.map((r, i) => (
-            <div key={r.label} className={cn("surface-light rounded-3xl p-7 shadow-soft", tone.panels[3])}>
+            <div key={r.label} className={cn("surface-light rounded-3xl p-7 shadow-soft", offer.slug === "clarte" ? tone.panels[2] : tone.panels[3])}>
               <p className="label-caps text-[0.6rem] text-brand-orange">Résultat n°{i + 1}</p>
               <h3 className="mt-3">
                 <Sub className="text-sm md:text-sm">{r.label}</Sub>
@@ -393,7 +393,7 @@ function BeforeAfter({ offer }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <Squiggle variant="sideKnot" tone={tone.squiggle} className="absolute left-0 top-2 w-20 md:top-[40%] md:w-52 xl:w-60" strokeWidth={50} />
+      <Squiggle variant="sideKnot" tone={tone.squiggle} className={cn("absolute left-0 w-20 md:w-52 xl:w-60", offer.slug === "clarte" ? "projection-knot" : "top-2 md:top-[40%]")} strokeWidth={50} />
       <SideRibbon side="right" tone={tone.squiggle} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="La projection" align="center">

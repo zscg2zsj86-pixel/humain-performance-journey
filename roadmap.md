@@ -8,3 +8,4 @@
 - [x] Retours V7 : textures visibles, retour à l’accueil, FAQ crème, rubans et couleurs des offres, retours à la ligne
 - [x] Résultat 3 de STABILITÉ : retour à la ligne après « ou » (précision de Vanessa)
 - [x] Retours V8 : retour accueil répété, rubans animés à chaque passage, FAQ crème, fonds et accents de la charte, avant/après et Étape 4
+- [x] Retours V9 : espacement accueil, boutons animés, bandeau clair, cartes et fonds CLARTÉ, piliers marron SÉRÉNITÉ, FAQ crème

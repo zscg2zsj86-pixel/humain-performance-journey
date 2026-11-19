@@ -39,7 +39,6 @@ export function Testimonial({ className }: { className?: string }) {
     <section className={cn("paper ribbon-section bg-background px-5 py-20 md:px-8", className)}>
       <Squiggle variant="sideRibbon" className="page-ribbon right-0" tone="yellow" strokeWidth={50} />
       <figure className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl surface-orange px-8 py-14 text-on-brand shadow-soft md:px-16">
-        <Squiggle tone="yellow" className="absolute right-0 top-0 w-40" strokeWidth={36} />
         <Quote className="relative size-10 text-brand-yellow" aria-hidden="true" />
         <Eyebrow className="relative mt-6 text-brand-yellow">Avis de dirigeant</Eyebrow>
         <blockquote className="relative mt-4 text-xl font-medium leading-relaxed md:text-2xl">
@@ -61,7 +60,7 @@ export function Testimonial({ className }: { className?: string }) {
 export function BookingSection({ objective, surface }: { objective?: string; surface?: OfferTone }) {
   const tone = surface ? TONE[surface] : undefined;
   return (
-    <section id="rdv" className={cn("ribbon-section px-5 py-24 md:px-8", !tone && "band-brand")}>
+    <section id="rdv" className={cn("ribbon-section px-5 py-24 md:px-8", !tone ? "band-brand" : [tone.surface, "paper", surface === "orange" && "tint-light"])}>
       {/* Rubans de côté : ils entrent et ressortent par le même bord, aucun bout visible */}
       <Squiggle variant="ribbon" flip="x" tone={tone?.squiggle} className="banner-ribbon" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
@@ -136,7 +135,7 @@ export function OfferCard({ offer }: { offer: Offer }) {
             <p className="label-caps text-[0.6rem] text-brand-red">{offer.priceLabel}</p>
             <RichText text={offer.priceNote} className="mt-1 text-xs text-muted-foreground" />
           </div>
-          <Button asChild variant={tone.cardCta} size="xl" className="w-full">
+          <Button asChild variant={tone.cardCta} size="xl" className="animate-alarm w-full">
             <Link to={`/${offer.slug}`}>
               Découvrir {offer.name} <ArrowRight />
             </Link>

@@ -42,7 +42,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <span className="animate-alarm hidden sm:inline-block">
+          <span className="hidden sm:inline-block">
             <Button asChild variant="cta" size="lg" className="h-11 px-6 text-xs">
               <a href={BOOKING_URL}>RDV découverte</a>
             </Button>
