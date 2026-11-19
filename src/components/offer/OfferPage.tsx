@@ -61,7 +61,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
             </SectionTitle>
             <div className="mt-12 grid gap-8 md:grid-cols-2">
               {others.map((o) => (
-                <OfferCard key={o.slug} offer={o} yellow={offer.slug === "serenite" && o.slug === "clarte"} />
+                <OfferCard key={o.slug} offer={o} />
               ))}
             </div>
           </div>
@@ -132,9 +132,9 @@ function PainSection({ offer, side }: { offer: Offer; side: Side }) {
   const columns = offer.situation ?? DIAGNOSTIC;
   const reality = offer.reality ?? REALITY;
   return (
-    <section className="ribbon-section px-5 py-20 md:px-8">
-      {offer.slug === "clarte" ? (
-        <Squiggle variant="sideKnot" tone={tone.squiggle} className="banner-knot" strokeWidth={50} />
+    <section className={cn("ribbon-section px-5 py-20 md:px-8", offer.slug !== "stabilite" && "pt-32 md:pt-20")}>
+      {offer.slug !== "stabilite" ? (
+        <Squiggle variant="sideKnot" tone={tone.squiggle} className="pain-knot" strokeWidth={50} />
       ) : (
         <SideRibbon side={side} tone={tone.squiggle} variant="sideKnot" />
       )}
@@ -196,7 +196,7 @@ function Pillars({ offer, side }: { offer: Offer; side: Side }) {
   const isFourR = offer.pillars === METHOD_4R;
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side={side} tone={tone.squiggle} />
+      {offer.slug !== "clarte" && <SideRibbon side={side} tone={tone.squiggle} />}
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow={isFourR ? "La méthode" : "Les piliers"} className={isFourR ? "max-w-4xl" : undefined}>
           <HlText text={offer.pillarsTitle} />
@@ -238,7 +238,7 @@ function Steps({ offer, side }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      <span className={offer.slug === "clarte" ? "max-md:[&_svg]:right-[-3rem] max-md:[&_svg]:left-auto" : undefined}><SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" /></span>
       <div className="relative mx-auto max-w-4xl">
         <SectionTitle eyebrow="Le déroulé" className="max-w-4xl">
           Comment se <Hl>déroule</Hl> {offer.stepsNoun.replace(" ", "\u00a0")}
@@ -277,7 +277,7 @@ function Results({ offer, side }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side={side} tone={tone.squiggle} />
+      {offer.slug !== "clarte" && <SideRibbon side={side} tone={tone.squiggle} />}
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow={offer.resultsEyebrow}>
           <HlText text={offer.resultsTitle} />
@@ -306,7 +306,7 @@ function OptionsTable({ offer, side }: { offer: Offer; side: Side }) {
       <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
       <div className="relative mx-auto max-w-4xl">
         <SectionTitle eyebrow="2 options" align="center">
-          <Hl>Essentiel</Hl> ou <Hl>Confort</Hl> ?
+          <Hl>Essentiel</Hl> et <Hl>Confort</Hl>
         </SectionTitle>
         <div className={cn("surface-light mt-12 overflow-hidden rounded-3xl shadow-soft", tone.card)}>
           <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-4 bg-brand-red px-6 py-4 text-on-brand md:gap-x-10">
@@ -326,7 +326,7 @@ function OptionsTable({ offer, side }: { offer: Offer; side: Side }) {
           ))}
         </div>
         <p className="mt-4 text-center text-sm text-surface-muted">
-          Confort nécessite d'avoir réalisé l'audit <strong>CLARTÉ</strong> au préalable
+          <strong>Confort</strong> nécessite d'avoir réalisé l'audit <strong>CLARTÉ</strong> au préalable
         </p>
       </div>
     </section>
@@ -366,7 +366,7 @@ function Bonuses({ offer, side }: { offer: Offer; side: Side }) {
                 <Gift className="size-6" />
               </span>
               <div>
-                {b.scope && <p className="label-caps text-[0.6rem] text-brand-orange">{b.scope}</p>}
+                {b.scope && <p className="label-caps text-[0.6rem] text-brand-orange"><OfferNames text={b.scope} /></p>}
                 <h3 className="mt-1 text-lg font-semibold">
                   <RichText text={b.title} />
                 </h3>
@@ -409,7 +409,7 @@ function BeforeAfter({ offer }: { offer: Offer; side: Side }) {
             <div className="relative mt-5 space-y-5">
               {offer.after.map((a) => (
                 <div key={a.text.slice(0, 20)}>
-                  {a.label && <p className="mb-2 font-semibold text-surface-accent">{a.label}</p>}
+                  {a.label && <p className="mb-2 font-semibold text-surface-accent"><OfferNames text={a.label} /></p>}
                   <RichText text={a.text} className="leading-relaxed" />
                 </div>
               ))}
@@ -462,7 +462,7 @@ function Scope({ offer, side }: { offer: Offer; side: Side }) {
   const card = TONE[offer.tone].card;
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      {offer.slug !== "clarte" && <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />}
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Pour qui ? Et jusqu'où ?">
           Cette offre est <Hl>pour vous</Hl>{"\u00a0… ou\u00a0pas"}
@@ -511,7 +511,7 @@ function ListCard({
 function FaqSection({ offer, side }: { offer: Offer; side: Side }) {
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />
+      {offer.slug === "serenite" && <SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" />}
       <div className="relative mx-auto max-w-3xl">
         <SectionTitle eyebrow="Questions fréquentes">
           Vous vous <Hl>demandez</Hl> peut-être{"\u00a0…"}
@@ -519,7 +519,7 @@ function FaqSection({ offer, side }: { offer: Offer; side: Side }) {
         <Accordion type="single" collapsible defaultValue="q0" className="mt-10">
           {offer.faq.map((f, i) => (
             <AccordionItem key={f.q} value={`q${i}`} className={cn("surface-light mb-4 rounded-2xl border-none px-6 shadow-soft", offer.slug === "serenite" ? "faq-white" : "faq-cream")}>
-              <AccordionTrigger className="text-base font-semibold hover:no-underline"><OfferNames text={f.q} /></AccordionTrigger>
+              <AccordionTrigger className="gap-3 text-base font-semibold hover:no-underline"><span className="min-w-0 text-left"><OfferNames text={f.q} /></span></AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-surface-fg">
                 <RichText text={f.a} />
               </AccordionContent>

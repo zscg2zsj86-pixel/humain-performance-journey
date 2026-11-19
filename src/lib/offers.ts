@@ -98,12 +98,12 @@ export const PAIN_TITLE =
 
 /** « Vous vous reconnaissez ? » : un seul texte, sur toute la largeur des 2 encadrés du dessous */
 export const DIAGNOSTIC = [
-  "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier)\nqui conduit à des erreurs ou des oublis :\nPaies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage, …",
+  "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) et cela conduit à des erreurs ou des oublis :\nPaies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage, …",
 ];
 
 /** Phrase de Vanessa à garder telle quelle : « Vous passez votre temps à résoudre des problèmes » */
 export const SOLVING_PROBLEMS =
-  "Vous passez votre temps à résoudre des problèmes :\nAvec ces solutions, vous en réglez plusieurs d'un coup,\net vous n'avez plus à vous en soucier";
+  "Vous passez votre temps à résoudre des problèmes :\nAvec les solutions suivantes, vous en réglez plusieurs d'un coup,\net vous n'avez plus à vous en soucier";
 
 const TRUSTED_THIRD =
   "Vous externalisez la complexité administrative RH et vous bénéficiez du soutien neutre et bienveillant d'un tiers de confiance, qui comprend votre réalité sans vous juger et vous aide à poser un cadre clair\n\nVous êtes rassuré sur vos obligations légales";
@@ -186,7 +186,7 @@ export const STABILITE_OPTIONS = {
 };
 
 const CLOSING =
-  "J'espère sincèrement pouvoir contribuer à vous permettre d'y voir\nplus clair et avancer vers votre conformité RH";
+  "J'espère sincèrement pouvoir contribuer à vous permettre d'y voir plus clair et avancer vers votre conformité RH";
 
 const PAYMENT_MISSION = "Acompte à la signature — Solde à la fin de la mission";
 
@@ -209,7 +209,7 @@ export const OFFERS: Offer[] = [
       "Et si ce n'est pas le cas, vous saurez combien cela pourrait vous coûter, poste par poste, et les actions à mener pour l'éviter",
     ],
     cardSummary:
-      "Une vision à 360° de vos RH :\nce qui fonctionne, ce qui vous met en risque,\net le plan d'actions, par priorités",
+      "Une vision à 360° de vos RH :\nce qui fonctionne, ce qui vous met en risque, et le plan d'actions, par priorités",
     cardPoints: [
       "Audit exhaustif, jusqu'aux petites lignes",
       "Risques chiffrés, poste par poste",
@@ -351,7 +351,7 @@ export const OFFERS: Offer[] = [
       "Vous n'aurez plus peur d'oublier une échéance :\nVisites médicales, formations obligatoires, entretiens professionnels, déclarations …",
     ],
     cardSummary:
-      "Des bases solides, des processus clairs\net des outils de suivi\n**2 options : Essentiel ou Confort**",
+      "Des bases solides, des processus clairs et des outils de suivi\n\n**2 options : Essentiel et Confort**",
     cardPoints: [
       "Dossier du personnel structuré",
       "Trames types",
@@ -371,7 +371,7 @@ export const OFFERS: Offer[] = [
     reality: REALITY,
     pillarsTitle: "**STABILITÉ**, la méthode des 4R\npour déterminer les priorités\nde mise en conformité",
     pillarsNote:
-      "Les priorités sont déterminées ensemble, grâce aux résultats de l'audit\n(le cas échéant), à nos échanges et à mon expérience terrain",
+      "Les priorités sont déterminées ensemble, grâce aux résultats de l'audit (le cas échéant), à nos échanges et à mon expérience terrain",
     pillars: METHOD_4R,
     stepsNoun: "la structuration",
     steps: [
@@ -472,8 +472,8 @@ export const OFFERS: Offer[] = [
     ],
     faq: [
       {
-        q: "Pourquoi faut-il avoir réalisé CLARTÉ avant STABILITÉ - Confort ?",
-        a: "CLARTÉ permet d'identifier ce qui est conforme, ce qui doit être corrigé et les priorités d'action dans votre entreprise. STABILITÉ - Confort s'appuie sur cet audit pour mettre en place un système RH structuré avec vos propres données. Sans cette vision préalable de votre situation, je ne peux pas garantir la conformité RH sur le périmètre défini ensemble",
+        q: "Pourquoi faut-il avoir réalisé CLARTÉ avant Confort ?",
+        a: "CLARTÉ permet d'identifier ce qui est conforme, ce qui doit être corrigé et les priorités d'action dans votre entreprise. Confort s'appuie sur cet audit pour mettre en place un système RH structuré avec vos propres données. Sans cette vision préalable de votre situation, je ne peux pas garantir la conformité RH sur le périmètre défini ensemble",
       },
       {
         q: "Quelle différence entre Essentiel et Confort ?",
@@ -620,8 +620,8 @@ export const OFFERS: Offer[] = [
         a: "Vous n'avez pas besoin d'un responsable RH à temps plein. Mais aujourd'hui, qui s'occupe des entretiens professionnels, des visites médicales, du suivi des dossiers du personnel ? Qui accompagne vos responsables face à une difficulté avec un salarié ? SÉRÉNITÉ vous apporte ces compétences RH à la fréquence dont vous avez besoin, sans créer de poste permanent",
       },
       {
-        q: "Pourquoi faut-il avoir réalisé CLARTÉ et STABILITÉ - Confort avant SÉRÉNITÉ ?",
-        a: "CLARTÉ identifie les risques et les actions à mener, puis STABILITÉ - Confort met vos RH en ordre avec vos propres données. SÉRÉNITÉ prend ensuite le relais pour gérer vos RH au quotidien et maintenir leur conformité dans le temps. Sans cet audit et cette structuration préalables, je ne peux pas garantir la conformité RH sur le périmètre défini ensemble",
+        q: "Pourquoi faut-il avoir réalisé CLARTÉ et Confort avant SÉRÉNITÉ ?",
+        a: "CLARTÉ identifie les risques et les actions à mener, puis Confort met vos RH en ordre avec vos propres données. SÉRÉNITÉ prend ensuite le relais pour gérer vos RH au quotidien et maintenir leur conformité dans le temps. Sans cet audit et cette structuration préalables, je ne peux pas garantir la conformité RH sur le périmètre défini ensemble",
       },
       {
         q: "Mon expert-comptable s'occupe déjà de mes RH",

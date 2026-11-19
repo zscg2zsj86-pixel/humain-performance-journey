@@ -41,3 +41,4 @@ use the editor.
 - Offer copy in `src/lib/offers.ts` uses a tiny markup rendered by `RichText` (`\n` line break, `**bold**`, leading `– `/`• ` bullets) so copy edits never need template changes.
 - Render inline offer references through `OfferNames` and highlighted titles through `HlText` so names remain consistently emphasized without modifying the source copy.
 - Contextual offer-card color overrides are presentation props, not changes to the shared offer facts, so a card can vary on one page without changing the others.
+- Page squiggles use non-scaling strokes with a shared responsive CSS width so knots and ribbons stay equally thick regardless of SVG geometry; small card decorations retain their own scale.

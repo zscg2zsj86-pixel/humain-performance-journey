@@ -57,7 +57,7 @@ export function Sub({ children, className }: { children: ReactNode; className?: 
 
 /** Les noms des offres restent en gras même dans les paragraphes et questions */
 export function OfferNames({ text }: { text: string }) {
-  return <>{text.split(/(CLARTÉ|STABILITÉ|SÉRÉNITÉ)/g).map((part, i) => i % 2 === 1 ? <strong key={i}>{part}</strong> : part)}</>;
+  return <>{text.split(/(CLARTÉ|STABILITÉ|SÉRÉNITÉ|\bConfort\b)/g).map((part, i) => i % 2 === 1 ? <strong key={i}>{part}</strong> : part)}</>;
 }
 
 /** Met en gras les passages entre **…** */

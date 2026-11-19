@@ -464,7 +464,7 @@
   --paper-base: var(--background);
   background-color: var(--paper-base);
   &.paper {
-    --paper-wash: color-mix(in oklab, var(--paper-base) 97%, transparent);
+    --paper-wash: color-mix(in oklab, var(--paper-base) 88%, transparent);
   }
 }
 @utility offer-card-yellow {
@@ -483,14 +483,14 @@
   color: var(--brand-cream);
 }
 @utility projection-knot {
-  top: 50%;
-  transform: translateY(-50%);
+  top: -4rem;
+  @media (min-width: 768px) { top: 50%; transform: translateY(-50%); }
 }
 @utility pillar-brown {
   background-color: var(--brand-red);
   color: var(--on-brand);
   --hl-fg: var(--on-brand);
-  --hl-mark: var(--brand-amber);
+  --hl-mark: var(--brand-orange);
   & .hl { color: var(--on-brand); }
 }
 @utility banner-ribbon {
@@ -515,4 +515,16 @@
   width: 5rem;
   @media (min-width: 768px) { width: 13rem; top: 34%; }
   @media (min-width: 1280px) { width: 15rem; }
+}
+
+@utility page-squiggle {
+  & path { stroke-width: 14px; }
+  @media (min-width: 768px) { & path { stroke-width: 34px; } }
+}
+@utility pain-knot {
+  position: absolute;
+  left: 0;
+  top: -4rem;
+  width: 5rem;
+  @media (min-width: 768px) { width: 13rem; top: 34%; }
 }

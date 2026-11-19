@@ -124,7 +124,7 @@ export function Squiggle({
       preserveAspectRatio={className?.includes("page-ribbon") ? "none" : "xMidYMid meet"}
       fill="none"
       aria-hidden="true"
-      className={cn("pointer-events-none h-auto", variant === "sideKnot" || variant === "sideRibbon" ? "overflow-hidden" : "overflow-visible", className)}
+      className={cn("pointer-events-none h-auto", variant !== "corner" && "page-squiggle", variant === "sideKnot" || variant === "sideRibbon" ? "overflow-hidden" : "overflow-visible", className)}
       style={style}
     >
       {shape.layers.map((d, i) => {
@@ -133,6 +133,7 @@ export function Squiggle({
           d,
           transform: geometry,
           strokeWidth,
+          vectorEffect: variant !== "corner" ? "non-scaling-stroke" as const : undefined,
           strokeLinecap: "round" as const,
           strokeLinejoin: "round" as const,
           pathLength: 1,
