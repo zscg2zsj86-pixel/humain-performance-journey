@@ -149,10 +149,12 @@ function PainSection({ offer, side }: { offer: Offer; side: Side }) {
             <RichText key={p.slice(0, 24)} text={p} />
           ))}
         </div>
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
-          <IdealCard text={offer.ideal ?? IDEAL} contrast={offer.slug === "clarte"} brown={offer.slug !== "clarte"} />
-          <RealityCard lead={offer.realityLead} items={reality} card={tone.card} brown={offer.slug !== "clarte"} />
-        </div>
+        {offer.slug !== "clarte" && (
+          <div className="mt-14 grid gap-6 lg:grid-cols-2">
+            <IdealCard text={offer.ideal ?? IDEAL} contrast={false} brown />
+            <RealityCard lead={offer.realityLead} items={reality} card={tone.card} brown />
+          </div>
+        )}
       </div>
     </section>
   );
