@@ -133,7 +133,9 @@ function PainSection({ offer, side }: { offer: Offer; side: Side }) {
   const reality = offer.reality ?? REALITY;
   return (
     <section className="ribbon-section px-5 pb-20 pt-40 md:px-8 md:pt-20">
-      <Squiggle variant="sideKnot" flip={offer.slug === "serenite" ? "x" : undefined} tone={tone.squiggle} className={cn("pain-knot", offer.slug === "serenite" && "pain-knot-right")} strokeWidth={50} />
+      {offer.slug !== "clarte" && (
+        <Squiggle variant="sideKnot" flip={offer.slug === "serenite" ? "x" : undefined} tone={tone.squiggle} className={cn("pain-knot", offer.slug === "serenite" && "pain-knot-right")} strokeWidth={50} />
+      )}
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Votre situation" className="max-w-4xl">
           <HlText text={offer.painTitle ?? PAIN_TITLE} />
