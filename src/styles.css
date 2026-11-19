@@ -464,7 +464,7 @@
   --paper-base: var(--background);
   background-color: var(--paper-base);
   &.paper {
-    --paper-wash: color-mix(in oklab, var(--paper-base) 88%, transparent);
+    --paper-wash: color-mix(in oklab, var(--paper-base) 94%, transparent);
   }
 }
 @utility offer-card-yellow {
@@ -483,7 +483,7 @@
   color: var(--brand-cream);
 }
 @utility projection-knot {
-  top: -4rem;
+  top: -2.5rem;
   @media (min-width: 768px) { top: 50%; transform: translateY(-50%); }
 }
 @utility pillar-brown {
@@ -519,12 +519,24 @@
 
 @utility page-squiggle {
   & path { stroke-width: 14px; }
-  @media (min-width: 768px) { & path { stroke-width: 34px; } }
+  & g > g > path { stroke-width: 20px; }
+  @media (min-width: 768px) {
+    & path { stroke-width: 34px; }
+    & g > g > path { stroke-width: 46px; }
+  }
 }
 @utility pain-knot {
   position: absolute;
   left: 0;
-  top: -4rem;
+  top: -2.5rem;
   width: 5rem;
   @media (min-width: 768px) { width: 13rem; top: 34%; }
+}
+@utility pain-knot-right {
+  left: auto;
+  right: 0;
+}
+@utility other-offer-titles {
+  & .surface-clarte .hl { color: var(--brand-yellow); }
+  & .surface-stabilite .hl { color: var(--brand-red); }
 }

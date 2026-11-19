@@ -53,7 +53,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
           </div>
         ))}
         <BookingSection objective={offer.closing} surface={offer.tone} />
-        <section className={cn("ribbon-section px-5 py-20 md:px-8", tone.surface, offer.slug === "clarte" ? "paper-banner" : offer.slug === "serenite" ? "paper" : "paper tint-light")}>
+        <section className={cn("ribbon-section px-5 py-20 md:px-8", tone.surface, offer.slug === "clarte" ? "paper-banner" : offer.slug === "serenite" ? "paper other-offer-titles" : "paper tint-light")}>
           <SideRibbon side="right" tone={tone.squiggle} />
           <div className="relative mx-auto max-w-5xl">
             <SectionTitle eyebrow="Le parcours" align="center">
@@ -132,12 +132,8 @@ function PainSection({ offer, side }: { offer: Offer; side: Side }) {
   const columns = offer.situation ?? DIAGNOSTIC;
   const reality = offer.reality ?? REALITY;
   return (
-    <section className={cn("ribbon-section px-5 py-20 md:px-8", offer.slug !== "stabilite" && "pt-32 md:pt-20")}>
-      {offer.slug !== "stabilite" ? (
-        <Squiggle variant="sideKnot" tone={tone.squiggle} className="pain-knot" strokeWidth={50} />
-      ) : (
-        <SideRibbon side={side} tone={tone.squiggle} variant="sideKnot" />
-      )}
+    <section className="ribbon-section px-5 pb-20 pt-40 md:px-8 md:pt-20">
+      <Squiggle variant="sideKnot" flip={offer.slug === "serenite" ? "x" : undefined} tone={tone.squiggle} className={cn("pain-knot", offer.slug === "serenite" && "pain-knot-right")} strokeWidth={50} />
       <div className="relative mx-auto max-w-6xl">
         <SectionTitle eyebrow="Votre situation" className="max-w-4xl">
           <HlText text={offer.painTitle ?? PAIN_TITLE} />
@@ -238,7 +234,7 @@ function Steps({ offer, side }: { offer: Offer; side: Side }) {
   const tone = TONE[offer.tone];
   return (
     <section className="ribbon-section px-5 py-20 md:px-8">
-      <span className={offer.slug === "clarte" ? "max-md:[&_svg]:right-[-3rem] max-md:[&_svg]:left-auto" : undefined}><SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" /></span>
+      <span className={offer.slug === "clarte" ? "max-md:[&_svg]:right-[-2rem] max-md:[&_svg]:left-auto max-md:[&_svg]:top-12" : undefined}><SideRibbon side={side} tone={TONE[offer.tone].squiggle} variant="sideRibbon" /></span>
       <div className="relative mx-auto max-w-4xl">
         <SectionTitle eyebrow="Le déroulé" className="max-w-4xl">
           Comment se <Hl>déroule</Hl> {offer.stepsNoun.replace(" ", "\u00a0")}

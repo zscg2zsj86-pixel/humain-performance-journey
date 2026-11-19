@@ -13,3 +13,4 @@
 - [x] Retours V11 : boutons des cartes fixes, boutons découverte des offres animés, noms en gras, bandeau final clair, rubans avant/après et couleurs SÉRÉNITÉ — vérifiés sur ordinateur et téléphone
 - [x] Retours V12 : pied de page CLARTÉ clair, première section SÉRÉNITÉ plus claire, surlignages ambre, cadres du déroulé harmonisés, contour inclus corrigé, FAQ blanches et carte CLARTÉ jaune — vérifiés sur ordinateur et téléphone
 - [x] Retours V13 : textes et Confort en gras, FAQ alignées, cartes harmonisées et rubans adaptés au téléphone et à l’ordinateur — vérifiés sur les quatre pages
+- [x] Retours V14 : textes et Essentiel en gras, étiquette Agilité, fond clair SÉRÉNITÉ, titres des cartes et positions/épaisseur des rubans — vérifiés sur téléphone et ordinateur

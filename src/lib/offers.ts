@@ -98,7 +98,7 @@ export const PAIN_TITLE =
 
 /** « Vous vous reconnaissez ? » : un seul texte, sur toute la largeur des 2 encadrés du dessous */
 export const DIAGNOSTIC = [
-  "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) et cela conduit à des erreurs ou des oublis :\nPaies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage, …",
+  "Vous ou vos collaborateurs, avez une méconnaissance des RH (c'est normal, ce n'est pas votre métier) et cela conduit à des erreurs ou des oublis : Paies, visites médicales, périodes d'essai, disciplinaire, mutuelles, contrats de travail, panneau d'affichage, …",
 ];
 
 /** Phrase de Vanessa à garder telle quelle : « Vous passez votre temps à résoudre des problèmes » */
@@ -359,7 +359,7 @@ export const OFFERS: Offer[] = [
     ],
     introTitle: "Ce que permet STABILITÉ",
     intro:
-      "Le service qui pose des bases solides, des processus clairs\net des outils de suivi pour les dirigeants de TPE/PME\n\n2 options : **STABILITÉ - Essentiel** et **STABILITÉ - Confort**",
+      "Le service qui pose des bases solides, des processus clairs\net des outils de suivi pour les dirigeants de TPE/PME\n\n2 options : **Essentiel** et **Confort**",
     painTitle: "Vous perdez du **temps** à chercher\nles informations RH",
     situation: [
       "Vous ne savez pas où classer les documents, car aucune organisation n'a été définie. Vous n'avez pas le temps pour cela. Du coup, vous ou votre équipe, cherchez en permanence des documents et vous perdez encore plus de temps",

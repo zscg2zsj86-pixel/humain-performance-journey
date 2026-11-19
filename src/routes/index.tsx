@@ -68,7 +68,7 @@ function Hero() {
       {/* Nœud aux 2/3 de la hauteur : il entre et ressort par le bord gauche */}
       <Squiggle variant="sideKnot" className="banner-knot" strokeWidth={50} />
       <Squiggle variant="ribbon" className="absolute right-0 top-0 w-28 md:w-56 xl:w-64" strokeWidth={50} />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-52 md:px-8 md:pb-28 md:pt-28 lg:grid-cols-[1.2fr_0.8fr] lg:pl-56 xl:pl-64">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-60 md:px-8 md:pb-28 md:pt-28 lg:grid-cols-[1.2fr_0.8fr] lg:pl-56 xl:pl-64">
         <div className="animate-rise relative z-10">
           <p className="label-caps text-sm text-brand-yellow md:text-base">Conseil RH – TPE & PME</p>
           <h1 className="mt-6 text-[2.3rem] font-normal leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">
@@ -122,7 +122,7 @@ function Hero() {
           </CursorTag>
           <CursorTag
             arrow="top-left"
-            className="bottom-6 right-6 [animation-delay:2.4s]"
+            className="bottom-6 right-12 [animation-delay:2.4s]"
             style={{ ["--tilt" as string]: "-3deg" }}
           >
             Agilité
