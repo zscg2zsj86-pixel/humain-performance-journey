@@ -127,7 +127,7 @@ export function Squiggle({
       preserveAspectRatio={className?.includes("page-ribbon") ? "none" : "xMidYMid meet"}
       fill="none"
       aria-hidden="true"
-      className={cn("pointer-events-none h-auto overflow-visible", className)}
+      className={cn("pointer-events-none h-auto", variant === "sideKnot" || variant === "sideRibbon" ? "overflow-hidden" : "overflow-visible", className)}
       style={style}
     >
       {shape.layers.map((d, i) => {
