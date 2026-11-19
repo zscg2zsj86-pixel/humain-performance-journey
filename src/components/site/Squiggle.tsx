@@ -116,7 +116,7 @@ export function Squiggle({
           ? `translate(${shape.w} ${shape.h}) scale(-1 -1)`
           : undefined;
   // L'ombre reste toujours décalée en bas à gauche, quel que soit le coin.
-  const offset = variant === "corner" ? Math.round(strokeWidth * 0.28) : 0;
+  const offset = Math.round(strokeWidth * 0.28);
   return (
     <svg
       ref={ref}

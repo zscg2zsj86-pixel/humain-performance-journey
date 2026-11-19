@@ -519,10 +519,8 @@
 
 @utility page-squiggle {
   & path { stroke-width: 14px; }
-  & g > g > path { stroke-width: 20px; }
   @media (min-width: 768px) {
     & path { stroke-width: 34px; }
-    & g > g > path { stroke-width: 46px; }
   }
 }
 @utility pain-knot {
