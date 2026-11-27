@@ -18,3 +18,4 @@
 - [x] Retirer l'avis de dirigeant de l'accueil
 - [x] « Qui suis-je ? » : photo de réunion envoyée le 27/11, recadrée en médaillon avec contour jaune et ombre décalée
 - [x] « Qui suis-je ? » : garder la photo de réunion dans son ensemble (pas de recadrage), dans un cadre avec contour (27/11)
+- [x] « Qui suis-je ? » : remplacer par la bonne photo (version retouchée du 27/11) et mettre un contour jaune comme STABILITÉ
