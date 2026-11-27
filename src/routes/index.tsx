@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Check, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/vanessa_allain_photo_cercle.png.asset.json";
-import reunion from "@/assets/vanessa_allain_reunion.png.asset.json";
+import reunion from "@/assets/vanessa_allain_reunion_edit.jpeg.asset.json";
 import { Button } from "@/components/ui/button";
 import { BookingSection, IdealCard, OfferCard, RealityCard, ValuesStrip } from "@/components/site/Sections";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -281,11 +281,11 @@ function About() {
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto w-fit">
-          <div className="rounded-[2.25rem] border-[3px] border-brand-yellow bg-brand-cream p-3 shadow-offset">
+          <div className="rounded-3xl border-2 border-brand-amber bg-brand-cream p-4 shadow-soft">
             <img
               src={reunion.url}
               alt="Vanessa Allain, consultante RH, en réunion de travail"
-              className="w-64 rounded-[1.6rem] md:w-72"
+              className="w-64 rounded-2xl md:w-72"
               loading="lazy"
             />
           </div>
