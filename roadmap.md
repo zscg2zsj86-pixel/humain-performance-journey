@@ -19,3 +19,4 @@
 - [x] « Qui suis-je ? » : photo de réunion envoyée le 27/11, recadrée en médaillon avec contour jaune et ombre décalée
 - [x] « Qui suis-je ? » : garder la photo de réunion dans son ensemble (pas de recadrage), dans un cadre avec contour (27/11)
 - [x] « Qui suis-je ? » : remplacer par la bonne photo (version retouchée du 27/11) et mettre un contour jaune comme STABILITÉ
+- [x] « Qui suis-je ? » : raboter uniquement le bas jusqu’aux doigts de la main gauche et épaissir le contour jaune STABILITÉ dans les mêmes proportions que la photo ronde

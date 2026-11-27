@@ -281,11 +281,11 @@ function About() {
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto w-fit">
-          <div className="rounded-3xl border-2 border-brand-amber bg-brand-cream p-4 shadow-soft">
+          <div className="rounded-[3rem] border-[32px] border-brand-amber bg-brand-amber shadow-soft md:border-[36px]">
             <img
               src={reunion.url}
               alt="Vanessa Allain, consultante RH, en réunion de travail"
-              className="w-64 rounded-2xl md:w-72"
+              className="aspect-[256/325] w-64 rounded-2xl object-cover object-top md:w-72"
               loading="lazy"
             />
           </div>
