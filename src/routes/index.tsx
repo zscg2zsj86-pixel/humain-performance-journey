@@ -3,7 +3,7 @@ import { ArrowRight, Check, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/vanessa_allain_photo_cercle.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { BookingSection, IdealCard, OfferCard, RealityCard, Testimonial, ValuesStrip } from "@/components/site/Sections";
+import { BookingSection, IdealCard, OfferCard, RealityCard, ValuesStrip } from "@/components/site/Sections";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CursorTag } from "@/components/site/CursorTag";
@@ -52,7 +52,6 @@ function Index() {
         <Problem />
         <Ideal />
         <Offers />
-        <Testimonial />
         <About />
         <Fit />
         <BookingSection />
