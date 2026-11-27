@@ -15,3 +15,6 @@
 - [x] Retours V13 : textes et Confort en gras, FAQ alignées, cartes harmonisées et rubans adaptés au téléphone et à l’ordinateur — vérifiés sur les quatre pages
 - [x] Retours V14 : textes et Essentiel en gras, étiquette Agilité, fond clair SÉRÉNITÉ, titres des cartes et positions/épaisseur des rubans — vérifiés sur téléphone et ordinateur
 - [x] Intervertir les étiquettes Bienveillance et Agilité sur le portrait de l’accueil
+- [x] Retirer l'avis de dirigeant de l'accueil
+- [x] « Qui suis-je ? » : photo de réunion envoyée le 27/11, recadrée en médaillon avec contour jaune et ombre décalée
+- [x] « Qui suis-je ? » : garder la photo de réunion dans son ensemble (pas de recadrage), dans un cadre avec contour (27/11)

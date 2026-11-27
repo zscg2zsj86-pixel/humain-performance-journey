@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Check, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/vanessa_allain_photo_cercle.png.asset.json";
+import reunion from "@/assets/vanessa_allain_reunion.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { BookingSection, IdealCard, OfferCard, RealityCard, ValuesStrip } from "@/components/site/Sections";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -279,13 +280,15 @@ function About() {
     <section className="paper ribbon-section bg-brand-sand px-5 py-20 md:px-8">
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
-        <div className="relative mx-auto">
-          <img
-            src={photo.url}
-            alt="Portrait de Vanessa Allain, consultante RH"
-            className="relative aspect-square w-72 md:w-80"
-            loading="lazy"
-          />
+        <div className="relative mx-auto w-fit">
+          <div className="rounded-[2.25rem] border-[3px] border-brand-yellow bg-brand-cream p-3 shadow-offset">
+            <img
+              src={reunion.url}
+              alt="Vanessa Allain, consultante RH, en réunion de travail"
+              className="w-64 rounded-[1.6rem] md:w-72"
+              loading="lazy"
+            />
+          </div>
         </div>
         <div>
           <SectionTitle eyebrow="Qui suis-je ?">
