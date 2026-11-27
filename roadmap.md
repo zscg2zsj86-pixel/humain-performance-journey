@@ -21,3 +21,4 @@
 - [x] « Qui suis-je ? » : remplacer par la bonne photo (version retouchée du 27/11) et mettre un contour jaune comme STABILITÉ
 - [x] « Qui suis-je ? » : raboter uniquement le bas jusqu’aux doigts de la main gauche et épaissir le contour jaune STABILITÉ dans les mêmes proportions que la photo ronde
 - [x] Tous les bandeaux et nœuds en jaune #ffdc85 (sauf la page STABILITÉ, qui garde ses rubans orange) — 27/11
+- [x] Tous les bandeaux et nœuds en jaune #ffbc59 avec ombre rouge sombre #a42c12 (sauf la page STABILITÉ) — 27/11

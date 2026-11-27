@@ -53,9 +53,9 @@ const SHAPES = {
 } as const;
 
 const TONES = {
-  /** Ruban jaune de la bannière, ombre orange */
-  amber: { main: "stroke-brand-amber", shadow: "stroke-brand-orange" },
-  yellow: { main: "stroke-brand-yellow", shadow: "stroke-brand-orange" },
+  /** Jaune de la marque (#ffbc59) avec son ombre rouge sombre (#a42c12) — tous les rubans du site */
+  amber: { main: "stroke-brand-amber", shadow: "stroke-brand-red" },
+  yellow: { main: "stroke-brand-amber", shadow: "stroke-brand-red" },
   /** STABILITÉ : ruban orange, ombre jaune clair */
   orange: { main: "stroke-brand-orange", shadow: "stroke-brand-cream" },
   rose: { main: "stroke-brand-rose", shadow: "stroke-brand-orange" },
