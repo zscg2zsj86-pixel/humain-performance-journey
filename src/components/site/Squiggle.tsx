@@ -78,7 +78,7 @@ interface SquiggleProps {
 export function Squiggle({
   variant = "corner",
   flip,
-  tone = "amber",
+  tone = "yellow",
   className,
   style,
   strokeWidth = 44,
@@ -106,7 +106,7 @@ export function Squiggle({
   const drawClass = animated ? (seen ? "animate-draw" : "draw-wait") : undefined;
   // Repli sûr si une ancienne forme ou couleur (ex. « wave ») est encore demandée
   const shape = (SHAPES as Record<string, (typeof SHAPES)[SquiggleVariant]>)[variant] ?? SHAPES.corner;
-  const colors = (TONES as Record<string, (typeof TONES)[SquiggleTone]>)[tone] ?? TONES.amber;
+  const colors = (TONES as Record<string, (typeof TONES)[SquiggleTone]>)[tone] ?? TONES.yellow;
   const geometry =
     flip === "x"
       ? `translate(${shape.w} 0) scale(-1 1)`

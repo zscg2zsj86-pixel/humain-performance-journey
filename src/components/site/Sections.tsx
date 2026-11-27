@@ -108,7 +108,8 @@ export function OfferCard({ offer, yellow = false }: { offer: Offer; yellow?: bo
         tone.border,
       )}
     >
-      <Squiggle tone={tone.squiggle} className="absolute right-0 top-0 w-32" strokeWidth={40} />
+      {/* Petit ruban d'angle : toujours le jaune de la marque, y compris sur la carte STABILITÉ */}
+      <Squiggle tone="yellow" className="absolute right-0 top-0 w-32" strokeWidth={40} />
       <div className="relative flex flex-1 flex-col p-7 md:p-8">
         <div className="flex items-center justify-between">
           <span className={cn("label-caps rounded-full px-3 py-1.5 text-[0.65rem]", tone.badge)}>
