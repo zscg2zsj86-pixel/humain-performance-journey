@@ -22,3 +22,4 @@
 - [x] « Qui suis-je ? » : raboter uniquement le bas jusqu’aux doigts de la main gauche et épaissir le contour jaune STABILITÉ dans les mêmes proportions que la photo ronde
 - [x] Tous les bandeaux et nœuds en jaune #ffdc85 (sauf la page STABILITÉ, qui garde ses rubans orange) — 27/11
 - [x] Tous les bandeaux et nœuds en jaune #ffbc59 avec ombre rouge sombre #a42c12 (sauf la page STABILITÉ) — 27/11
+- [x] « Qui suis-je ? » : ombre marron #a42c12 sur le cadre photo (comme l'ombre du ruban) et retirer « Dans les secteurs de l'industrie ou de la GMS » de l'accueil — 30/11

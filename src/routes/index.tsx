@@ -281,7 +281,7 @@ function About() {
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto w-fit">
-          <div className="rounded-[3rem] border-[32px] border-brand-amber bg-brand-amber shadow-soft md:border-[36px]">
+          <div className="rounded-[3rem] border-[32px] border-brand-amber bg-brand-amber shadow-frame md:border-[36px]">
             <img
               src={reunion.url}
               alt="Vanessa Allain, consultante RH, en réunion de travail"
@@ -367,7 +367,7 @@ function Fit() {
           <div className="rounded-3xl border border-border bg-card p-8 md:p-10">
             <Eyebrow className="text-muted-foreground">Pas faites pour vous si vous êtes</Eyebrow>
             <ul className="mt-6 space-y-4">
-              {["Une entreprise de plus de 50 salariés", "Dans les secteurs de l'industrie ou de la GMS"].map((t) => (
+              {["Une entreprise de plus de 50 salariés"].map((t) => (
                 <li key={t} className="flex gap-3">
                   <X className="mt-1 size-5 shrink-0 text-brand-rose" strokeWidth={3} />
                   {t}

@@ -80,6 +80,8 @@
   --shadow-offset: var(--shadow-offset-value);
   --shadow-soft: var(--shadow-soft-value);
   --shadow-pill: var(--shadow-pill-value);
+  /* Ombre du cadre photo : plein décalé en bas à gauche, comme l'ombre du ruban */
+  --shadow-frame: var(--shadow-frame-value);
 }
 
 :root {
@@ -144,6 +146,7 @@
 
   --shadow-offset-value: 5px 5px 0 0 var(--brand-red);
   --shadow-soft-value: 0 20px 50px -24px color-mix(in oklab, var(--brand-red) 45%, transparent);
+  --shadow-frame-value: -14px 14px 0 0 var(--brand-red);
   --shadow-pill-value: 0 8px 18px -6px color-mix(in oklab, var(--brand-ink) 40%, transparent);
 }
 
