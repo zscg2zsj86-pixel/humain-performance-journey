@@ -293,7 +293,7 @@ export const OFFERS: Offer[] = [
       "Vous cherchez à auditer votre entreprise,\nsans devenir expert RH",
       "Vous souhaitez vous appuyer sur une experte RH",
     ],
-    notForYou: ["Entreprises de plus de 50 salariés", "Secteurs d'activité : Industrie et GMS"],
+    notForYou: ["Entreprises de plus de 50 salariés"],
     includes: [
       "Compte-rendu chiffré de ce qui est en conformité ou non",
       "Préconisations d'actions prioritaires et secondaires",
@@ -455,7 +455,7 @@ export const OFFERS: Offer[] = [
       "Vous souhaitez vous appuyer sur une experte RH",
     ],
     notForYou: [
-      "Essentiel :\n– Entreprises de plus de 50 salariés\n– Secteurs Industrie et GMS",
+      "Essentiel :\n– Entreprises de plus de 50 salariés",
       "Confort : dirigeants n'ayant pas préalablement souscrit à l'offre CLARTÉ (prérequis obligatoire)",
     ],
     includes: [

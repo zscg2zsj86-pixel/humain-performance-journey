@@ -58,6 +58,10 @@ describe("Règles des offres", () => {
     expect(all).not.toMatch(/remises? parcours|souscrites? simultanément/i);
   });
 
+  it("aucune offre n'exclut les secteurs Industrie et GMS", () => {
+    expect(visibleTexts().filter((t) => /industrie|gms/i.test(t))).toEqual([]);
+  });
+
   it("« Vous passez votre temps à résoudre des problèmes » est repris tel quel", () => {
     expect(SOLVING_PROBLEMS.startsWith("Vous passez votre temps à résoudre des problèmes")).toBe(true);
   });
