@@ -140,6 +140,15 @@ export const REALITY: { title: string; text: string }[] = [
   },
 ];
 
+// Bandeau « Mon constat » : le même texte sur les 3 pages de présentation des offres.
+export const CONSTAT = {
+  eyebrow: "Mon constat après 25 ans de recul",
+  title: "Concernant les **dirigeants** et les **RH**",
+  lead: "On ne sait pas qu'on ne sait pas\nce qu'on ne sait pas",
+  punch: "C'est l'angle mort",
+  body: "J'ai à cœur mon rôle de vous le démontrer, pour que vous ne vous preniez pas un mur un jour, suite au fameux « ça a très bien fonctionné jusqu'à présent »",
+};
+
 // La méthode des 4R n'apparaît que sur la page STABILITÉ.
 export const METHOD_4R: Pillar[] = [
   {

@@ -24,3 +24,4 @@
 - [x] Tous les bandeaux et nœuds en jaune #ffbc59 avec ombre rouge sombre #a42c12 (sauf la page STABILITÉ) — 27/11
 - [x] « Qui suis-je ? » : ombre marron #a42c12 sur le cadre photo (comme l'ombre du ruban) et retirer « Dans les secteurs de l'industrie ou de la GMS » de l'accueil — 30/11
 - [x] Retirer l'exclusion « Industrie et GMS » partout : accueil, CLARTÉ et STABILITÉ — 30/11
+- [x] Bandeau « Mon constat » (25 ans de recul, « l'angle mort ») ajouté sur les 3 pages de présentation — 06/12

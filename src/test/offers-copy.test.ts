@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DIAGNOSTIC, IDEAL, METHOD_4R, OFFERS, PAIN_TITLE, REALITY, SOLVING_PROBLEMS, getOffer } from "@/lib/offers";
+import { CONSTAT, DIAGNOSTIC, IDEAL, METHOD_4R, OFFERS, PAIN_TITLE, REALITY, SOLVING_PROBLEMS, getOffer } from "@/lib/offers";
 
 // Tous les textes affichés d'une offre (hors balises SEO)
 function visibleTexts(): string[] {
@@ -10,6 +10,7 @@ function visibleTexts(): string[] {
     out.push(...o.forYou, ...o.notForYou, ...o.includes, ...o.excludes, o.before, ...o.after.map((a) => a.text));
     out.push(...o.faq.map((f) => f.a), ...o.faq.map((f) => f.q), o.priceNote, ...(o.situation ?? []));
     out.push(o.ideal ?? "", o.realityLead ?? "", ...o.bonuses.map((b) => b.goal));
+    out.push(CONSTAT.eyebrow, CONSTAT.title, CONSTAT.lead, CONSTAT.punch, CONSTAT.body);
   }
   return out;
 }
@@ -95,6 +96,16 @@ describe("Règles des offres", () => {
 
   it("chaque offre a des questions-réponses", () => {
     for (const o of OFFERS) expect(o.faq.length).toBeGreaterThan(1);
+  });
+
+  it("le constat « angle mort » est écrit tel que Vanessa l'a dicté", () => {
+    expect(CONSTAT.eyebrow).toBe("Mon constat après 25 ans de recul");
+    expect(CONSTAT.lead).toContain("On ne sait pas qu'on ne sait pas");
+    expect(CONSTAT.lead).toContain("ce qu'on ne sait pas");
+    expect(CONSTAT.punch).toBe("C'est l'angle mort");
+    expect(CONSTAT.body).toContain("J'ai à cœur mon rôle de vous le démontrer");
+    expect(CONSTAT.body).toContain("un mur un jour");
+    expect(CONSTAT.body).toContain("« ça a très bien fonctionné jusqu'à présent »");
   });
 });
 

@@ -10,6 +10,7 @@ import { Squiggle, type SquiggleTone } from "@/components/site/Squiggle";
 import { Eyebrow, FourRTitle, Hl, HlText, OfferNames, RichText, SectionTitle, Sub } from "@/components/site/Typography";
 import {
   BOOKING_URL,
+  CONSTAT,
   DIAGNOSTIC,
   IDEAL,
   METHOD_4R,
@@ -30,6 +31,7 @@ export function OfferPage({ offer }: { offer: Offer }) {
   // Les rubans alternent droite/gauche d'une partie à l'autre, en finissant à gauche avant le RDV (nœud à gauche)
   const sections: [ComponentType<{ offer: Offer; side: Side }>, string][] = [
     [PainSection, "pain"],
+    [Constat, "constat"],
     [Intro, "intro"],
     [Pillars, "pillars"],
     [Steps, "steps"],
@@ -157,6 +159,29 @@ function PainSection({ offer, side }: { offer: Offer; side: Side }) {
             <RealityCard lead={offer.realityLead} items={reality} card={tone.card} brown />
           </div>
         )}
+      </div>
+    </section>
+  );
+}
+
+/** Bandeau « Mon constat » : le même message sur les 3 pages, entre « Votre situation » et « La solution » */
+function Constat({ offer, side }: { offer: Offer; side: Side }) {
+  const tone = TONE[offer.tone];
+  return (
+    <section className="ribbon-section px-5 py-20 md:px-8">
+      <SideRibbon side={side} tone={tone.squiggle} />
+      <div className="relative mx-auto max-w-4xl text-center">
+        <SectionTitle eyebrow={CONSTAT.eyebrow} align="center" className="max-w-4xl">
+          <HlText text={CONSTAT.title} />
+        </SectionTitle>
+        <RichText
+          text={CONSTAT.lead}
+          className="mt-8 text-3xl font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-5xl"
+        />
+        <p className="mt-8">
+          <Sub className="text-lg md:text-2xl">{CONSTAT.punch}</Sub>
+        </p>
+        <RichText text={CONSTAT.body} className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-surface-muted" />
       </div>
     </section>
   );
