@@ -9,9 +9,10 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CursorTag } from "@/components/site/CursorTag";
 import { Squiggle } from "@/components/site/Squiggle";
-import { Eyebrow, Hl, HlText, RichText, SectionTitle } from "@/components/site/Typography";
+import { Eyebrow, Hl, HlText, RichText, SectionTitle, Sub } from "@/components/site/Typography";
 import {
   BOOKING_URL,
+  CONSTAT,
   DIAGNOSTIC,
   EXPERTISE,
   IDEAL,
@@ -51,6 +52,7 @@ function Index() {
         <Hero />
         <ValuesStrip figures={false} className="strip-clarte-light" />
         <Problem />
+        <Constat />
         <Ideal />
         <Offers />
         <About />
@@ -208,6 +210,28 @@ function Problem() {
             <RichText key={p.slice(0, 20)} text={p} />
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Bandeau « Mon constat » : l'angle mort, entre le diagnostic et le monde idéal */
+function Constat() {
+  return (
+    <section className="paper ribbon-section bg-background px-5 py-20 md:px-8">
+      <Squiggle variant="sideRibbon" className="page-ribbon right-0" strokeWidth={50} />
+      <div className="relative mx-auto max-w-4xl text-center">
+        <SectionTitle eyebrow={CONSTAT.eyebrow} align="center" className="max-w-4xl">
+          <HlText text={CONSTAT.title} />
+        </SectionTitle>
+        <RichText
+          text={CONSTAT.lead}
+          className="mt-8 text-3xl font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-5xl"
+        />
+        <p className="mt-8">
+          <Sub className="text-lg md:text-2xl">{CONSTAT.punch}</Sub>
+        </p>
+        <RichText text={CONSTAT.body} className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground" />
       </div>
     </section>
   );
