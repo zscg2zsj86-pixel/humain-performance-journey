@@ -105,6 +105,7 @@ describe("Règles des offres", () => {
     expect(CONSTAT.body).toContain("J'aurai à cœur de vous le démontrer");
     expect(CONSTAT.body).not.toContain("mon rôle");
     expect(CONSTAT.body.replace(/\u00a0/g, " ")).toContain("« Ça a très bien fonctionné jusqu'à présent »");
+    expect(CONSTAT.body).toContain("démontrer,\npour que vous ne vous preniez pas");
   });
 });
 
