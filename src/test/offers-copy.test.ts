@@ -103,9 +103,9 @@ describe("Règles des offres", () => {
     expect(CONSTAT.lead).toContain("On ne sait pas qu'on ne sait pas");
     expect(CONSTAT.lead).toContain("ce qu'on ne sait pas");
     expect(CONSTAT.punch).toBe("C'est l'angle mort");
-    expect(CONSTAT.body).toContain("J'ai à cœur mon rôle de vous le démontrer");
-    expect(CONSTAT.body).toContain("un mur un jour");
-    expect(CONSTAT.body).toContain("« ça a très bien fonctionné jusqu'à présent »");
+    expect(CONSTAT.body).toContain("J'aurai à cœur de vous le démontrer");
+    expect(CONSTAT.body).not.toContain("mon rôle");
+    expect(CONSTAT.body).toContain("« Ça a très bien fonctionné jusqu'à présent »");
   });
 });
 

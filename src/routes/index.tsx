@@ -220,18 +220,19 @@ function Constat() {
   return (
     <section className="paper ribbon-section bg-background px-5 py-20 md:px-8">
       <Squiggle variant="sideRibbon" className="page-ribbon right-0" strokeWidth={50} />
-      <div className="relative mx-auto max-w-4xl text-center">
-        <SectionTitle eyebrow={CONSTAT.eyebrow} align="center" className="max-w-4xl">
+      <div className="relative mx-auto max-w-4xl px-16 text-center md:px-36 lg:px-8">
+        <Eyebrow className="text-sm md:text-base">{CONSTAT.eyebrow}</Eyebrow>
+        <h2 className="mt-6 text-4xl font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-5xl">
           <HlText text={CONSTAT.title} />
-        </SectionTitle>
+        </h2>
         <RichText
           text={CONSTAT.lead}
-          className="mt-8 text-3xl font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-5xl"
+          className="mt-16 text-3xl font-semibold leading-[1.12] tracking-tight text-surface-fg md:mt-20 md:text-4xl lg:text-6xl"
         />
-        <p className="mt-8">
-          <Sub className="text-lg md:text-2xl">{CONSTAT.punch}</Sub>
+        <p className="mt-10">
+          <Sub className="text-xl md:text-3xl">{CONSTAT.punch}</Sub>
         </p>
-        <RichText text={CONSTAT.body} className="mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground" />
+        <RichText text={CONSTAT.body} className="mx-auto mt-10 max-w-2xl text-xl leading-relaxed text-muted-foreground" />
       </div>
     </section>
   );

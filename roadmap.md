@@ -25,3 +25,5 @@
 - [x] « Qui suis-je ? » : ombre marron #a42c12 sur le cadre photo (comme l'ombre du ruban) et retirer « Dans les secteurs de l'industrie ou de la GMS » de l'accueil — 30/11
 - [x] Retirer l'exclusion « Industrie et GMS » partout : accueil, CLARTÉ et STABILITÉ — 30/11
 - [x] Bandeau « Mon constat » (25 ans de recul, « l'angle mort ») : sur l'accueil seulement, entre le diagnostic et le monde idéal — 06/12
+- [x] Bandeau « Mon constat » : sauter une ligne avant « On ne sait pas », grossir toute la partie — 06/12
+- [x] Bandeau « Mon constat » : « J'aurai à cœur de vous le démontrer » (sans « mon rôle »), majuscule à « Ça » — 06/12
