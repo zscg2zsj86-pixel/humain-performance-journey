@@ -219,20 +219,20 @@ function Problem() {
 function Constat() {
   return (
     <section className="paper ribbon-section bg-background px-5 py-20 md:px-8">
-      <Squiggle variant="sideRibbon" className="page-ribbon right-0" strokeWidth={50} />
-      <div className="relative mx-auto max-w-4xl px-16 text-center md:px-36 lg:px-8">
+      <Squiggle variant="sideRibbon" className="page-ribbon right-0 max-md:hidden" strokeWidth={50} />
+      <div className="relative mx-auto max-w-4xl px-14 text-center md:px-36 lg:px-8">
         <Eyebrow className="text-sm md:text-base">{CONSTAT.eyebrow}</Eyebrow>
-        <h2 className="mt-6 text-4xl font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-5xl">
+        <h2 className="mt-6 text-balance text-2xl font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-3xl lg:text-[2.5rem]">
           <HlText text={CONSTAT.title} />
         </h2>
         <RichText
           text={CONSTAT.lead}
-          className="mt-16 text-3xl font-semibold leading-[1.12] tracking-tight text-surface-fg md:mt-20 md:text-4xl lg:text-6xl"
+          className="mt-16 text-2xl font-semibold leading-[1.12] tracking-tight text-surface-fg md:mt-20 md:text-4xl lg:text-5xl"
         />
         <p className="mt-10">
           <Sub className="text-xl md:text-3xl">{CONSTAT.punch}</Sub>
         </p>
-        <RichText text={CONSTAT.body} className="mx-auto mt-10 max-w-2xl text-xl leading-relaxed text-muted-foreground" />
+        <RichText text={CONSTAT.body} className="mx-auto mt-10 max-w-2xl text-balance text-xl leading-relaxed text-muted-foreground" />
       </div>
     </section>
   );

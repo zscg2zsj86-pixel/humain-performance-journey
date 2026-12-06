@@ -100,12 +100,11 @@ describe("Règles des offres", () => {
 
   it("le constat « angle mort » est écrit tel que Vanessa l'a dicté", () => {
     expect(CONSTAT.eyebrow).toBe("Mon constat après 25 ans de recul");
-    expect(CONSTAT.lead).toContain("On ne sait pas qu'on ne sait pas");
-    expect(CONSTAT.lead).toContain("ce qu'on ne sait pas");
+    expect(CONSTAT.lead.replace(/\n/g, " ")).toBe("On ne sait pas qu'on ne sait pas ce qu'on ne sait pas");
     expect(CONSTAT.punch).toBe("C'est l'angle mort");
     expect(CONSTAT.body).toContain("J'aurai à cœur de vous le démontrer");
     expect(CONSTAT.body).not.toContain("mon rôle");
-    expect(CONSTAT.body).toContain("« Ça a très bien fonctionné jusqu'à présent »");
+    expect(CONSTAT.body.replace(/\u00a0/g, " ")).toContain("« Ça a très bien fonctionné jusqu'à présent »");
   });
 });
 

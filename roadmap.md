@@ -27,3 +27,4 @@
 - [x] Bandeau « Mon constat » (25 ans de recul, « l'angle mort ») : sur l'accueil seulement, entre le diagnostic et le monde idéal — 06/12
 - [x] Bandeau « Mon constat » : sauter une ligne avant « On ne sait pas », grossir toute la partie — 06/12
 - [x] Bandeau « Mon constat » : « J'aurai à cœur de vous le démontrer » (sans « mon rôle »), majuscule à « Ça » — 06/12
+- [x] Bandeau « Mon constat » : phrase sur 3 lignes sans mot isolé, ruban masqué sur petit écran — 06/12
