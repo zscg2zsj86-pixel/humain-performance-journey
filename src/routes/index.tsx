@@ -227,7 +227,7 @@ function Constat() {
         </h2>
         <RichText
           text={CONSTAT.lead}
-          className="mt-16 text-2xl font-semibold leading-[1.12] tracking-tight text-surface-fg md:mt-20 md:text-4xl lg:text-5xl"
+          className="mt-9 text-2xl font-semibold leading-[1.12] tracking-tight text-surface-fg md:mt-10 md:text-4xl lg:mt-7 lg:text-5xl"
         />
         <p className="mt-10">
           <Sub className="text-xl md:text-3xl">{CONSTAT.punch}</Sub>
