@@ -108,13 +108,15 @@ function Hero() {
         </div>
 
         <div className="relative mx-auto w-full max-w-sm">
-          <img
-            src={photo.url}
-            alt="Vanessa Allain, consultante RH"
-            className="relative z-10 mx-auto aspect-square w-80 md:w-96"
-            width={384}
-            height={384}
-          />
+          <div className="mx-auto w-full overflow-hidden rounded-[2rem] border-[12px] border-brand-amber bg-brand-orange shadow-frame md:border-[16px]">
+            <img
+              src={photo.url}
+              alt="Vanessa Allain, consultante RH"
+              className="relative z-10 mx-auto block aspect-square w-full"
+              width={384}
+              height={384}
+            />
+          </div>
           <CursorTag arrow="top-left" className="left-[58%] top-[60%]" style={{ ["--tilt" as string]: "-6deg" }}>
             Agilité
           </CursorTag>
