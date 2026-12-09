@@ -247,7 +247,8 @@ function Ideal() {
     <section className="paper ribbon-section bg-background px-5 pb-8 pt-6 md:px-8">
       <Squiggle
         variant="sideRibbon"
-        className="page-ribbon right-0"
+        flip="x"
+        className="page-ribbon left-0"
         strokeWidth={50}
       />
       <div className="relative mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
@@ -269,7 +270,7 @@ function Ideal() {
 function Offers() {
   return (
     <section id="offres" className="paper ribbon-section scroll-mt-20 bg-brand-sand px-5 pb-24 pt-12 md:px-8">
-      <Squiggle variant="sideRibbon" flip="x" tone="yellow" className="page-ribbon left-0" strokeWidth={50} />
+      <Squiggle variant="sideRibbon" tone="yellow" className="page-ribbon right-0" strokeWidth={50} />
       <div className="relative mx-auto max-w-7xl">
         <SectionTitle eyebrow="Le parcours" align="center">
           De la <Hl>clarté</Hl> à la <Hl>sérénité</Hl>

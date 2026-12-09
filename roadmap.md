@@ -36,5 +36,5 @@
 - [x] Vidéo : smiley clin d’œil derrière le « ! » de CONTACTEZ-MOI (≈43 s)
 - [x] Photo « Qui suis-je ? » : même cadre que la vidéo, même épaisseur
 - [ ] Encadré « Pas faites pour vous » : même cadre que la vidéo (fait) ; exclusion supplémentaire en attente de sa validation
-- [x] Bandeaux accueil : monde idéal à droite, parcours à gauche, vidéo à droite, pour qui à gauche
+- [x] Bandeaux accueil : monde idéal à gauche, parcours à droite (inversion du 09/12), vidéo à droite, pour qui à gauche
 - [x] Photo ronde du haut : cadre orange/jaune avec ombre marron ajouté puis retiré sur sa demande (09/12)
