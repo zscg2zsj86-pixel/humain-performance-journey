@@ -309,11 +309,11 @@ function About() {
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto w-fit">
-          <div className="rounded-[3rem] border-[32px] border-brand-amber bg-brand-amber shadow-frame md:border-[36px]">
+          <div className="overflow-hidden rounded-[2rem] shadow-frame">
             <img
               src={reunion.url}
               alt="Vanessa Allain, consultante RH, en réunion de travail"
-              className="aspect-[256/325] w-64 rounded-2xl object-cover object-top md:w-72"
+              className="aspect-[256/325] w-64 object-cover object-top md:w-72"
               loading="lazy"
             />
           </div>
@@ -372,7 +372,7 @@ function Presentation() {
   const [playing, setPlaying] = useState(false);
   return (
     <section className="paper ribbon-section bg-brand-sand px-5 py-20 md:px-8">
-      <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
+      <Squiggle variant="sideRibbon" className="page-ribbon right-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto max-w-3xl text-center">
         <SectionTitle eyebrow="En vidéo" align="center">
           Comment je peux
@@ -384,7 +384,7 @@ function Presentation() {
           </Hl>
         </SectionTitle>
         <div className="mt-10 flex justify-center">
-          <div className="w-full max-w-[19rem] overflow-hidden rounded-[2rem] border-[12px] border-brand-amber bg-brand-amber shadow-frame md:max-w-[22rem] md:border-[16px]">
+          <div className="w-full max-w-[19rem] overflow-hidden rounded-[2rem] shadow-frame md:max-w-[22rem]">
             {playing ? (
               <video
                 src={presentationVideo.url}
@@ -426,7 +426,8 @@ function Fit() {
     <section className="paper ribbon-section bg-background px-5 py-20 md:px-8">
       <Squiggle
         variant="sideRibbon"
-        className="page-ribbon right-0"
+        flip="x"
+        className="page-ribbon left-0"
         strokeWidth={50}
       />
       <div className="relative mx-auto max-w-6xl">
@@ -449,7 +450,7 @@ function Fit() {
               ))}
             </ul>
           </div>
-          <div className="rounded-3xl border border-border bg-card p-8 md:p-10">
+          <div className="overflow-hidden rounded-[2rem] bg-card p-8 shadow-frame md:p-10">
             <Eyebrow className="text-muted-foreground">Pas faites pour vous si vous êtes</Eyebrow>
             <ul className="mt-6 space-y-4">
               {["Une entreprise de plus de 50 salariés"].map((t) => (

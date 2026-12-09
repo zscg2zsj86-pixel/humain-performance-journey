@@ -31,4 +31,9 @@
 - [x] Vidéo de présentation (45 s, verticale) ajoutée entre « Qui suis-je ? » et « Pour qui ? », avec aperçu et bouton lecture — 09/12
 - [x] Section vidéo : fond beige (comme le reste de la page, pas de fond jaune) et titre « Comment je peux vous aider … en 44 secondes » — 09/12
 - [x] Section vidéo : titre sur 3 lignes (« Comment je peux » / « vous aider … » / « en 44 secondes ») et « en 44 secondes » en minuscules — 09/12
-- [x] Section vidéo : cadre jaune autour de la vidéo (16 px ordinateur, 12 px téléphone) — 09/12
+- [x] Section vidéo : cadre jaune ajouté puis retiré sur sa demande, retour au cadre d'avant — 09/12
+- [x] Vidéo : entourer « mieux-être » (≈29 s) en jaune
+- [x] Vidéo : smiley clin d’œil derrière le « ! » de CONTACTEZ-MOI (≈43 s)
+- [x] Photo « Qui suis-je ? » : même cadre que la vidéo, même épaisseur
+- [ ] Encadré « Pas faites pour vous » : même cadre que la vidéo (fait) ; exclusion supplémentaire en attente de sa validation
+- [x] Bandeaux accueil : monde idéal à droite, parcours à gauche, vidéo à droite, pour qui à gauche
