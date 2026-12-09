@@ -384,7 +384,7 @@ function Presentation() {
           </Hl>
         </SectionTitle>
         <div className="mt-10 flex justify-center">
-          <div className="w-full max-w-[19rem] overflow-hidden rounded-[2rem] shadow-frame md:max-w-[22rem]">
+          <div className="w-full max-w-[19rem] overflow-hidden rounded-[2rem] border-[12px] border-brand-amber bg-brand-amber shadow-frame md:max-w-[22rem] md:border-[16px]">
             {playing ? (
               <video
                 src={presentationVideo.url}
