@@ -30,3 +30,4 @@
 - [x] Bandeau « Mon constat » : phrase sur 3 lignes sans mot isolé, ruban masqué sur petit écran — 06/12
 - [x] Vidéo de présentation (45 s, verticale) ajoutée entre « Qui suis-je ? » et « Pour qui ? », avec aperçu et bouton lecture — 09/12
 - [x] Section vidéo : fond beige (comme le reste de la page, pas de fond jaune) et titre « Comment je peux vous aider … en 44 secondes » — 09/12
+- [x] Section vidéo : titre sur 3 lignes (« Comment je peux » / « vous aider … » / « en 44 secondes ») et « en 44 secondes » en minuscules — 09/12

@@ -375,7 +375,13 @@ function Presentation() {
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto max-w-3xl text-center">
         <SectionTitle eyebrow="En vidéo" align="center">
-          Comment je peux vous aider{"\u00a0"}… <Hl>en 44 secondes</Hl>
+          Comment je peux
+          <br />
+          vous aider{"\u00a0"}…
+          <br />
+          <Hl>
+            <span className="normal-case">en 44 secondes</span>
+          </Hl>
         </SectionTitle>
         <div className="mt-10 flex justify-center">
           <div className="w-full max-w-[19rem] overflow-hidden rounded-[2rem] shadow-frame md:max-w-[22rem]">
