@@ -40,3 +40,4 @@
 - [x] Photo ronde du haut : cadre orange/jaune avec ombre marron ajouté puis retiré sur sa demande (09/12)
 - [x] Photo « Qui suis-je ? » : reproduire la déco du cadre de la vidéo (09/12)
 - [x] Photo « Qui suis-je ? » : utiliser le cadre exact extrait de Web.pdf, adapté à la photo originale sans retouche (09/12)
+- [x] Bandeau : « Conseil RH » retiré, « 8 Dirigeants de 6 groupes accompagnés » à la place de « 6 groupes », « 23 entreprises accompagnées » conservée — 09/12

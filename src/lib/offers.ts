@@ -89,6 +89,7 @@ export interface Offer {
 
 export const EXPERTISE = {
   years: "25 ans",
+  leaders: "8 Dirigeants",
   groups: "6 groupes",
   companies: "23 entreprises",
 };
