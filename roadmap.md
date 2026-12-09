@@ -37,4 +37,4 @@
 - [x] Photo « Qui suis-je ? » : même cadre que la vidéo, même épaisseur
 - [ ] Encadré « Pas faites pour vous » : même cadre que la vidéo (fait) ; exclusion supplémentaire en attente de sa validation
 - [x] Bandeaux accueil : monde idéal à droite, parcours à gauche, vidéo à droite, pour qui à gauche
-- [ ] Photo ronde du haut : cadre avec la même déco que la vidéo — orange, marron et jaune (demandé le 09/12)
+- [x] Photo ronde du haut : cadre avec la même déco que la vidéo — orange, marron et jaune (demandé le 09/12)
