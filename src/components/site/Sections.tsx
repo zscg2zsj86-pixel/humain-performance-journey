@@ -10,14 +10,14 @@ import { Eyebrow, Hl, OfferNames, RichText, Sub } from "./Typography";
 
 /**
  * Bandeau du bas de la bannière, centré sur la page.
- * `className` fixe le fond et la couleur du texte ; `figures` = false retire « 8 Dirigeants de 6 groupes accompagnés · 23 entreprises accompagnées »
+ * `className` fixe le fond et la couleur du texte ; `figures` = false retire « 8 Dirigeants de 6 groupes conseillés · 23 entreprises accompagnées »
  * (l'accueil les affiche déjà juste en dessous).
  */
 export function ValuesStrip({ className, figures = true }: { className?: string | undefined; figures?: boolean }) {
   const items = [
     `Expertise RH depuis ${EXPERTISE.years}`,
     "TPE & PME",
-    ...(figures ? [`${EXPERTISE.leaders} de ${EXPERTISE.groups} accompagnés`, `${EXPERTISE.companies} accompagnées`] : []),
+    ...(figures ? [`${EXPERTISE.leaders} de ${EXPERTISE.groups} conseillés`, `${EXPERTISE.companies} accompagnées`] : []),
   ];
   return (
     <div className={cn("paper", className ?? "bg-brand-sand text-brand-orange [--paper-base:var(--brand-sand)]")}>

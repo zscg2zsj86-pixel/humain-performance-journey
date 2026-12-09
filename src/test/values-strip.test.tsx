@@ -11,7 +11,7 @@ describe("Bandeau du haut", () => {
     expect(text).not.toContain("Conseil RH");
     expect(text).toContain("Expertise RH depuis 25 ans");
     expect(text).toContain("TPE & PME");
-    expect(text).toContain("8 Dirigeants de 6 groupes accompagnés");
+    expect(text).toContain("8 Dirigeants de 6 groupes conseillés");
     expect(text).toContain("23 entreprises accompagnées");
   });
 

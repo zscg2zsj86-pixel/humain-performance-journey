@@ -96,7 +96,7 @@ export const EXPERTISE = {
 
 export const EXPERTISE_STATS = [
   { value: Number.parseInt(EXPERTISE.years, 10), unit: "ans", label: "d'expertise RH et paie" },
-  { value: Number.parseInt(EXPERTISE.leaders, 10), unit: "Dirigeants", label: `de ${EXPERTISE.groups} accompagnés` },
+  { value: Number.parseInt(EXPERTISE.leaders, 10), unit: "Dirigeants", label: `de ${EXPERTISE.groups} conseillés` },
   { value: Number.parseInt(EXPERTISE.companies, 10), unit: "entreprises", label: "accompagnées" },
 ];
 
