@@ -41,3 +41,5 @@
 - [x] Photo « Qui suis-je ? » : reproduire la déco du cadre de la vidéo (09/12)
 - [x] Photo « Qui suis-je ? » : utiliser le cadre exact extrait de Web.pdf, adapté à la photo originale sans retouche (09/12)
 - [x] Bandeau : « Conseil RH » retiré, « 8 Dirigeants de 6 groupes conseillés » à la place de « 6 groupes », « 23 entreprises accompagnées » conservée — 09/12
+- [x] Puce « Qui suis-je ? » : « soit 23 entreprises » à la ligne — 09/12
+- [x] Mon constat : saut de ligne entre « dirigeants » et « et les RH » — 09/12

@@ -220,10 +220,15 @@ function Constat() {
   return (
     <section className="paper ribbon-section bg-background px-5 py-20 md:px-8">
       <Squiggle variant="sideRibbon" className="page-ribbon right-0 max-md:hidden" strokeWidth={50} />
-      <div className="relative mx-auto max-w-4xl px-14 text-center md:px-36 lg:px-8">
+      <div className="relative mx-auto max-w-4xl px-5 text-center md:px-36 lg:px-8">
         <Eyebrow className="text-sm md:text-base">{CONSTAT.eyebrow}</Eyebrow>
         <h2 className="mt-6 text-balance text-2xl font-semibold leading-[1.15] tracking-tight text-surface-fg md:text-3xl lg:text-[2.5rem]">
-          <HlText text={CONSTAT.title} />
+          {CONSTAT.title.split("\n").map((line, i) => (
+            <span key={i} className="contents">
+              {i > 0 && <br />}
+              <HlText text={line} />
+            </span>
+          ))}
         </h2>
         <RichText
           text={CONSTAT.lead}
@@ -333,8 +338,9 @@ function About() {
               <ul className="mt-3 space-y-2">
                 {[
                   <>
-                    déjà déployée et éprouvée auprès de <strong>{EXPERTISE.leaders} de {EXPERTISE.groups}</strong>, soit{" "}
-                    <strong>{EXPERTISE.companies}</strong>
+                    déjà déployée et éprouvée auprès de <strong>{EXPERTISE.leaders} <span className="whitespace-nowrap">de {EXPERTISE.groups}</span></strong>
+                    <br />
+                    soit <strong>{EXPERTISE.companies}</strong>
                   </>,
                   <>
                     depuis <strong>{EXPERTISE.years}</strong> en RRH et paie
