@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Check, Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/vanessa_allain_photo_cercle.png.asset.json";
-import reunion from "@/assets/vanessa_allain_reunion_edit.jpeg.asset.json";
+import reunion from "@/assets/vanessa_reunion_originale.jpg.asset.json";
+import photoFrame from "@/assets/cadre_photo_vanessa.png.asset.json";
 import presentationVideo from "@/assets/vanessa_allain_presentation.mp4.asset.json";
 import presentationPoster from "@/assets/vanessa_allain_presentation_poster.jpg.asset.json";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,6 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CursorTag } from "@/components/site/CursorTag";
 import { Squiggle } from "@/components/site/Squiggle";
-import { WaveFrame } from "@/components/site/WaveFrame";
 import { Eyebrow, Hl, HlText, RichText, SectionTitle, Sub } from "@/components/site/Typography";
 import {
   BOOKING_URL,
@@ -311,16 +311,16 @@ function About() {
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto w-fit">
-          <div className="relative rounded-[2.4rem] p-[22px] shadow-frame">
-            <WaveFrame className="absolute inset-0 z-10 h-full w-full rounded-[2.4rem]" />
-            <div className="relative overflow-hidden rounded-[1.5rem]">
+          <div className="relative aspect-[340/420] w-[300px] max-w-full md:w-[340px]">
+            <div className="absolute inset-x-[7.5%] inset-y-[4.4%] overflow-hidden rounded-[1.5rem]">
               <img
                 src={reunion.url}
                 alt="Vanessa Allain, consultante RH, en réunion de travail"
-                className="aspect-[256/325] w-64 object-cover object-top md:w-72"
+                className="h-full w-full object-cover object-top"
                 loading="lazy"
               />
             </div>
+            <img src={photoFrame.url} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
           </div>
         </div>
         <div>
