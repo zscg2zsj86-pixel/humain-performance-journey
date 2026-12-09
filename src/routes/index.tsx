@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CursorTag } from "@/components/site/CursorTag";
 import { Squiggle } from "@/components/site/Squiggle";
+import { WaveFrame } from "@/components/site/WaveFrame";
 import { Eyebrow, Hl, HlText, RichText, SectionTitle, Sub } from "@/components/site/Typography";
 import {
   BOOKING_URL,
@@ -310,13 +311,16 @@ function About() {
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto w-fit">
-          <div className="overflow-hidden rounded-[2rem] shadow-frame">
-            <img
-              src={reunion.url}
-              alt="Vanessa Allain, consultante RH, en réunion de travail"
-              className="aspect-[256/325] w-64 object-cover object-top md:w-72"
-              loading="lazy"
-            />
+          <div className="relative rounded-[2.4rem] p-[22px] shadow-frame">
+            <WaveFrame className="absolute inset-0 z-10 h-full w-full rounded-[2.4rem]" />
+            <div className="relative overflow-hidden rounded-[1.5rem]">
+              <img
+                src={reunion.url}
+                alt="Vanessa Allain, consultante RH, en réunion de travail"
+                className="aspect-[256/325] w-64 object-cover object-top md:w-72"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
         <div>

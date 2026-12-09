@@ -38,3 +38,4 @@
 - [ ] Encadré « Pas faites pour vous » : même cadre que la vidéo (fait) ; exclusion supplémentaire en attente de sa validation
 - [x] Bandeaux accueil : monde idéal à gauche, parcours à droite (inversion du 09/12), vidéo à droite, pour qui à gauche
 - [x] Photo ronde du haut : cadre orange/jaune avec ombre marron ajouté puis retiré sur sa demande (09/12)
+- [x] Photo « Qui suis-je ? » : reproduire la déco du cadre de la vidéo (09/12)
