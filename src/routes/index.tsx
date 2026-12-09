@@ -365,17 +365,17 @@ function About() {
 }
 
 /**
- * Vidéo de présentation (45 s, format vertical) : entre « Qui suis-je ? » et « Pour qui ? ».
+ * Vidéo de présentation (44 s, format vertical) : entre « Qui suis-je ? » et « Pour qui ? ».
  * L'aperçu s'affiche d'abord ; la vidéo ne se charge qu'au clic, pour ne pas alourdir la page.
  */
 function Presentation() {
   const [playing, setPlaying] = useState(false);
   return (
-    <section className="paper ribbon-section bg-card px-5 py-20 md:px-8 [--paper-base:var(--card)]">
+    <section className="paper ribbon-section bg-brand-sand px-5 py-20 md:px-8">
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto max-w-3xl text-center">
         <SectionTitle eyebrow="En vidéo" align="center">
-          Qui je suis, <Hl>en une minute</Hl>
+          Comment je peux vous aider{"\u00a0"}… <Hl>en 44 secondes</Hl>
         </SectionTitle>
         <div className="mt-10 flex justify-center">
           <div className="w-full max-w-[19rem] overflow-hidden rounded-[2rem] shadow-frame md:max-w-[22rem]">
