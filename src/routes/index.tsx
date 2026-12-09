@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, Check, Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/vanessa_allain_photo_cercle.png.asset.json";
 import reunion from "@/assets/vanessa_allain_reunion_edit.jpeg.asset.json";
+import presentationVideo from "@/assets/vanessa_allain_presentation.mp4.asset.json";
+import presentationPoster from "@/assets/vanessa_allain_presentation_poster.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { BookingSection, IdealCard, OfferCard, RealityCard, ValuesStrip } from "@/components/site/Sections";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -56,6 +58,7 @@ function Index() {
         <Ideal />
         <Offers />
         <About />
+        <Presentation />
         <Fit />
         <BookingSection />
       </main>
@@ -354,6 +357,57 @@ function About() {
             <p className="text-base text-muted-foreground">
               Basée à Jargeau (45) — rendez-vous en visio ou en présentiel selon la distance
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Vidéo de présentation (45 s, format vertical) : entre « Qui suis-je ? » et « Pour qui ? ».
+ * L'aperçu s'affiche d'abord ; la vidéo ne se charge qu'au clic, pour ne pas alourdir la page.
+ */
+function Presentation() {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <section className="paper ribbon-section bg-card px-5 py-20 md:px-8 [--paper-base:var(--card)]">
+      <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
+      <div className="relative mx-auto max-w-3xl text-center">
+        <SectionTitle eyebrow="En vidéo" align="center">
+          Qui je suis, <Hl>en une minute</Hl>
+        </SectionTitle>
+        <div className="mt-10 flex justify-center">
+          <div className="w-full max-w-[19rem] overflow-hidden rounded-[2rem] shadow-frame md:max-w-[22rem]">
+            {playing ? (
+              <video
+                src={presentationVideo.url}
+                poster={presentationPoster.url}
+                autoPlay
+                controls
+                playsInline
+                className="block aspect-[9/16] w-full bg-brand-ink"
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPlaying(true)}
+                aria-label="Lire la vidéo de présentation"
+                className="group relative block w-full"
+              >
+                <img
+                  src={presentationPoster.url}
+                  alt="Vanessa Allain, consultante RH, face caméra"
+                  className="block aspect-[9/16] w-full object-cover"
+                  loading="lazy"
+                />
+                <span className="absolute inset-0 grid place-items-center bg-brand-ink/10 transition-colors duration-300 group-hover:bg-brand-ink/20">
+                  <span className="grid size-16 place-items-center rounded-full bg-brand-cream text-brand-red shadow-soft transition-transform duration-300 group-hover:scale-110">
+                    <Play className="size-6 translate-x-0.5 fill-current" aria-hidden="true" />
+                  </span>
+                </span>
+              </button>
+            )}
           </div>
         </div>
       </div>

@@ -28,3 +28,4 @@
 - [x] Bandeau « Mon constat » : sauter une ligne avant « On ne sait pas », grossir toute la partie — 06/12
 - [x] Bandeau « Mon constat » : « J'aurai à cœur de vous le démontrer » (sans « mon rôle »), majuscule à « Ça » — 06/12
 - [x] Bandeau « Mon constat » : phrase sur 3 lignes sans mot isolé, ruban masqué sur petit écran — 06/12
+- [x] Vidéo de présentation (45 s, verticale) ajoutée entre « Qui suis-je ? » et « Pour qui ? », avec aperçu et bouton lecture — 09/12
