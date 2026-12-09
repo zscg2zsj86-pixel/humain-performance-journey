@@ -311,7 +311,7 @@ function About() {
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto w-fit">
-          <div className="relative aspect-[340/420] w-[300px] max-w-full md:w-[340px]">
+          <div className="relative aspect-[340/420] w-[300px] max-w-full overflow-hidden rounded-[2rem] shadow-frame md:w-[340px]">
             <div className="absolute inset-x-[7.5%] inset-y-[4.4%] overflow-hidden rounded-[1.5rem]">
               <img
                 src={reunion.url}
