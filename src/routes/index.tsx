@@ -18,6 +18,7 @@ import {
   CONSTAT,
   DIAGNOSTIC,
   EXPERTISE,
+  EXPERTISE_STATS,
   IDEAL,
   IDEAL_POINTS,
   OFFERS,
@@ -183,16 +184,11 @@ function CountUp({ value }: { value: number }) {
 
 /** Page 2 : les chiffres, puis le problème (le nœud = le problème) */
 function Problem() {
-  const stats = [
-    { value: 25, unit: "ans", label: "d'expertise RH et paie" },
-    { value: 6, unit: "groupes", label: "accompagnés" },
-    { value: 23, unit: "entreprises", label: "accompagnées" },
-  ];
   return (
     <section className="paper ribbon-section bg-background px-5 pb-6 pt-16 md:px-8">
       <Squiggle variant="sideRibbon" flip="x" tone="yellow" className="page-ribbon left-0" strokeWidth={50} />
       <dl className="relative mx-auto grid max-w-5xl gap-6 sm:grid-cols-3">
-        {stats.map((s) => (
+        {EXPERTISE_STATS.map((s) => (
           <div key={s.label} className="rounded-3xl border border-border bg-card p-6 text-center">
             <dt className="sr-only">{s.label}</dt>
             <dd>
@@ -337,7 +333,7 @@ function About() {
               <ul className="mt-3 space-y-2">
                 {[
                   <>
-                    déjà déployée et éprouvée auprès de <strong>{EXPERTISE.groups}</strong>, soit{" "}
+                    déjà déployée et éprouvée auprès de <strong>{EXPERTISE.leaders} de {EXPERTISE.groups}</strong>, soit{" "}
                     <strong>{EXPERTISE.companies}</strong>
                   </>,
                   <>

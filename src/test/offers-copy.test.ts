@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { CONSTAT, DIAGNOSTIC, IDEAL, METHOD_4R, OFFERS, PAIN_TITLE, REALITY, SOLVING_PROBLEMS, getOffer } from "@/lib/offers";
+import { CONSTAT, DIAGNOSTIC, EXPERTISE, EXPERTISE_STATS, IDEAL, METHOD_4R, OFFERS, PAIN_TITLE, REALITY, SOLVING_PROBLEMS, getOffer } from "@/lib/offers";
+
+describe("Chiffres de l'accueil", () => {
+  it("compte 8 dirigeants de 6 groupes et conserve 25 ans et 23 entreprises", () => {
+    expect(EXPERTISE_STATS.map((stat) => stat.value)).toEqual([25, 8, 23]);
+    expect(Number.parseInt(EXPERTISE.groups, 10)).toBe(6);
+    expect(EXPERTISE_STATS[1]?.label).toBe(`de ${EXPERTISE.groups} accompagnés`);
+  });
+});
 
 // Tous les textes affichés d'une offre (hors balises SEO)
 function visibleTexts(): string[] {

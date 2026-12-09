@@ -94,6 +94,12 @@ export const EXPERTISE = {
   companies: "23 entreprises",
 };
 
+export const EXPERTISE_STATS = [
+  { value: Number.parseInt(EXPERTISE.years, 10), unit: "ans", label: "d'expertise RH et paie" },
+  { value: Number.parseInt(EXPERTISE.leaders, 10), unit: "Dirigeants", label: `de ${EXPERTISE.groups} accompagnés` },
+  { value: Number.parseInt(EXPERTISE.companies, 10), unit: "entreprises", label: "accompagnées" },
+];
+
 export const PAIN_TITLE =
   "Vous avez peur de ne pas être en **conformité** et d'être rattrapé par un redressement ou un prud'homme ?";
 
