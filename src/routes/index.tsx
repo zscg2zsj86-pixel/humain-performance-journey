@@ -6,6 +6,8 @@ import reunion from "@/assets/vanessa_reunion_originale.jpg.asset.json";
 import photoFrame from "@/assets/cadre_photo_vanessa.png.asset.json";
 import presentationVideo from "@/assets/vanessa_allain_presentation.mp4.asset.json";
 import presentationPoster from "@/assets/vanessa_allain_presentation_poster.jpg.asset.json";
+import sereniteVideo from "@/assets/vanessa_retrouvez_serenite.mp4.asset.json";
+import serenitePoster from "@/assets/vanessa_retrouvez_serenite_poster.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { BookingSection, IdealCard, OfferCard, RealityCard, ValuesStrip } from "@/components/site/Sections";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -375,12 +377,59 @@ function About() {
  * Vidéo de présentation (44 s, format vertical) : entre « Qui suis-je ? » et « Pour qui ? ».
  * L'aperçu s'affiche d'abord ; la vidéo ne se charge qu'au clic, pour ne pas alourdir la page.
  */
-function Presentation() {
+type VideoCardProps = {
+  src: string;
+  poster: string;
+  alt: string;
+  label: string;
+  ratio: "9/16" | "4/5";
+  size: string;
+};
+
+// Une vidéo qui ne se charge qu'au clic, dans le cadre arrondi à ombre marron
+function VideoCard({ src, poster, alt, label, ratio, size }: VideoCardProps) {
   const [playing, setPlaying] = useState(false);
+  const ratioClass = ratio === "9/16" ? "aspect-[9/16]" : "aspect-[4/5]";
+  return (
+    <div className={`${size} overflow-hidden rounded-[2rem] shadow-frame`}>
+      {playing ? (
+        <video
+          src={src}
+          poster={poster}
+          autoPlay
+          controls
+          playsInline
+          className={`block w-full bg-brand-ink ${ratioClass}`}
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          aria-label={label}
+          className="group relative block w-full"
+        >
+          <img
+            src={poster}
+            alt={alt}
+            className={`block w-full object-cover ${ratioClass}`}
+            loading="lazy"
+          />
+          <span className="absolute inset-0 grid place-items-center bg-brand-ink/10 transition-colors duration-300 group-hover:bg-brand-ink/20">
+            <span className="grid size-16 place-items-center rounded-full bg-brand-cream text-brand-red shadow-soft transition-transform duration-300 group-hover:scale-110">
+              <Play className="size-6 translate-x-0.5 fill-current" aria-hidden="true" />
+            </span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Presentation() {
   return (
     <section className="paper ribbon-section bg-brand-sand px-5 py-20 md:px-8">
       <Squiggle variant="sideRibbon" className="page-ribbon right-0" tone="yellow" strokeWidth={50} />
-      <div className="relative mx-auto max-w-3xl text-center">
+      <div className="relative mx-auto max-w-5xl text-center">
         <SectionTitle eyebrow="En vidéo" align="center">
           Comment je peux
           <br />
@@ -390,38 +439,23 @@ function Presentation() {
             <span className="normal-case">en 44 secondes</span>
           </Hl>
         </SectionTitle>
-        <div className="mt-10 flex justify-center">
-          <div className="w-full max-w-[19rem] overflow-hidden rounded-[2rem] shadow-frame md:max-w-[22rem]">
-            {playing ? (
-              <video
-                src={presentationVideo.url}
-                poster={presentationPoster.url}
-                autoPlay
-                controls
-                playsInline
-                className="block aspect-[9/16] w-full bg-brand-ink"
-              />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPlaying(true)}
-                aria-label="Lire la vidéo de présentation"
-                className="group relative block w-full"
-              >
-                <img
-                  src={presentationPoster.url}
-                  alt="Vanessa Allain, consultante RH, face caméra"
-                  className="block aspect-[9/16] w-full object-cover"
-                  loading="lazy"
-                />
-                <span className="absolute inset-0 grid place-items-center bg-brand-ink/10 transition-colors duration-300 group-hover:bg-brand-ink/20">
-                  <span className="grid size-16 place-items-center rounded-full bg-brand-cream text-brand-red shadow-soft transition-transform duration-300 group-hover:scale-110">
-                    <Play className="size-6 translate-x-0.5 fill-current" aria-hidden="true" />
-                  </span>
-                </span>
-              </button>
-            )}
-          </div>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-6 lg:gap-8">
+          <VideoCard
+            src={sereniteVideo.url}
+            poster={serenitePoster.url}
+            alt="Aperçu de la vidéo Retrouvez de la sérénité, avec Vanessa Allain"
+            label="Lire la vidéo Retrouvez de la sérénité"
+            ratio="4/5"
+            size="w-full max-w-[19rem] lg:max-w-[27rem]"
+          />
+          <VideoCard
+            src={presentationVideo.url}
+            poster={presentationPoster.url}
+            alt="Vanessa Allain, consultante RH, face caméra"
+            label="Lire la vidéo de présentation"
+            ratio="9/16"
+            size="w-full max-w-[19rem]"
+          />
         </div>
       </div>
     </section>
