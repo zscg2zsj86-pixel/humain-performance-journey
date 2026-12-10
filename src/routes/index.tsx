@@ -260,7 +260,7 @@ function Ideal() {
         <IdealCard text={IDEAL}>
           <div className="mt-6 flex flex-wrap gap-2">
             {IDEAL_POINTS.map((p) => (
-              <span key={p} className="label-caps rounded-full bg-card px-3 py-1.5 text-[0.6rem] text-brand-red">
+              <span key={p} className="label-caps rounded-full bg-brand-red px-3 py-1.5 text-[0.6rem] text-on-brand">
                 {p}
               </span>
             ))}
