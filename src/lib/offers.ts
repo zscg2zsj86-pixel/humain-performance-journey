@@ -671,7 +671,7 @@ export const OFFERS: Offer[] = [
     closing:
       "**SÉRÉNITÉ** n'a qu'un seul objectif : que vous ne soyez plus seul. Vous confiez la RH à une experte qui assure votre conformité réglementaire et vous libère du temps précieux, tout en\nsécurisant votre entreprise",
     seo: {
-      title: "SÉRÉNITÉ — RH externalisée dédiée | Vanessa Allain",
+      title: "SÉRÉNITÉ — L'externalisation RH dédiée | Vanessa Allain",
       description:
         "Une RH externalisée et dédiée pour votre TPE/PME : missions du quotidien, conformité réglementaire à jour et conseils neutres.",
     },
