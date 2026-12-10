@@ -96,6 +96,15 @@ describe("Règles des offres", () => {
     expect(last).toContain("moins de 30 km de Jargeau (45)");
   });
 
+  it("STABILITÉ et SÉRÉNITÉ reprennent la question de la distance", () => {
+    const st = getOffer("stabilite").faq;
+    const se = getOffer("serenite").faq;
+    expect(st[0]?.q).toBe("La structuration se fait-elle à distance ou sur place ?");
+    expect(st[0]?.a).toContain("moins de 30 km de Jargeau (45)");
+    expect(se[1]?.q).toBe("L'accompagnement se fait-il à distance ou sur place ?");
+    expect(se[1]?.a).toContain("moins de 30 km de Jargeau (45)");
+  });
+
   it("CLARTÉ : le périmètre inclus ne liste plus les rendez-vous", () => {
     const includes = getOffer("clarte").includes;
     expect(includes[0]).toBe("Compte-rendu chiffré de ce qui est en conformité ou non");

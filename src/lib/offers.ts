@@ -488,6 +488,10 @@ export const OFFERS: Offer[] = [
     ],
     faq: [
       {
+        q: "La structuration se fait-elle à distance ou sur place ?",
+        a: "Si votre entreprise est à moins de 30 km de Jargeau (45) : en visio ou en présentiel, selon votre convenance. Au-delà de cette distance, les rendez-vous ont lieu en visio\n\nJe conçois les livrables en autonomie, où que vous soyez",
+      },
+      {
         q: "Pourquoi faut-il avoir réalisé CLARTÉ avant Confort ?",
         a: "CLARTÉ permet d'identifier ce qui est conforme, ce qui doit être corrigé et les priorités d'action dans votre entreprise. Confort s'appuie sur cet audit pour mettre en place un système RH structuré avec vos propres données. Sans cette vision préalable de votre situation, je ne peux pas garantir la conformité RH sur le périmètre défini ensemble",
       },
@@ -634,6 +638,10 @@ export const OFFERS: Offer[] = [
       {
         q: "Je n'ai que quelques salariés, je n'ai pas besoin d'un service RH",
         a: "Vous n'avez pas besoin d'un responsable RH à temps plein. Mais aujourd'hui, qui s'occupe des entretiens professionnels, des visites médicales, du suivi des dossiers du personnel ? Qui accompagne vos responsables face à une difficulté avec un salarié ? SÉRÉNITÉ vous apporte ces compétences RH à la fréquence dont vous avez besoin, sans créer de poste permanent",
+      },
+      {
+        q: "L'accompagnement se fait-il à distance ou sur place ?",
+        a: "Si votre entreprise est à moins de 30 km de Jargeau (45) : en visio ou en présentiel, selon votre convenance. Au-delà de cette distance, les rendez-vous ont lieu en visio",
       },
       {
         q: "Pourquoi faut-il avoir réalisé CLARTÉ et Confort avant SÉRÉNITÉ ?",
