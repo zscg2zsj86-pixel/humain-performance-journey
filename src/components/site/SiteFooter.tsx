@@ -30,7 +30,7 @@ export function SiteFooter({ light = false }: { light?: boolean }) {
         <div>
           <p className="label-caps text-[0.65rem] text-brand-yellow">Valeurs</p>
           <p className="mt-4 text-sm text-on-brand/85">Bienveillance · Efficacité · Agilité</p>
-          <p className="mt-6 text-xs text-on-brand/70">© {new Date().getFullYear()} Vanessa ALLAIN</p>
+          <p className="mt-6 text-xs text-on-brand/70">© 2027 Vanessa ALLAIN</p>
         </div>
       </div>
     </footer>
