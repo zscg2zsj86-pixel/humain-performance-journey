@@ -389,14 +389,16 @@ type VideoCardProps = {
   playTop?: string;
   /** Décor visible sur l'aperçu, pendant la lecture et après la fin */
   frame?: string;
+  /** Marge sous la vidéo lue, pour que les contrôles restent au-dessus du décor */
+  controlsGap?: string;
 };
 
 // Une vidéo qui ne se charge qu'au clic, dans le cadre arrondi à ombre marron
-function VideoCard({ src, poster, alt, label, ratio, size, playTop, frame }: VideoCardProps) {
+function VideoCard({ src, poster, alt, label, ratio, size, playTop, frame, controlsGap }: VideoCardProps) {
   const [playing, setPlaying] = useState(false);
   const ratioClass = ratio === "9/16" ? "aspect-[9/16]" : "aspect-[4/5]";
   return (
-    <div className={`${size} relative overflow-hidden rounded-[2rem] shadow-frame`}>
+    <div className={`${size} relative overflow-hidden rounded-[2rem] shadow-frame ${ratioClass}`}>
       {playing ? (
         <video
           src={src}
@@ -404,19 +406,20 @@ function VideoCard({ src, poster, alt, label, ratio, size, playTop, frame }: Vid
           autoPlay
           controls
           playsInline
-          className={`block w-full bg-brand-ink ${ratioClass}`}
+          className="absolute inset-x-0 top-0 block w-full bg-brand-ink object-cover"
+          style={{ height: controlsGap ? `calc(100% - ${controlsGap})` : "100%" }}
         />
       ) : (
         <button
           type="button"
           onClick={() => setPlaying(true)}
           aria-label={label}
-          className="group relative block w-full"
+          className="group absolute inset-0 block h-full w-full"
         >
           <img
             src={poster}
             alt={alt}
-            className={`block w-full object-cover ${ratioClass}`}
+            className="block h-full w-full object-cover"
             loading="lazy"
           />
           <span className="absolute inset-0 bg-brand-ink/10 transition-colors duration-300 group-hover:bg-brand-ink/20">
@@ -463,6 +466,7 @@ function Presentation() {
             size="w-full max-w-[19rem] lg:max-w-[27rem]"
             playTop="78%"
             frame={sereniteFrame.url}
+            controlsGap="4.6%"
           />
           <VideoCard
             src={presentationVideo.url}

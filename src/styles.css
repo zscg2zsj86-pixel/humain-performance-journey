@@ -88,8 +88,8 @@
   --radius: 1rem;
 
   /* Raw brand colours (brand sheet hex values in oklch) */
-  --brand-orange: oklch(0.663 0.197 35.7); /* #f3592f */
-  --brand-ember: oklch(0.609 0.179 33); /* banner red-orange */
+  --brand-orange: oklch(0.663 0.197 35.7); /* #f3592f — orange unique du site (brand sheet) */
+  --brand-ember: oklch(0.663 0.197 35.7); /* #f3592f — même orange unique, suivi par le bouton RDV, le bandeau et CLARTÉ */
   --brand-amber: oklch(0.839 0.138 74.5); /* #ffbc59 */
   --brand-cream: oklch(0.947 0.087 95.6); /* #ffeeab */
   --brand-yellow: oklch(0.906 0.113 88.2); /* #ffdc85 */
