@@ -390,16 +390,19 @@ type VideoCardProps = {
   frame?: string;
   /** Marge sous la vidéo lue, pour que les contrôles restent au-dessus du décor */
   controlsGap?: string;
+  /** Volume initial, de 0 à 1 */
+  volume?: number;
 };
 
 // Une vidéo qui ne se charge qu'au clic, dans le cadre arrondi à ombre marron
-function VideoCard({ src, poster, alt, label, ratio, size, playTop, frame, controlsGap }: VideoCardProps) {
+function VideoCard({ src, poster, alt, label, ratio, size, playTop, frame, controlsGap, volume = 1 }: VideoCardProps) {
   const [playing, setPlaying] = useState(false);
   const ratioClass = ratio === "9/16" ? "aspect-[9/16]" : "aspect-[4/5]";
   return (
     <div className={`${size} relative overflow-hidden rounded-[2rem] shadow-frame ${ratioClass}`}>
       {playing ? (
         <video
+          ref={(video) => { if (video) video.volume = volume; }}
           src={src}
           poster={poster}
           autoPlay
@@ -466,6 +469,7 @@ function Presentation() {
             playTop="78%"
             frame={sereniteFrame.url}
             controlsGap="4.6%"
+            volume={0.8}
           />
           <VideoCard
             src={presentationVideo.url}
