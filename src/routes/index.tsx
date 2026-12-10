@@ -512,7 +512,7 @@ function Fit() {
               ))}
             </ul>
           </div>
-          <div className="overflow-hidden rounded-[2rem] bg-card p-8 shadow-frame md:p-10">
+          <div className="overflow-hidden rounded-[2rem] bg-card p-8 md:p-10">
             <Eyebrow className="text-muted-foreground">Pas faites pour vous si vous êtes</Eyebrow>
             <ul className="mt-6 space-y-4">
               {["Une entreprise de plus de 50 salariés"].map((t) => (
