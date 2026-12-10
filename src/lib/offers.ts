@@ -471,7 +471,7 @@ export const OFFERS: Offer[] = [
       "Vous souhaitez vous appuyer sur une experte RH",
     ],
     notForYou: [
-      "Essentiel :\n– Entreprises de plus de 50 salariés",
+      "Essentiel :\nEntreprises de plus de 50 salariés",
       "Confort : dirigeants n'ayant pas préalablement souscrit à l'offre CLARTÉ (prérequis obligatoire)",
     ],
     includes: [
@@ -640,10 +640,6 @@ export const OFFERS: Offer[] = [
         a: "Vous n'avez pas besoin d'un responsable RH à temps plein. Mais aujourd'hui, qui s'occupe des entretiens professionnels, des visites médicales, du suivi des dossiers du personnel ? Qui accompagne vos responsables face à une difficulté avec un salarié ? SÉRÉNITÉ vous apporte ces compétences RH à la fréquence dont vous avez besoin, sans créer de poste permanent",
       },
       {
-        q: "L'accompagnement se fait-il à distance ou sur place ?",
-        a: "Si votre entreprise est à moins de 30 km de Jargeau (45) : en visio ou en présentiel, selon votre convenance. Au-delà de cette distance, les rendez-vous ont lieu en visio",
-      },
-      {
         q: "Pourquoi faut-il avoir réalisé CLARTÉ et Confort avant SÉRÉNITÉ ?",
         a: "CLARTÉ identifie les risques et les actions à mener, puis Confort met vos RH en ordre avec vos propres données. SÉRÉNITÉ prend ensuite le relais pour gérer vos RH au quotidien et maintenir leur conformité dans le temps. Sans cet audit et cette structuration préalables, je ne peux pas garantir la conformité RH sur le périmètre défini ensemble",
       },
@@ -674,6 +670,10 @@ export const OFFERS: Offer[] = [
       {
         q: "J'ai déjà une assistante qui gère tout ça",
         a: "Très bien. Elle s'occupe sans doute du suivi administratif. SÉRÉNITÉ intervient aussi sur les questions d'organisation, de management, de disciplinaire et de relations humaines, avec la mise à jour réglementaire intégrée. Je peux également l'épauler, pour qu'elle dispose de toutes les ressources nécessaires",
+      },
+      {
+        q: "L'accompagnement se fait-il à distance ou sur place ?",
+        a: "Si votre entreprise est à moins de 30 km de Jargeau (45) : en visio ou en présentiel, selon votre convenance. Au-delà de cette distance, les rendez-vous ont lieu en visio",
       },
     ],
     closing:

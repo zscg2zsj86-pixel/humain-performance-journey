@@ -101,8 +101,8 @@ describe("Règles des offres", () => {
     const se = getOffer("serenite").faq;
     expect(st[0]?.q).toBe("La structuration se fait-elle à distance ou sur place ?");
     expect(st[0]?.a).toContain("moins de 30 km de Jargeau (45)");
-    expect(se[1]?.q).toBe("L'accompagnement se fait-il à distance ou sur place ?");
-    expect(se[1]?.a).toContain("moins de 30 km de Jargeau (45)");
+    expect(se.at(-1)?.q).toBe("L'accompagnement se fait-il à distance ou sur place ?");
+    expect(se.at(-1)?.a).toContain("moins de 30 km de Jargeau (45)");
   });
 
   it("CLARTÉ : le périmètre inclus ne liste plus les rendez-vous", () => {

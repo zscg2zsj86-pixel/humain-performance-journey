@@ -53,3 +53,6 @@
 - [x] Orange unique sur tout le site : #f3592f de la DA, bouton RDV, bandeau de l'accueil et page CLARTÉ compris — 10/12
 - [x] Vidéo de gauche : barre de progression dégagée du cadre décoratif — 10/12
 - [x] Questions fréquentes de SÉRÉNITÉ : fond blanc cassé, CLARTÉ et STABILITÉ restent en beige — 10/12
+- [x] FAQ SÉRÉNITÉ : la question « à distance ou sur place » passe en dernier — 10/12
+- [x] STABILITÉ : tiret retiré devant « Entreprises de plus de 50 salariés » dans Essentiel — 10/12
+- [ ] Bandeau sous « RDV découverte » : contenu attendu de Vanessa — 10/12
