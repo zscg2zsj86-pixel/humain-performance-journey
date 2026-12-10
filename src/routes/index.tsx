@@ -8,6 +8,7 @@ import presentationVideo from "@/assets/vanessa_allain_presentation.mp4.asset.js
 import presentationPoster from "@/assets/vanessa_allain_presentation_poster.jpg.asset.json";
 import sereniteVideo from "@/assets/vanessa_retrouvez_serenite.mp4.asset.json";
 import serenitePoster from "@/assets/vanessa_retrouvez_serenite_poster.jpg.asset.json";
+import sereniteFrame from "@/assets/cadre_video_4x5.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { BookingSection, IdealCard, OfferCard, RealityCard, ValuesStrip } from "@/components/site/Sections";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -384,10 +385,14 @@ type VideoCardProps = {
   label: string;
   ratio: "9/16" | "4/5";
   size: string;
+  /** Hauteur du bouton lecture, en pourcentage de l'aperçu (50 % par défaut) */
+  playTop?: string;
+  /** Décor posé par-dessus l'aperçu, même cadre que la vidéo de présentation */
+  frame?: string;
 };
 
 // Une vidéo qui ne se charge qu'au clic, dans le cadre arrondi à ombre marron
-function VideoCard({ src, poster, alt, label, ratio, size }: VideoCardProps) {
+function VideoCard({ src, poster, alt, label, ratio, size, playTop, frame }: VideoCardProps) {
   const [playing, setPlaying] = useState(false);
   const ratioClass = ratio === "9/16" ? "aspect-[9/16]" : "aspect-[4/5]";
   return (
@@ -414,11 +419,22 @@ function VideoCard({ src, poster, alt, label, ratio, size }: VideoCardProps) {
             className={`block w-full object-cover ${ratioClass}`}
             loading="lazy"
           />
-          <span className="absolute inset-0 grid place-items-center bg-brand-ink/10 transition-colors duration-300 group-hover:bg-brand-ink/20">
-            <span className="grid size-16 place-items-center rounded-full bg-brand-cream text-brand-red shadow-soft transition-transform duration-300 group-hover:scale-110">
+          <span className="absolute inset-0 bg-brand-ink/10 transition-colors duration-300 group-hover:bg-brand-ink/20">
+            <span
+              className="absolute left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-cream text-brand-red shadow-soft transition-transform duration-300 group-hover:scale-110"
+              style={{ top: playTop ?? "50%" }}
+            >
               <Play className="size-6 translate-x-0.5 fill-current" aria-hidden="true" />
             </span>
           </span>
+          {frame && (
+            <img
+              src={frame}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full object-fill"
+            />
+          )}
         </button>
       )}
     </div>
@@ -445,6 +461,8 @@ function Presentation() {
             label="Lire la vidéo Retrouvez de la sérénité"
             ratio="4/5"
             size="w-full max-w-[19rem] lg:max-w-[27rem]"
+            playTop="78%"
+            frame={sereniteFrame.url}
           />
           <VideoCard
             src={presentationVideo.url}
@@ -453,6 +471,7 @@ function Presentation() {
             label="Lire la vidéo de présentation"
             ratio="9/16"
             size="w-full max-w-[19rem]"
+            playTop="78%"
           />
         </div>
       </div>

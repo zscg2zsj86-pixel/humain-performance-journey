@@ -44,3 +44,6 @@
 - [x] Bandeau : « Conseil RH » retiré, « 8 Dirigeants de 6 groupes conseillés » à la place de « 6 groupes », « 23 entreprises accompagnées » conservée — 09/12
 - [x] Puce « Qui suis-je ? » : « soit 23 entreprises » à la ligne — 09/12
 - [x] Mon constat : saut de ligne entre « dirigeants » et « et les RH » — 09/12
+- [x] Section vidéo : « en 44 secondes » retiré, surligneur mis sur « vous aider … » — 10/12
+- [x] Section vidéo : bouton lecture descendu sous « Avec une stratégie RH optimisée » — 10/12
+- [x] Section vidéo : même cadre décoratif que la vidéo de droite autour de la vidéo de gauche, boutons descendus et au même niveau — 10/12
