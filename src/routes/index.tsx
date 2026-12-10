@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Check, Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/vanessa_allain_photo_cercle.png.asset.json";
-import reunion from "@/assets/vanessa_reunion_originale.jpg.asset.json";
+import reunion from "@/assets/vanessa_reunion_sans_plafond.png.asset.json";
 import photoFrame from "@/assets/cadre_photo_vanessa_v3.png.asset.json";
 import presentationVideo from "@/assets/vanessa_allain_presentation.mp4.asset.json";
 import presentationPoster from "@/assets/vanessa_allain_presentation_poster.jpg.asset.json";
@@ -315,7 +315,7 @@ function About() {
       <Squiggle variant="sideRibbon" flip="x" className="page-ribbon left-0" tone="yellow" strokeWidth={50} />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto w-fit">
-          <div className="relative aspect-[340/420] w-[300px] max-w-full overflow-hidden rounded-[2rem] shadow-frame md:w-[340px]">
+          <div className="relative aspect-[340/315] w-[300px] max-w-full overflow-hidden rounded-[2rem] shadow-frame md:w-[340px]">
             <div className="absolute inset-x-[4%] inset-y-[4.4%] overflow-hidden rounded-[1.5rem]">
               <img
                 src={reunion.url}
@@ -387,7 +387,7 @@ type VideoCardProps = {
   size: string;
   /** Hauteur du bouton lecture, en pourcentage de l'aperçu (50 % par défaut) */
   playTop?: string;
-  /** Décor posé par-dessus l'aperçu, même cadre que la vidéo de présentation */
+  /** Décor visible sur l'aperçu, pendant la lecture et après la fin */
   frame?: string;
 };
 
@@ -396,7 +396,7 @@ function VideoCard({ src, poster, alt, label, ratio, size, playTop, frame }: Vid
   const [playing, setPlaying] = useState(false);
   const ratioClass = ratio === "9/16" ? "aspect-[9/16]" : "aspect-[4/5]";
   return (
-    <div className={`${size} overflow-hidden rounded-[2rem] shadow-frame`}>
+    <div className={`${size} relative overflow-hidden rounded-[2rem] shadow-frame`}>
       {playing ? (
         <video
           src={src}
@@ -427,15 +427,15 @@ function VideoCard({ src, poster, alt, label, ratio, size, playTop, frame }: Vid
               <Play className="size-6 translate-x-0.5 fill-current" aria-hidden="true" />
             </span>
           </span>
-          {frame && (
-            <img
-              src={frame}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full object-fill"
-            />
-          )}
         </button>
+      )}
+      {frame && (
+        <img
+          src={frame}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-fill"
+        />
       )}
     </div>
   );
