@@ -56,3 +56,4 @@
 - [x] FAQ SÉRÉNITÉ : la question « à distance ou sur place » passe en dernier — 10/12
 - [x] STABILITÉ : tiret retiré devant « Entreprises de plus de 50 salariés » dans Essentiel — 10/12
 - [ ] Bandeau sous « RDV découverte » : contenu attendu de Vanessa — 10/12
+- [x] Mon constat : la phrase « J'aurai à cœur de vous le démontrer… » supprimée — 10/12

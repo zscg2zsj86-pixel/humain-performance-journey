@@ -18,7 +18,7 @@ function visibleTexts(): string[] {
     out.push(...o.forYou, ...o.notForYou, ...o.includes, ...o.excludes, o.before, ...o.after.map((a) => a.text));
     out.push(...o.faq.map((f) => f.a), ...o.faq.map((f) => f.q), o.priceNote, ...(o.situation ?? []));
     out.push(o.ideal ?? "", o.realityLead ?? "", ...o.bonuses.map((b) => b.goal));
-    out.push(CONSTAT.eyebrow, CONSTAT.title, CONSTAT.lead, CONSTAT.punch, CONSTAT.body);
+    out.push(CONSTAT.eyebrow, CONSTAT.title, CONSTAT.lead, CONSTAT.punch);
   }
   return out;
 }
@@ -120,10 +120,8 @@ describe("Règles des offres", () => {
     expect(CONSTAT.title).toBe("Concernant les **dirigeants**\net les **RH**");
     expect(CONSTAT.lead.replace(/\n/g, " ")).toBe("On ne sait pas qu'on ne sait pas ce qu'on ne sait pas");
     expect(CONSTAT.punch).toBe("C'est l'angle mort");
-    expect(CONSTAT.body).toContain("J'aurai à cœur de vous le démontrer");
-    expect(CONSTAT.body).not.toContain("mon rôle");
-    expect(CONSTAT.body.replace(/\u00a0/g, " ")).toContain("« Ça a très bien fonctionné jusqu'à présent »");
-    expect(CONSTAT.body).toContain("démontrer,\npour que vous ne vous preniez pas");
+    // La phrase « J'aurai à cœur de vous le démontrer… » a été supprimée à la demande de Vanessa (10/12)
+    expect("body" in CONSTAT).toBe(false);
   });
 });
 

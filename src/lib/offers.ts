@@ -153,7 +153,6 @@ export const CONSTAT = {
   title: "Concernant les **dirigeants**\net les **RH**",
   lead: "On ne sait pas\nqu'on ne sait pas\nce qu'on ne sait pas",
   punch: "C'est l'angle mort",
-  body: "J'aurai à cœur de vous le démontrer,\npour que vous ne vous preniez pas un mur un jour, suite au fameux « Ça a très bien fonctionné jusqu'à\u00a0présent »",
 };
 
 // La méthode des 4R n'apparaît que sur la page STABILITÉ.

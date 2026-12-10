@@ -240,7 +240,6 @@ function Constat() {
         <p className="mt-10">
           <Sub className="text-xl md:text-3xl">{CONSTAT.punch}</Sub>
         </p>
-        <RichText text={CONSTAT.body} className="mx-auto mt-10 max-w-2xl text-balance text-xl leading-relaxed text-muted-foreground" />
       </div>
     </section>
   );
