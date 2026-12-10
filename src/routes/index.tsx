@@ -3,7 +3,7 @@ import { ArrowRight, Check, Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/vanessa_allain_photo_cercle.png.asset.json";
 import reunion from "@/assets/vanessa_reunion_originale.jpg.asset.json";
-import photoFrame from "@/assets/cadre_photo_vanessa_v2.png.asset.json";
+import photoFrame from "@/assets/cadre_photo_vanessa_v3.png.asset.json";
 import presentationVideo from "@/assets/vanessa_allain_presentation.mp4.asset.json";
 import presentationPoster from "@/assets/vanessa_allain_presentation_poster.jpg.asset.json";
 import sereniteVideo from "@/assets/vanessa_retrouvez_serenite.mp4.asset.json";
@@ -316,7 +316,7 @@ function About() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[0.8fr_1.2fr]">
         <div className="relative mx-auto w-fit">
           <div className="relative aspect-[340/420] w-[300px] max-w-full overflow-hidden rounded-[2rem] shadow-frame md:w-[340px]">
-            <div className="absolute inset-x-[7.5%] inset-y-[4.4%] overflow-hidden rounded-[1.5rem]">
+            <div className="absolute inset-x-[4%] inset-y-[4.4%] overflow-hidden rounded-[1.5rem]">
               <img
                 src={reunion.url}
                 alt="Vanessa Allain, consultante RH, en réunion de travail"
