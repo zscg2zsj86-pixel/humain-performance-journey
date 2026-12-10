@@ -518,7 +518,7 @@ function FaqSection({ offer, side }: { offer: Offer; side: Side }) {
         </SectionTitle>
         <Accordion type="single" collapsible defaultValue="q0" className="mt-10">
           {offer.faq.map((f, i) => (
-            <AccordionItem key={f.q} value={`q${i}`} className="surface-light faq-cream mb-4 rounded-2xl border-none px-6 shadow-soft">
+            <AccordionItem key={f.q} value={`q${i}`} className={cn("surface-light mb-4 rounded-2xl border-none px-6 shadow-soft", offer.slug === "serenite" ? "faq-offwhite" : "faq-cream")}>
               <AccordionTrigger className="gap-3 text-base font-semibold hover:no-underline"><span className="min-w-0 text-left"><OfferNames text={f.q} /></span></AccordionTrigger>
               <AccordionContent className="text-base leading-relaxed text-surface-fg">
                 <RichText text={f.a} />

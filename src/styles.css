@@ -101,6 +101,7 @@
   --brand-rose-soft: color-mix(in oklab, var(--brand-rose) 30%, var(--card));
   --clarte-light: oklch(from var(--brand-ember) calc(l + 0.035) c h);
   --faq-background: var(--brand-sand); /* même beige que « Vous repartez avec » */
+  --faq-offwhite: color-mix(in oklab, var(--brand-cream) 16%, oklch(0.995 0.004 85)); /* blanc cassé, plus clair que le fond de page */
 
   /* Defaults for surface-aware text and highlighter */
   --surface-fg: var(--foreground);
@@ -458,6 +459,11 @@
 }
 @utility faq-cream {
   background-color: var(--faq-background);
+}
+
+/* Cartes de questions en blanc cassé (SÉRÉNITÉ) */
+@utility faq-offwhite {
+  background-color: var(--faq-offwhite);
 }
 @utility serenite-hero-light {
   --paper-base: var(--background);
