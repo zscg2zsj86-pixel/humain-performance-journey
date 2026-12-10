@@ -337,7 +337,7 @@ function About() {
           </SectionTitle>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-foreground/85">
             <div>
-              <p>Une expertise métier exercée :</p>
+              <p>Une expertise métier :</p>
               <ul className="mt-3 space-y-2">
                 {[
                   <>
