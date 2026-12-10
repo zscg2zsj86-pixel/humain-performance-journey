@@ -528,7 +528,7 @@ export const OFFERS: Offer[] = [
     slug: "serenite",
     number: "03",
     name: "SÉRÉNITÉ",
-    tagline: "1 RH externalisée dédiée",
+    tagline: "L'externalisation RH dédiée",
     tone: "sand",
     stage: "Déléguer",
     heroLead:
