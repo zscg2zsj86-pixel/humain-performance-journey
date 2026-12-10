@@ -469,7 +469,7 @@ function Presentation() {
             playTop="78%"
             frame={sereniteFrame.url}
             controlsGap="4.6%"
-            volume={0.8}
+            volume={0.6}
           />
           <VideoCard
             src={presentationVideo.url}
