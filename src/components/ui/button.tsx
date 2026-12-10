@@ -16,7 +16,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        cta: "rounded-full bg-primary font-label font-bold uppercase tracking-wider text-primary-foreground shadow-offset transition-all hover:-translate-y-0.5 hover:bg-brand-red hover:shadow-none",
+        cta: "rounded-full bg-brand-ember font-label font-bold uppercase tracking-wider text-on-brand shadow-offset transition-all hover:-translate-y-0.5 hover:bg-brand-red hover:shadow-none",
         ctaLight:
           "rounded-full bg-brand-yellow font-label font-bold uppercase tracking-wider text-brand-red shadow-offset transition-all hover:-translate-y-0.5 hover:bg-brand-cream hover:shadow-none",
         ctaAmber:
