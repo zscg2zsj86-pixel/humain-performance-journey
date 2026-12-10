@@ -101,7 +101,6 @@
   --brand-rose-soft: color-mix(in oklab, var(--brand-rose) 30%, var(--card));
   --clarte-light: oklch(from var(--brand-ember) calc(l + 0.035) c h);
   --faq-background: var(--brand-sand); /* même beige que « Vous repartez avec » */
-  --faq-white: oklch(1 0 0);
 
   /* Defaults for surface-aware text and highlighter */
   --surface-fg: var(--foreground);
@@ -459,9 +458,6 @@
 }
 @utility faq-cream {
   background-color: var(--faq-background);
-}
-@utility faq-white {
-  background-color: var(--faq-white);
 }
 @utility serenite-hero-light {
   --paper-base: var(--background);
