@@ -433,10 +433,8 @@ function Presentation() {
         <SectionTitle eyebrow="En vidéo" align="center">
           Comment je peux
           <br />
-          vous aider{"\u00a0"}…
-          <br />
           <Hl>
-            <span className="normal-case">en 44 secondes</span>
+            <span className="normal-case">vous aider{"\u00a0"}…</span>
           </Hl>
         </SectionTitle>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-6 lg:gap-8">
