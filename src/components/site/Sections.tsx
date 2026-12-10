@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { ArrowRight, Check, Quote, X } from "lucide-react";
-import businessCard from "@/assets/vanessa_allain_carte_visite_v2.png.asset.json";
+import businessCard from "@/assets/vanessa_allain_carte_visite_v3.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { BOOKING_URL, CLOSING_WORDS, EXPERTISE, TESTIMONIAL, TONE, type Offer, type OfferTone } from "@/lib/offers";
 import { cn } from "@/lib/utils";
